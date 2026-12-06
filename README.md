@@ -1,0 +1,57 @@
+# Koala, George & Amigos
+
+Jogo cooperativo em tela dividida feito por pai e filha, com cinco pelúcias de casa como personagens. A aventura acontece no nosso apartamento, em versão casa de bonecas, sempre num dia de sol. A missão é cuidar da casa: fazer as plantinhas florescerem, soprar a poeira cinza e levar os patinhos perdidos de volta ao ninho.
+
+Roda direto no navegador, sem instalar nada.
+
+## Como jogar
+
+Abra o `index.html` no navegador (dois cliques no arquivo). Se quiser publicar, ative o GitHub Pages neste repositório e o jogo abre pelo link do Pages.
+
+| | Jogador 1 | Jogador 2 |
+|---|---|---|
+| Andar | W A S D | Setas |
+| Pular (2x no ar) | Espaço | Enter |
+| Girar a cabeça | Q / E | , / . |
+| Poder | F | L |
+| Skate, patins ou barriga | R | K |
+| Trocar de pelúcia | C | M |
+| Mãos · abraço · dança · sentar | 1 2 3 4 | 7 8 9 0 |
+
+- **T** troca as telas de lado e **H** mostra os controles.
+- Dois controles de videogame também funcionam. LB/RB trocam de pelúcia.
+
+## As pelúcias
+
+| Pelúcia | Poder | Anda de |
+|---|---|---|
+| Koala | Folha Mágica: faz plantinhas florescerem | skate |
+| George | Sopro de Asas: espanta a poeira | patins |
+| Quá-quá | Quá-quá Chamador: chama os patinhos de longe | skate |
+| Penguim | Sopro Gelado: espanta a poeira | barriga |
+| Lily | Pétalas Mágicas: faz plantinhas florescerem | patins |
+
+Quem não está sendo jogado vira amigo, acompanha os jogadores pela casa e entra nas brincadeiras.
+
+## Editor de planta
+
+O `planta.html` é o editor da planta do apartamento. Com ele você desenha cômodos, portas, janelas e móveis numa grade de 0,25 m e vê o resultado em 3D.
+
+- **▶ Jogar nesta planta** abre o jogo com o desenho.
+- **Salvar arquivo** gera um `.json`. No jogo, ele abre pelo botão **Abrir outra planta**.
+- O `planta-ape.json` é a planta atual do nosso apartamento. É a mesma que já vem dentro do jogo.
+
+Para o botão de jogar funcionar, deixe o `index.html` e o `planta.html` na mesma pasta.
+
+## Arquivos
+
+- `index.html` — o jogo inteiro: Three.js carregado de CDN, modelos, física, missão e interface.
+- `planta.html` — editor de planta, com visão 3D.
+- `planta-ape.json` — planta do apartamento. Os formatos estão descritos nos comentários do início de cada HTML.
+
+## Próximos passos
+
+- Modelar as pelúcias no Blender e carregar no jogo.
+- Escrever a história e novos capítulos.
+- Criar desafios que só dão certo em dupla.
+- Pôr mais móveis no catálogo e cor por móvel.

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planta do Apê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  PLANTA DO APÊ (versão 2) — editor de planta baixa para o jogo Koala, George & Amigos
+  ------------------------------------------------------------------------------------
+  O quadriculado grande vale 1 metro. Por dentro, o chão é guardado em quadradinhos de 0,25 m.
+
+  Formato do arquivo salvo (.json):
+  {
+    "formato": "planta-ape", "versao": 2, "passo": 0.25, "parede": 0.15,
+    "largura": 16, "altura": 12,                         // terreno em metros
+    "comodos": [{ "id": 1, "nome": "Sala", "cor": "#ffd6a5", "piso": "madeira" }],
+    "celulas": [...],                                     // (largura/passo) x (altura/passo), linha por linha; 0 = vazio
+    "portas":  [{ "x": 4, "y": 3.25, "lado": "v", "c": 0.75 }],  // começa em (x,y) metros; "v" desce, "h" vai para a direita; c = comprimento
+    "janelas": [{ "x": 1, "y": 0, "lado": "h", "c": 1.5 }],
+    "moveis":  [{ "tipo": "sofa", "nome": "Sofá", "x": 1, "y": 2, "l": 2, "p": 1, "rot": 0 }], // rot: 0 frente p/ baixo, 1 esquerda, 2 cima, 3 direita
+    "inicio":  { "x": 2.5, "y": 2.5 }
+  }
+  Paredes não são guardadas: existe parede em toda divisa entre cômodos diferentes (ou cômodo e vazio).
+  Arquivos da versão 1 (quadradinhos de 1 m) são convertidos sozinhos ao abrir.
+-->
+<style>
+/* VOICE: ferramenta de família, clara e alegre, para pai e filha desenharem juntos
+   IDEA: papel quadriculado de arquiteto com lápis de cor, que vira maquete
+   PICTURE: a própria planta no quadriculado, grande, no centro
+   COLOUR and TYPE: papel creme, tinta marrom de lápis, laranja-bico como destaque; Baloo 2
+   LAYOUT: ferramentas à esquerda, planta no meio, cômodos e móveis à direita */
+:root{color-scheme:light;--paper:#fffaf0;--ink:#3b2f2a;--line:#e9dcc6;--accent:#f5953a;--accent-d:#c76a17;--soft:#f6efe4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--soft);color:var(--ink);font:15px/1.4 "Baloo 2",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 14px;background:#fff;border-bottom:2px solid var(--line)}
+header h1{margin:0;font-size:24px;line-height:1;font-weight:800}
+header h1 small{display:block;font-size:13px;font-weight:600;opacity:.65;margin-top:2px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:#fff;min-height:40px;padding:2px 14px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.hbtns{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.btn{min-height:40px;padding:4px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent-d);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+.btn:disabled{opacity:.4;cursor:default}
+</style>
+<header>
+  <h1>Planta do Apê<small>quadrado grande = 1 metro</small></h1>
+  <div class="seg" role="group" aria-label="Modo de visão"><button id="v2d" aria-pressed="true">Planta</button><button id="v3d" aria-pressed="false">Ver em 3D</button></div>
+  <div class="hbtns">
+    <button class="btn" id="undo" title="Desfazer (Ctrl+Z)">↶ Desfazer</button>
+    <button class="btn" id="redo" title="Refazer (Ctrl+Y)">↷ Refazer</button>
+    <button class="btn" id="tpl">Planta de exemplo</button>
+    <button class="btn" id="clear">Limpar tudo</button>
+    <label class="btn" for="file" style="display:inline-flex;align-items:center">Abrir arquivo</label>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button class="btn" id="copy">Copiar JSON</button>
+    <button class="btn" id="save">Salvar arquivo</button>
+    <button class="btn primary" id="play">▶ Jogar nesta planta</button>
+  </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;min-height:0}
+aside{background:#fff;overflow:auto;padding:12px;min-height:0}
+aside h2{font-size:15px;margin:12px 0 6px;font-weight:800}
+aside h2:first-child{margin-top:0}
+#tools{border-right:2px solid var(--line)}
+.tool{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;margin-bottom:5px;padding:4px 10px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;text-align:left}
+.tool kbd{margin-left:auto;font:600 12px "Baloo 2";background:var(--soft);border-radius:6px;padding:0 6px}
+.tool svg{width:22px;height:22px;flex:none}
+.tool[aria-pressed=true]{background:#ffe7cf;border-color:var(--accent)}
+.seg.full{display:flex}.seg.full button{flex:1;padding:2px 4px}
+.zoom{display:flex;gap:6px;align-items:center}.zoom .btn{min-width:44px}
+.help{font-size:13px;opacity:.75;margin:8px 0 0}
+select.sel{width:100%;border:2px solid var(--line);border-radius:10px;min-height:38px;padding:0 6px;background:#fff;font-size:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(360px,1fr) auto;overflow:auto}body{overflow:auto}#tools{border-right:0;border-bottom:2px solid var(--line)}}
+</style>
+<main>
+<aside id="tools" aria-label="Ferramentas">
+  <h2>Ferramentas</h2>
+  <div id="toolList"></div>
+  <h2>Precisão do desenho</h2>
+  <div class="seg full" id="prec" role="group" aria-label="Precisão"></div>
+  <h2>Tamanho de porta e janela</h2>
+  <select class="sel" id="segLen" aria-label="Comprimento de porta e janela"></select>
+  <h2>Zoom</h2>
+  <div class="zoom"><button class="btn" id="zout" aria-label="Diminuir zoom">−</button><span id="zval">40</span><button class="btn" id="zin" aria-label="Aumentar zoom">+</button></div>
+  <p class="help">A <b>Borracha</b> apaga chão, móveis, portas e janelas. Aperte <b>R</b> para girar o móvel (antes ou depois de colocar).</p>
+</aside>
+
+<style>
+#stage{position:relative;overflow:auto;display:flex;flex-direction:column;background:radial-gradient(circle at 1px 1px,rgba(59,47,42,.12) 1px,transparent 1.5px) 0 0/18px 18px,var(--soft);min-height:0}
+#wrap{padding:32px;flex:1 0 auto;min-width:max-content}
+#cv{display:block;background:var(--paper);border-radius:6px;box-shadow:0 6px 0 rgba(59,47,42,.12);touch-action:none}
+#wrap3{flex:1 1 auto;position:relative;min-height:300px}
+#cv3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;background:linear-gradient(#d7f0ff,#fff6dd)}
+#bar3{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:14px;font-weight:700}
+#bar3 label{display:flex;gap:6px;align-items:center}
+#bar3 input{width:20px;height:20px;accent-color:var(--accent)}
+[hidden]{display:none!important}
+#status{position:sticky;left:0;bottom:0;display:flex;gap:14px;flex-wrap:wrap;padding:6px 14px;background:rgba(255,255,255,.94);border-top:2px solid var(--line);font-weight:600;font-size:14px}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.show{opacity:1}
+</style>
+<section id="stage" aria-label="Planta">
+  <div id="wrap"><canvas id="cv"></canvas></div>
+  <div id="wrap3" hidden><canvas id="cv3"></canvas>
+    <div id="bar3"><button class="btn" id="rl" aria-label="Girar para a esquerda">⟲</button><button class="btn" id="rr" aria-label="Girar para a direita">⟳</button><label><input type="checkbox" id="tall">Paredes altas</label><span style="font-weight:600;opacity:.7">Arraste para girar</span></div>
+  </div>
+  <div id="status"><span id="stTool"></span><span id="stPos"></span><span id="stArea"></span></div>
+</section>
+
+<style>
+#side{border-left:2px solid var(--line)}
+.room{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px;border-radius:12px;border:2px solid transparent;margin-bottom:3px}
+.room.on{border-color:var(--accent);background:#fff6ec}
+.room input[type=radio]{width:18px;height:18px;accent-color:var(--accent)}
+.room input[type=color]{width:32px;height:32px;border:0;padding:0;background:none}
+.room input[type=text]{width:100%;border:2px solid var(--line);border-radius:8px;padding:2px 6px;min-height:34px;font-size:16px}
+.room .meta{grid-column:3/5;display:flex;gap:6px;align-items:center;font-size:13px}
+.room select{border:2px solid var(--line);border-radius:8px;padding:0 4px;min-height:30px;background:#fff}
+.x{border:0;background:none;font-size:18px;min-width:32px;min-height:32px;border-radius:8px}
+.x:hover{background:var(--soft)}
+.cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cat button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:74px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:12px;line-height:1.1;padding:4px 2px;text-align:center}
+.cat button[aria-pressed=true]{border-color:var(--accent);background:#ffe7cf}
+.cat canvas{width:52px;height:40px}
+.props{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center;background:var(--soft);border-radius:12px;padding:10px}
+.props input,.props select{border:2px solid var(--line);border-radius:8px;padding:2px 6px;min-height:36px;font-size:16px;width:100%;background:#fff}
+.props .row{grid-column:1/3;display:flex;gap:6px;flex-wrap:wrap}
+.size{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.size input{border:2px solid var(--line);border-radius:8px;padding:2px 6px;min-height:36px;font-size:16px;width:100%}
+.empty{font-size:13px;opacity:.65;margin:0}
+</style>
+<aside id="side" aria-label="Cômodos e móveis">
+  <h2>Cômodos</h2>
+  <div id="rooms"></div>
+  <button class="btn" id="addRoom" style="width:100%">+ Novo cômodo</button>
+  <h2>Móveis</h2>
+  <div class="cat" id="cat"></div>
+  <h2>Selecionado</h2>
+  <div id="props"></div>
+  <h2>Terreno (m)</h2>
+  <div class="size"><label for="gw">Larg.</label><input id="gw" type="number" min="4" max="40" step="1"><label for="gh">Alt.</label><input id="gh" type="number" min="4" max="40" step="1"></div>
+  <h2>Espessura da parede</h2>
+  <select class="sel" id="wallT" aria-label="Espessura da parede"><option value="0.1">10 cm</option><option value="0.15">15 cm</option><option value="0.2">20 cm</option><option value="0.25">25 cm</option></select>
+</aside>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+// ===================== Dados =====================
+const Q = 4, STEP = 1 / Q; // quadradinhos por metro
+const FLOORS = { madeira: 'Madeira', lajota: 'Lajota', azulejo: 'Azulejo', ceramica: 'Cerâmica', grama: 'Grama' };
+const CATALOG = [ // tipo, nome, largura, profundidade (m)
+  ['sofa', 'Sofá', 2, 1], ['poltrona', 'Poltrona', 1, 1], ['cama_casal', 'Cama casal', 1.5, 2], ['cama', 'Cama solteiro', 1, 2],
+  ['mesa', 'Mesa', 1.5, 1], ['mesinha', 'Mesinha', 0.75, 0.5], ['escrivaninha', 'Escrivaninha', 1.25, 0.5], ['cadeira', 'Cadeira', 0.5, 0.5],
+  ['estante', 'Estante', 1, 0.5], ['armario', 'Armário', 1.5, 0.5], ['rack', 'Rack', 2, 0.5], ['pc', 'Computador', 0.5, 0.5],
+  ['geladeira', 'Geladeira', 0.75, 0.75], ['fogao', 'Fogão', 0.5, 0.5], ['pia', 'Pia cozinha', 1.25, 0.5], ['maquina', 'Máq. lavar', 0.5, 0.5],
+  ['vaso', 'Vaso sanit.', 0.5, 0.75], ['pia_banho', 'Pia banheiro', 1, 0.5], ['chuveiro', 'Chuveiro', 1, 1], ['tapete', 'Tapete', 2, 1.5],
+  ['planta', 'Planta', 0.5, 0.5], ['ventilador', 'Ventilador', 0.5, 0.5], ['caixa', 'Caixas', 1, 0.5], ['brinquedo', 'Brinquedos', 0.5, 0.5],
+];
+const CAT = Object.fromEntries(CATALOG.map(([t, n, l, p]) => [t, { n, l, p }]));
+const DEFAULT_ROOMS = [
+  { id: 1, nome: 'Sala', cor: '#ffd6a5', piso: 'madeira' }, { id: 2, nome: 'Cozinha', cor: '#fbc4ab', piso: 'lajota' },
+  { id: 3, nome: 'Banheiro', cor: '#bde0fe', piso: 'azulejo' }, { id: 4, nome: 'Quarto 1', cor: '#cdb4db', piso: 'madeira' },
+  { id: 5, nome: 'Quarto 2', cor: '#caffbf', piso: 'madeira' }, { id: 6, nome: 'Corredor', cor: '#fdffb6', piso: 'madeira' },
+  { id: 7, nome: 'Área de serviço', cor: '#e5e5e5', piso: 'ceramica' },
+];
+function blank(w = 16, h = 12) { return { formato: 'planta-ape', versao: 2, passo: STEP, parede: 0.15, largura: w, altura: h, comodos: DEFAULT_ROOMS.map(r => ({ ...r })), celulas: Array(w * Q * h * Q).fill(0), portas: [], janelas: [], moveis: [], inicio: { x: 2.5, y: 2.5 } }; }
+function migrate(d) { // aceita versão 1 (quadradinhos de 1 m) e devolve versão 2
+  if (!d || d.formato !== 'planta-ape' || !Array.isArray(d.celulas)) throw new Error('Arquivo não é uma planta do apê');
+  if ((d.versao || 1) < 2) {
+    if (d.celulas.length !== d.largura * d.altura) throw new Error('Planta com tamanho errado');
+    const c = Array(d.largura * Q * d.altura * Q); for (let y = 0; y < d.altura * Q; y++) for (let x = 0; x < d.largura * Q; x++) c[y * d.largura * Q + x] = d.celulas[(y >> 2) * d.largura + (x >> 2)];
+    d.celulas = c; d.portas = (d.portas || []).map(p => ({ ...p, c: 1 })); d.janelas = (d.janelas || []).map(p => ({ ...p, c: 1 })); d.versao = 2; d.passo = STEP;
+  }
+  if (d.celulas.length !== d.largura * Q * d.altura * Q) throw new Error('Planta com tamanho errado');
+  d.parede = d.parede || 0.15; d.portas = d.portas || []; d.janelas = d.janelas || []; d.moveis = d.moveis || []; d.comodos = d.comodos || []; return d;
+}
+function example() {
+  const d = blank(12, 8), fill = (id, x0, y0, x1, y1) => { for (let y = y0 * Q; y < y1 * Q; y++) for (let x = x0 * Q; x < x1 * Q; x++) d.celulas[y * d.largura * Q + x] = id; };
+  fill(1, 1, 1, 5, 6); fill(4, 5, 1, 8.5, 4); fill(6, 5, 4, 8.5, 5); fill(2, 5, 5, 8.5, 7); fill(3, 8.5, 4, 10.5, 7); fill(5, 8.5, 1, 11, 4);
+  d.portas.push({ x: 2, y: 6, lado: 'h', c: 1 }, { x: 5, y: 4.125, lado: 'v', c: 0.75 }, { x: 7.5, y: 4, lado: 'h', c: 0.75 }, { x: 6, y: 5, lado: 'h', c: 0.75 }, { x: 8.5, y: 4.125, lado: 'v', c: 0.75 }, { x: 8.75, y: 4, lado: 'h', c: 0.75 });
+  d.janelas.push({ x: 2, y: 1, lado: 'h', c: 2 }, { x: 6, y: 1, lado: 'h', c: 1.5 }, { x: 9, y: 1, lado: 'h', c: 1.5 }, { x: 6.5, y: 7, lado: 'h', c: 1 });
+  const add = (tipo, x, y, rot = 0) => d.moveis.push({ tipo, nome: CAT[tipo].n, x, y, l: CAT[tipo].l, p: CAT[tipo].p, rot });
+  add('tapete', 2, 3); add('sofa', 1, 2.5, 3); add('mesinha', 2.75, 3.5); add('escrivaninha', 2.5, 1); add('cadeira', 2.75, 1.5, 2); add('cama_casal', 6, 1); add('cama', 9.75, 1); add('geladeira', 5, 6.25, 2); add('pia', 5.75, 6.5, 2); add('fogao', 7, 6.5, 2); add('vaso', 9.75, 4); add('chuveiro', 9.5, 6); add('pia_banho', 8.5, 5, 3); add('planta', 4.5, 1);
+  d.inicio = { x: 3.5, y: 4.75 }; return d;
+}
+
+function load() { try { const t = localStorage.getItem('planta-ape'); return t ? migrate(JSON.parse(t)) : null; } catch (e) { return null; } }
+let S = load() || blank();
+const undoStack = [], redoStack = [];
+let tool = 'rect', roomSel = S.comodos[0]?.id || 1, catSel = 'sofa', zoom = 40, sel = null, hover = null, drag = null, P = 1, segLen = 0.75, placeRot = 0, mode = '2d';
+let GW = 0, GH = 0, RUNS = [], WALLS = [], AREA = {};
+
+// ===================== Guardar / desfazer =====================
+function persist() { try { localStorage.setItem('planta-ape', JSON.stringify(S)); } catch (e) { /* sem armazenamento: tudo bem */ } }
+function snapshot() { undoStack.push(JSON.stringify(S)); if (undoStack.length > 80) undoStack.shift(); redoStack.length = 0; syncUndo(); }
+function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(S)); S = JSON.parse(undoStack.pop()); sel = null; refreshAll(); }
+function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(S)); S = JSON.parse(redoStack.pop()); sel = null; refreshAll(); }
+function syncUndo() { $('undo').disabled = !undoStack.length; $('redo').disabled = !redoStack.length; }
+
+// ===================== Ajudantes =====================
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const cell = (i, j) => (i < 0 || j < 0 || i >= GW || j >= GH ? 0 : S.celulas[j * GW + i]);
+const roomById = (id) => S.comodos.find(r => r.id === id);
+const snapTo = (v, s) => Math.round(v / s) * s;
+const q = (v) => snapTo(v, STEP);
+const fmt = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); }
+function footprint(m) { return m.rot % 2 ? { w: m.p, h: m.l } : { w: m.l, h: m.p }; }
+function furnitureAt(x, y) { for (let i = S.moveis.length - 1; i >= 0; i--) { const m = S.moveis[i], f = footprint(m); if (x >= m.x && x <= m.x + f.w && y >= m.y && y <= m.y + f.h) return i; } return -1; }
+function segHit(list, x, y) { for (let i = list.length - 1; i >= 0; i--) { const s = list[i]; if (s.lado === 'v' ? Math.abs(x - s.x) < 0.2 && y >= s.y - 0.05 && y <= s.y + s.c + 0.05 : Math.abs(y - s.y) < 0.2 && x >= s.x - 0.05 && x <= s.x + s.c + 0.05) return i; } return -1; }
+function isWallAt(lado, x, y) { const i = Math.round(x * Q), j = Math.round(y * Q); return lado === 'v' ? cell(i - 1, j) !== cell(i, j) : cell(i, j - 1) !== cell(i, j); } // (x,y) = início do pedacinho de 0,25
+function wallUnder(s) { for (let t = 0; t < s.c - 1e-6; t += STEP) if (isWallAt(s.lado, s.lado === 'v' ? s.x : s.x + t, s.lado === 'v' ? s.y + t : s.y)) return true; return false; }
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16), f = (c) => Math.round(clamp(k > 0 ? c + (255 - c) * k : c * (1 + k), 0, 255)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+
+// recalcula faixas de chão, paredes e áreas depois de qualquer mudança no chão
+function recompute() {
+  GW = S.largura * Q; GH = S.altura * Q; RUNS = []; WALLS = []; AREA = {};
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW;) { const id = S.celulas[j * GW + i]; let k = i + 1; while (k < GW && S.celulas[j * GW + k] === id) k++; if (id) { RUNS.push([i, j, k - i, id]); AREA[id] = (AREA[id] || 0) + (k - i); } i = k; }
+  for (let i = 0; i <= GW; i++) for (let j = 0; j < GH;) { if (cell(i - 1, j) !== cell(i, j)) { let k = j + 1; while (k < GH && cell(i - 1, k) !== cell(i, k)) k++; WALLS.push({ lado: 'v', x: i / Q, y: j / Q, c: (k - j) / Q }); j = k; } else j++; }
+  for (let j = 0; j <= GH; j++) for (let i = 0; i < GW;) { if (cell(i, j - 1) !== cell(i, j)) { let k = i + 1; while (k < GW && cell(k, j - 1) !== cell(k, j)) k++; WALLS.push({ lado: 'h', x: i / Q, y: j / Q, c: (k - i) / Q }); i = k; } else i++; }
+}
+function fillM(x0, y0, x1, y1, id) { for (let j = Math.max(0, Math.round(y0 * Q)); j < Math.min(GH, Math.round(y1 * Q)); j++) for (let i = Math.max(0, Math.round(x0 * Q)); i < Math.min(GW, Math.round(x1 * Q)); i++) S.celulas[j * GW + i] = id; }
+
+// ===================== Ilustrações dos móveis (vistos de cima, frente para baixo) =====================
+function drawFurn(c, tipo, w, h) {
+  const m = Math.min(w, h), r = m * 0.16; c.lineWidth = clamp(m * 0.045, 1, 2.5); c.strokeStyle = '#5b4a3f'; c.lineJoin = 'round'; c.lineCap = 'round';
+  const R = (x, y, ww, hh, rr, f) => { c.beginPath(); c.roundRect(x, y, ww, hh, Math.max(0, Math.min(rr, ww / 2, hh / 2))); if (f) { c.fillStyle = f; c.fill(); } c.stroke(); };
+  const O = (x, y, rx, ry, f) => { c.beginPath(); c.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, 7); if (f) { c.fillStyle = f; c.fill(); } c.stroke(); };
+  const L = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+  const couch = (col, n) => { R(0, 0, w, h, r, shade(col, -0.12)); R(0, 0, w, h * 0.3, r, shade(col, -0.25)); R(0, h * 0.15, w * 0.13, h * 0.85, r, shade(col, -0.2)); R(w * 0.87, h * 0.15, w * 0.13, h * 0.85, r, shade(col, -0.2)); for (let i = 0; i < n; i++) R(w * 0.13 + i * w * 0.74 / n, h * 0.3, w * 0.74 / n, h * 0.66, r, col); };
+  const bed = (col, n) => { R(0, 0, w, h, r * 0.6, '#f4f1ea'); for (let i = 0; i < n; i++) R(w * 0.08 + i * w * 0.84 / n + w * 0.02, h * 0.05, w * 0.84 / n - w * 0.04, h * 0.17, r, '#ffffff'); R(0, h * 0.3, w, h * 0.7, r * 0.6, col); c.save(); c.strokeStyle = shade(col, -0.25); for (let i = 1; i < 5; i++) L(w * 0.04, h * (0.3 + i * 0.14), w * 0.96, h * (0.3 + i * 0.14)); c.restore(); };
+  const wood = '#d9a874';
+  switch (tipo) {
+    case 'sofa': couch('#8f93b8', Math.max(1, Math.round(w / h))); break;
+    case 'poltrona': couch('#7fa8cf', 1); break;
+    case 'cama_casal': bed('#a8d4e6', 2); break;
+    case 'cama': bed('#f6b8cc', 1); break;
+    case 'mesa': R(0, 0, w, h, r, wood); c.save(); c.strokeStyle = shade(wood, -0.2); L(w * 0.1, h * 0.35, w * 0.9, h * 0.35); L(w * 0.1, h * 0.65, w * 0.9, h * 0.65); c.restore(); break;
+    case 'mesinha': R(0, 0, w, h, r, '#e0393d'); for (const [x, y] of [[0.12, 0.15], [0.88, 0.15], [0.12, 0.85], [0.88, 0.85]]) O(w * x, h * y, m * 0.07, m * 0.07, '#ffd23f'); R(w * 0.3, h * 0.28, w * 0.4, h * 0.44, 1, '#fffdf6'); break;
+    case 'escrivaninha': R(0, 0, w, h, r * 0.5, wood); R(w * 0.28, h * 0.08, w * 0.44, h * 0.2, 2, '#2b2b40'); R(w * 0.33, h * 0.52, w * 0.34, h * 0.26, 2, '#3a3a3a'); O(w * 0.8, h * 0.65, m * 0.09, m * 0.12, '#d8322f'); break;
+    case 'cadeira': R(w * 0.08, h * 0.12, w * 0.84, h * 0.84, r, '#efe2c8'); R(w * 0.04, 0, w * 0.92, h * 0.2, r, '#5a3020'); break;
+    case 'estante': R(0, 0, w, h, 2, wood); { const cs = ['#e76f51', '#2a9d8f', '#e9c46a', '#8ab17d', '#9d8df1', '#5fa8d3'], n = Math.max(3, Math.round(w / m * 4)); for (let i = 0; i < n; i++) R(w * 0.05 + i * w * 0.9 / n, h * 0.15, w * 0.9 / n, h * 0.7, 1, cs[i % cs.length]); } break;
+    case 'armario': R(0, 0, w, h, 2, '#f1e8d4'); L(w / 2, 0, w / 2, h); O(w * 0.45, h * 0.85, m * 0.05, m * 0.05, '#8a6440'); O(w * 0.55, h * 0.85, m * 0.05, m * 0.05, '#8a6440'); break;
+    case 'rack': R(0, 0, w, h, 2, wood); L(w / 3, 0, w / 3, h); L(w * 2 / 3, 0, w * 2 / 3, h); break;
+    case 'pc': R(w * 0.15, h * 0.05, w * 0.7, h * 0.9, r * 0.5, '#23232a'); for (let i = 0; i < 3; i++) O(w / 2, h * (0.25 + i * 0.25), m * 0.09, m * 0.09, '#ff3b3b'); break;
+    case 'geladeira': R(0, 0, w, h, r * 0.6, '#f8f8f5'); L(w * 0.08, h * 0.88, w * 0.92, h * 0.88); c.save(); c.lineWidth *= 2; c.strokeStyle = '#9aa3ad'; L(w * 0.75, h * 0.95, w * 0.92, h * 0.95); c.restore(); break;
+    case 'fogao': R(0, 0, w, h, r * 0.5, '#2a2a2e'); for (const [x, y] of [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]]) { c.save(); c.strokeStyle = '#c8ccd2'; O(w * x, h * y, m * 0.15, m * 0.15); c.restore(); } break;
+    case 'pia': R(0, 0, w, h, 2, '#c8ccd2'); R(w * 0.12, h * 0.2, w * 0.5, h * 0.62, r, '#eef1f4'); O(w * 0.37, h * 0.12, m * 0.06, m * 0.06, '#8d949c'); for (let i = 0; i < 3; i++) L(w * (0.7 + i * 0.08), h * 0.25, w * (0.7 + i * 0.08), h * 0.8); break;
+    case 'maquina': R(0, 0, w, h, r * 0.6, '#f4f4f2'); O(w / 2, h * 0.55, m * 0.32, m * 0.32, '#dfe6ee'); R(w * 0.2, h * 0.04, w * 0.6, h * 0.1, 2, '#cfd6dd'); break;
+    case 'vaso': R(w * 0.12, 0, w * 0.76, h * 0.3, r * 0.5, '#ffffff'); O(w / 2, h * 0.63, w * 0.36, h * 0.34, '#ffffff'); O(w / 2, h * 0.66, w * 0.22, h * 0.22, '#eaf4fb'); break;
+    case 'pia_banho': R(0, 0, w, h, 2, '#9a9a9a'); O(w / 2, h * 0.55, w * 0.3, h * 0.3, '#ffffff'); O(w / 2, h * 0.14, m * 0.07, m * 0.07, '#c8ccd2'); break;
+    case 'chuveiro': R(0, 0, w, h, 2, '#dff1f7'); c.save(); c.strokeStyle = '#b5d7e3'; for (let i = 1; i < 4; i++) { L(w * i / 4, 0, w * i / 4, h); L(0, h * i / 4, w, h * i / 4); } c.restore(); O(w / 2, h * 0.2, m * 0.14, m * 0.14, '#c8ccd2'); c.save(); c.fillStyle = '#5aa9ff'; for (const [x, y] of [[0.35, 0.5], [0.5, 0.62], [0.65, 0.5], [0.5, 0.42]]) { c.beginPath(); c.arc(w * x, h * y, m * 0.035, 0, 7); c.fill(); } c.restore(); break;
+    case 'tapete': c.save(); c.globalAlpha = 0.75; R(0, 0, w, h, r * 0.4, '#8a8a8a'); c.strokeStyle = '#f1eee7'; for (let i = 1; i < 6; i++) { L(w * i / 6, h * 0.08, w * i / 6 - w * 0.08, h * 0.92); } R(w * 0.06, h * 0.08, w * 0.88, h * 0.84, r * 0.3); c.restore(); break;
+    case 'planta': O(w / 2, h / 2, m * 0.3, m * 0.3, '#d9734e'); for (let i = 0; i < 6; i++) { const a = i * 1.047; O(w / 2 + Math.cos(a) * m * 0.22, h / 2 + Math.sin(a) * m * 0.22, m * 0.17, m * 0.17, i % 2 ? '#5cc25a' : '#3d9a46'); } break;
+    case 'ventilador': O(w / 2, h / 2, m * 0.44, m * 0.44, '#f4f4f4'); for (let i = 0; i < 3; i++) { const a = i * 2.094; O(w / 2 + Math.cos(a) * m * 0.2, h / 2 + Math.sin(a) * m * 0.2, m * 0.14, m * 0.14, '#3a3a3a'); } O(w / 2, h / 2, m * 0.07, m * 0.07, '#c8ccd2'); break;
+    case 'caixa': R(0, 0, w, h, 2, '#c99a66'); c.save(); c.strokeStyle = '#e9d3a8'; c.lineWidth *= 2.5; L(w / 2, 0, w / 2, h); c.restore(); O(w * 0.78, h * 0.4, m * 0.2, m * 0.2, '#ffd23f'); break;
+    case 'brinquedo': R(w * 0.08, h * 0.1, w * 0.36, h * 0.36, 2, '#ff6f91'); R(w * 0.5, h * 0.2, w * 0.36, h * 0.36, 2, '#5aa9ff'); R(w * 0.14, h * 0.55, w * 0.34, h * 0.34, 2, '#ffd23f'); O(w * 0.72, h * 0.74, m * 0.16, m * 0.16, '#7ac74f'); break;
+    default: R(0, 0, w, h, r, '#ffffff');
+  }
+}
+function drawFurnAt(c, m, Z, alpha = 1) { // desenha o móvel girado no lugar dele
+  const f = footprint(m); c.save(); c.globalAlpha = alpha; c.translate((m.x + f.w / 2) * Z, (m.y + f.h / 2) * Z); c.rotate(m.rot * Math.PI / 2); c.translate(-m.l * Z / 2, -m.p * Z / 2); drawFurn(c, m.tipo, m.l * Z, m.p * Z); c.restore();
+}
+
+// ===================== Ferramentas =====================
+const ICON = {
+  rect: '<rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor" opacity=".3" stroke="currentColor" stroke-width="2"/>',
+  brush: '<path d="M4 20c3 0 5-2 5-4l9-9-3-3-9 9c-2 0-4 2-4 5z" fill="currentColor" opacity=".5" stroke="currentColor" stroke-width="2"/>',
+  erase: '<path d="M4 16l8-8 8 8-4 4H8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h12" stroke="currentColor" stroke-width="2"/>',
+  door: '<path d="M5 20V4h8v16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 4a16 16 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/><circle cx="11" cy="12" r="1.3" fill="currentColor"/>',
+  window: '<rect x="3" y="9" width="18" height="6" fill="#bde0fe" stroke="currentColor" stroke-width="2"/><path d="M12 9v6" stroke="currentColor" stroke-width="2"/>',
+  furniture: '<rect x="3" y="10" width="18" height="7" rx="3" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="2"/><rect x="5" y="6" width="14" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>',
+  move: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="2"/>',
+  spawn: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#ffd23f" stroke="currentColor" stroke-width="1.6"/>',
+};
+const TOOLS = [['rect', 'Retângulo', 'G'], ['brush', 'Pincel', 'B'], ['erase', 'Borracha', 'E'], ['door', 'Porta', 'P'], ['window', 'Janela', 'J'], ['furniture', 'Colocar móvel', 'M'], ['move', 'Selecionar e mover', 'V'], ['spawn', 'Início', 'I']];
+function renderTools() {
+  $('toolList').innerHTML = TOOLS.map(([id, n, k]) => `<button class="tool" data-tool="${id}" aria-pressed="${tool === id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>${n}<kbd>${k}</kbd></button>`).join('');
+  $('stTool').textContent = 'Ferramenta: ' + TOOLS.find(t => t[0] === tool)[1];
+  $('prec').innerHTML = [[1, '1 m'], [0.5, '0,5 m'], [0.25, '0,25 m']].map(([v, n]) => `<button data-p="${v}" aria-pressed="${P === v}">${n}</button>`).join('');
+  $('segLen').innerHTML = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3].map(v => `<option value="${v}"${v === segLen ? ' selected' : ''}>${fmt(v)} m</option>`).join('');
+}
+function setTool(t) { if (mode === '3d') setMode('2d'); tool = t; if (t !== 'move' && t !== 'furniture') sel = null; renderTools(); renderProps(); draw(); }
+$('toolList').addEventListener('click', (e) => { const b = e.target.closest('[data-tool]'); if (b) setTool(b.dataset.tool); });
+$('prec').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { P = +b.dataset.p; renderTools(); } });
+$('segLen').onchange = (e) => { segLen = +e.target.value; };
+
+// ===================== Painel de cômodos =====================
+function renderRooms() {
+  $('rooms').innerHTML = S.comodos.map(r => `<div class="room${r.id === roomSel ? ' on' : ''}" data-id="${r.id}">
+    <input type="radio" name="room" aria-label="Pintar ${esc(r.nome)}" ${r.id === roomSel ? 'checked' : ''} data-act="pick">
+    <input type="color" value="${esc(r.cor)}" aria-label="Cor de ${esc(r.nome)}" data-act="cor">
+    <input type="text" value="${esc(r.nome)}" aria-label="Nome do cômodo" data-act="nome">
+    <button class="x" data-act="del" aria-label="Apagar ${esc(r.nome)}">×</button>
+    <div class="meta"><select data-act="piso" aria-label="Piso">${Object.entries(FLOORS).map(([k, v]) => `<option value="${k}"${r.piso === k ? ' selected' : ''}>${v}</option>`).join('')}</select><span>${fmt((AREA[r.id] || 0) / (Q * Q))} m²</span></div></div>`).join('');
+  const total = Object.values(AREA).reduce((a, b) => a + b, 0) / (Q * Q);
+  $('stArea').textContent = `Área total: ${fmt(total)} m² · ${Object.keys(AREA).length} cômodos desenhados`;
+}
+$('rooms').addEventListener('click', (e) => { const row = e.target.closest('.room'); if (!row) return; const id = +row.dataset.id, act = e.target.dataset.act;
+  if (act === 'del') { snapshot(); S.comodos = S.comodos.filter(r => r.id !== id); S.celulas = S.celulas.map(c => (c === id ? 0 : c)); if (roomSel === id) roomSel = S.comodos[0]?.id || 0; refreshAll(); return; }
+  if (act !== 'nome' && act !== 'cor' && act !== 'piso') { roomSel = id; if (tool !== 'rect' && tool !== 'brush') setTool('rect'); renderRooms(); } });
+$('rooms').addEventListener('change', (e) => { const row = e.target.closest('.room'); if (!row) return; const r = roomById(+row.dataset.id), act = e.target.dataset.act;
+  if (act === 'pick') { roomSel = r.id; renderRooms(); return; }
+  snapshot(); if (act === 'nome') r.nome = e.target.value.trim() || 'Cômodo'; if (act === 'cor') r.cor = e.target.value; if (act === 'piso') r.piso = e.target.value; persist(); renderRooms(); draw(); });
+$('rooms').addEventListener('input', (e) => { if (e.target.dataset.act === 'cor') { roomById(+e.target.closest('.room').dataset.id).cor = e.target.value; draw(); } });
+$('addRoom').addEventListener('click', () => { snapshot(); const id = Math.max(0, ...S.comodos.map(r => r.id)) + 1, cores = ['#ffadad', '#a0c4ff', '#9bf6ff', '#ffc6ff', '#d0f4de', '#fcf6bd'];
+  S.comodos.push({ id, nome: 'Cômodo ' + id, cor: cores[id % cores.length], piso: 'madeira' }); roomSel = id; setTool('rect'); refreshAll(); });
+
+// ===================== Catálogo e propriedades =====================
+function renderCat() {
+  $('cat').innerHTML = CATALOG.map(([t, n]) => `<button data-t="${t}" aria-pressed="${catSel === t}"><canvas width="104" height="80" aria-hidden="true"></canvas>${n}</button>`).join('');
+  $('cat').querySelectorAll('button').forEach(b => { const c = b.firstChild.getContext('2d'), k = CAT[b.dataset.t], s = Math.min(92 / k.l, 68 / k.p); c.translate((104 - k.l * s) / 2, (80 - k.p * s) / 2); drawFurn(c, b.dataset.t, k.l * s, k.p * s); });
+}
+$('cat').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; catSel = b.dataset.t; placeRot = 0; $('cat').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); setTool('furniture'); });
+const FRONT = ['para baixo', 'para a esquerda', 'para cima', 'para a direita'];
+function renderProps() {
+  const el = $('props');
+  if (!sel) { el.innerHTML = '<p class="empty">Com <b>Selecionar e mover</b>, clique num móvel, porta ou janela para mudar o tamanho, girar ou apagar.</p>'; return; }
+  if (sel.k === 'm') { const m = S.moveis[sel.i];
+    el.innerHTML = `<div class="props"><label for="pn">Nome</label><input id="pn" value="${esc(m.nome)}">
+      <label for="pl">Largura</label><input id="pl" type="number" min="0.1" max="10" step="0.05" value="${m.l}">
+      <label for="pp">Profund.</label><input id="pp" type="number" min="0.1" max="10" step="0.05" value="${m.p}">
+      <span>Frente</span><span>${FRONT[m.rot]}</span>
+      <div class="row"><button class="btn" id="prl">⟲ Girar</button><button class="btn" id="prr">⟳ Girar</button><button class="btn" id="pdel">Apagar</button></div></div>`;
+    $('pn').onchange = (e) => { snapshot(); m.nome = e.target.value || CAT[m.tipo]?.n || 'Móvel'; persist(); draw(); };
+    $('pl').onchange = (e) => { snapshot(); m.l = clamp(+e.target.value || 0.5, 0.1, 10); persist(); draw(); };
+    $('pp').onchange = (e) => { snapshot(); m.p = clamp(+e.target.value || 0.5, 0.1, 10); persist(); draw(); };
+    $('prl').onclick = () => rotateSel(-1); $('prr').onclick = () => rotateSel(1); $('pdel').onclick = deleteSel; return; }
+  const list = sel.k === 'p' ? S.portas : S.janelas, s = list[sel.i];
+  el.innerHTML = `<div class="props"><span>${sel.k === 'p' ? 'Porta' : 'Janela'}</span><span>${s.lado === 'v' ? 'em pé' : 'deitada'}</span>
+    <label for="pc">Tamanho</label><input id="pc" type="number" min="0.25" max="6" step="0.25" value="${s.c}">
+    <div class="row"><button class="btn" id="pdel">Apagar</button></div></div>`;
+  $('pc').onchange = (e) => { snapshot(); s.c = clamp(q(+e.target.value || 0.75), 0.25, 6); persist(); draw(); renderProps(); };
+  $('pdel').onclick = deleteSel;
+}
+function rotateSel(d = 1) {
+  if (tool === 'furniture' && !(sel && sel.k === 'm')) { placeRot = (placeRot + d + 4) % 4; draw(); return; }
+  if (!sel || sel.k !== 'm') return; const m = S.moveis[sel.i]; snapshot();
+  const f0 = footprint(m), cx = m.x + f0.w / 2, cy = m.y + f0.h / 2; m.rot = (m.rot + d + 4) % 4; const f1 = footprint(m); m.x = q(cx - f1.w / 2); m.y = q(cy - f1.h / 2);
+  placeRot = m.rot; persist(); renderProps(); draw();
+}
+function deleteSel() { if (!sel) return; snapshot(); (sel.k === 'm' ? S.moveis : sel.k === 'p' ? S.portas : S.janelas).splice(sel.i, 1); sel = null; persist(); renderProps(); draw(); }
+
+// ===================== Desenho da planta (2D) =====================
+const cv = $('cv'), ctx = cv.getContext('2d');
+function resize() { const dpr = Math.min(devicePixelRatio || 1, 2), w = S.largura * zoom, h = S.altura * zoom; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); $('zval').textContent = zoom; $('gw').value = S.largura; $('gh').value = S.altura; $('wallT').value = String(S.parede); draw(); }
+function segPts(s, Z) { return s.lado === 'v' ? [s.x * Z, s.y * Z, s.x * Z, (s.y + s.c) * Z] : [s.x * Z, s.y * Z, (s.x + s.c) * Z, s.y * Z]; }
+function line(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+function draw() {
+  if (mode === '3d') return draw3D();
+  const Z = zoom, W = S.largura, H = S.altura, c = Z / Q, wallPx = Math.max(3, S.parede * Z);
+  ctx.clearRect(0, 0, W * Z, H * Z);
+  const cor = {}; S.comodos.forEach(r => { cor[r.id] = r.cor; });
+  for (const [i, j, n, id] of RUNS) { ctx.fillStyle = cor[id] || '#dddddd'; ctx.fillRect(i * c, j * c, n * c + 0.5, c + 0.5); }
+  // quadriculado: fino a cada 0,25 m (quando cabe) e forte a cada 1 m
+  if (c >= 7) { ctx.strokeStyle = 'rgba(59,47,42,.07)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i <= GW; i++) if (i % Q) { ctx.moveTo(i * c + 0.5, 0); ctx.lineTo(i * c + 0.5, H * Z); } for (let j = 0; j <= GH; j++) if (j % Q) { ctx.moveTo(0, j * c + 0.5); ctx.lineTo(W * Z, j * c + 0.5); } ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(59,47,42,.22)'; ctx.lineWidth = 1; ctx.beginPath(); for (let x = 0; x <= W; x++) { ctx.moveTo(x * Z + 0.5, 0); ctx.lineTo(x * Z + 0.5, H * Z); } for (let y = 0; y <= H; y++) { ctx.moveTo(0, y * Z + 0.5); ctx.lineTo(W * Z, y * Z + 0.5); } ctx.stroke();
+  // tapetes ficam embaixo de tudo
+  S.moveis.forEach(m => { if (m.tipo === 'tapete') drawFurnAt(ctx, m, Z); });
+  if (drag && drag.kind === 'rect') { const [x0, y0, x1, y1] = rectOf(drag), r = tool === 'erase' ? null : roomById(roomSel); ctx.fillStyle = r ? r.cor + 'b0' : 'rgba(255,255,255,.75)'; ctx.fillRect(x0 * Z, y0 * Z, (x1 - x0) * Z, (y1 - y0) * Z); ctx.strokeStyle = '#f5953a'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]); ctx.strokeRect(x0 * Z, y0 * Z, (x1 - x0) * Z, (y1 - y0) * Z); ctx.setLineDash([]);
+    ctx.font = '800 15px "Baloo 2", sans-serif'; ctx.fillStyle = '#3b2f2a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`${fmt(x1 - x0)} × ${fmt(y1 - y0)} m`, (x0 + x1) / 2 * Z, (y0 + y1) / 2 * Z); }
+  // paredes
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#4b3b33'; ctx.lineWidth = wallPx; for (const w of WALLS) line(...segPts(w, Z));
+  // portas: abre um vão na parede e desenha a folha com o arco
+  ctx.lineCap = 'butt';
+  S.portas.forEach((s, i) => { const [x1, y1, x2, y2] = segPts(s, Z), on = sel && sel.k === 'p' && sel.i === i, L = s.c * Z;
+    ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = wallPx + 2; line(x1, y1, x2, y2);
+    ctx.strokeStyle = on ? '#f5953a' : '#8a5530'; ctx.lineWidth = on ? 4 : 2.5; ctx.beginPath();
+    if (s.lado === 'v') { ctx.moveTo(x1, y1); ctx.lineTo(x1 + L, y1); ctx.moveTo(x1, y1 + L); ctx.arc(x1, y1, L, Math.PI / 2, 0, true); } else { ctx.moveTo(x1, y1); ctx.lineTo(x1, y1 + L); ctx.moveTo(x1 + L, y1); ctx.arc(x1, y1, L, 0, Math.PI / 2); }
+    ctx.stroke(); });
+  S.janelas.forEach((s, i) => { const [x1, y1, x2, y2] = segPts(s, Z), on = sel && sel.k === 'j' && sel.i === i;
+    ctx.strokeStyle = on ? '#f5953a' : '#4b3b33'; ctx.lineWidth = wallPx + 3; line(x1, y1, x2, y2); ctx.strokeStyle = '#eaf6ff'; ctx.lineWidth = wallPx; line(x1, y1, x2, y2); ctx.strokeStyle = '#59b2ee'; ctx.lineWidth = Math.max(1.5, wallPx * 0.3); line(x1, y1, x2, y2); });
+  // nomes e áreas dos cômodos
+  const sums = {}; for (const [i, j, n, id] of RUNS) { const s = sums[id] || (sums[id] = { x: 0, y: 0, n: 0 }); s.x += (i + n / 2) * n; s.y += (j + 0.5) * n; s.n += n; }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const id in sums) { const s = sums[id], r = roomById(+id); if (!r) continue; const cx = s.x / s.n * c, cy = s.y / s.n * c, fs = clamp(Z * 0.36, 11, 19);
+    ctx.font = `800 ${fs}px "Baloo 2", sans-serif`; ctx.fillStyle = 'rgba(59,47,42,.8)'; ctx.fillText(r.nome, cx, cy - fs * 0.45);
+    ctx.font = `600 ${fs * 0.75}px "Baloo 2", sans-serif`; ctx.fillStyle = 'rgba(59,47,42,.55)'; ctx.fillText(`${fmt(s.n / (Q * Q))} m²`, cx, cy + fs * 0.55); }
+  // móveis ilustrados
+  S.moveis.forEach((m, i) => { if (m.tipo !== 'tapete') drawFurnAt(ctx, m, Z);
+    if (sel && sel.k === 'm' && sel.i === i) { const f = footprint(m); ctx.strokeStyle = '#f5953a'; ctx.lineWidth = 3; ctx.setLineDash([6, 4]); ctx.strokeRect(m.x * Z - 3, m.y * Z - 3, f.w * Z + 6, f.h * Z + 6); ctx.setLineDash([]);
+      ctx.font = '700 13px "Baloo 2", sans-serif'; const t = `${m.nome} · ${fmt(m.l)} × ${fmt(m.p)} m`, tw = ctx.measureText(t).width + 12, ty = m.y * Z - 16 < 8 ? (m.y + f.h) * Z + 16 : m.y * Z - 16; ctx.fillStyle = '#3b2f2a'; ctx.beginPath(); const tx = clamp((m.x + f.w / 2) * Z, tw / 2 + 2, W * Z - tw / 2 - 2); ctx.roundRect(tx - tw / 2, ty - 10, tw, 20, 8); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t, tx, ty + 1); } });
+  // início das pelúcias
+  if (S.inicio) { const x = S.inicio.x * Z, y = S.inicio.y * Z, r = Math.max(10, Z * 0.3); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = '#3b2f2a'; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  // pré-visualização sob o cursor
+  if (hover && !drag) {
+    if ((tool === 'door' || tool === 'window') && hover.seg) { ctx.strokeStyle = hover.segOk ? '#f5953a' : 'rgba(200,60,60,.7)'; ctx.lineWidth = wallPx + 4; ctx.lineCap = 'round'; line(...segPts(hover.seg, Z)); }
+    if ((tool === 'brush' || tool === 'erase' || tool === 'rect') && hover.inside) { ctx.fillStyle = 'rgba(245,149,58,.3)'; ctx.fillRect(hover.bx * Z, hover.by * Z, P * Z, P * Z); }
+    if (tool === 'furniture') drawFurnAt(ctx, ghost(hover), Z, 0.6);
+  }
+}
+function ghost(p) { const k = CAT[catSel], m = { tipo: catSel, nome: k.n, l: k.l, p: k.p, rot: placeRot, x: 0, y: 0 }, f = footprint(m); m.x = q(p.mx - f.w / 2); m.y = q(p.my - f.h / 2); return m; }
+function rectOf(d) { return [Math.min(d.x0, d.x1), Math.min(d.y0, d.y1), Math.max(d.x0, d.x1) + P, Math.max(d.y0, d.y1) + P]; }
+
+// ===================== Mouse, dedo e caneta =====================
+function pointer(e) {
+  const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) / zoom, my = (e.clientY - r.top) / zoom, inside = mx >= 0 && my >= 0 && mx < S.largura && my < S.altura;
+  const p = { mx, my, inside, bx: Math.floor(mx / P) * P, by: Math.floor(my / P) * P, seg: null, segOk: false };
+  if (tool === 'door' || tool === 'window') { const qx = q(mx), qy = q(my), dv = Math.abs(mx - qx), dh = Math.abs(my - qy);
+    // gruda na parede mais próxima
+    let best = null; for (const w of WALLS) { const d = w.lado === 'v' ? (my >= w.y - 0.3 && my <= w.y + w.c + 0.3 ? Math.abs(mx - w.x) : 9) : (mx >= w.x - 0.3 && mx <= w.x + w.c + 0.3 ? Math.abs(my - w.y) : 9); if (d < 0.45 && (!best || d < best.d)) best = { d, w }; }
+    if (best) { const w = best.w; p.seg = w.lado === 'v' ? { x: w.x, y: clamp(q(my - segLen / 2), 0, S.altura - segLen), lado: 'v', c: segLen } : { x: clamp(q(mx - segLen / 2), 0, S.largura - segLen), y: w.y, lado: 'h', c: segLen }; p.segOk = true; }
+    else if (Math.min(dv, dh) < 0.2 && inside) { p.seg = dv < dh ? { x: qx, y: q(my - segLen / 2), lado: 'v', c: segLen } : { x: q(mx - segLen / 2), y: qy, lado: 'h', c: segLen }; p.segOk = wallUnder(p.seg); } }
+  return p;
+}
+cv.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return; const p = pointer(e); cv.setPointerCapture(e.pointerId);
+  if (tool === 'rect' || (tool === 'erase' && e.shiftKey)) { if (!p.inside) return; drag = { kind: 'rect', x0: p.bx, y0: p.by, x1: p.bx, y1: p.by }; draw(); return; }
+  if (tool === 'brush' || tool === 'erase') { if (!p.inside) return; snapshot();
+    if (tool === 'erase') { const fi = furnitureAt(p.mx, p.my), di = segHit(S.portas, p.mx, p.my), wi = segHit(S.janelas, p.mx, p.my);
+      if (di >= 0) { S.portas.splice(di, 1); toast('Porta removida'); persist(); draw(); return; } if (wi >= 0) { S.janelas.splice(wi, 1); toast('Janela removida'); persist(); draw(); return; } if (fi >= 0) { S.moveis.splice(fi, 1); persist(); draw(); return; } }
+    drag = { kind: 'paint' }; fillM(p.bx, p.by, p.bx + P, p.by + P, tool === 'erase' ? 0 : roomSel); recompute(); draw(); return; }
+  if (tool === 'door' || tool === 'window') { const di = segHit(S.portas, p.mx, p.my), wi = segHit(S.janelas, p.mx, p.my);
+    if (di >= 0 || wi >= 0) { snapshot(); if (di >= 0) S.portas.splice(di, 1); else S.janelas.splice(wi, 1); toast(di >= 0 ? 'Porta removida' : 'Janela removida'); persist(); draw(); return; }
+    if (!p.seg || !p.segOk) return toast('Clique em cima de uma parede');
+    snapshot(); (tool === 'door' ? S.portas : S.janelas).push(p.seg); persist(); draw(); return; }
+  if (tool === 'furniture') { snapshot(); S.moveis.push(ghost(p)); sel = { k: 'm', i: S.moveis.length - 1 }; persist(); renderProps(); draw(); return; }
+  if (tool === 'spawn') { snapshot(); S.inicio = { x: q(p.mx), y: q(p.my) }; persist(); draw(); return; }
+  if (tool === 'move') {
+    const fi = furnitureAt(p.mx, p.my), di = segHit(S.portas, p.mx, p.my), wi = segHit(S.janelas, p.mx, p.my);
+    if (S.inicio && Math.hypot(p.mx - S.inicio.x, p.my - S.inicio.y) < 0.4) { snapshot(); sel = null; drag = { kind: 'spawn' }; }
+    else if (di >= 0 || wi >= 0) { const k = di >= 0 ? 'p' : 'j', i = di >= 0 ? di : wi, s = (k === 'p' ? S.portas : S.janelas)[i]; sel = { k, i }; snapshot(); drag = { kind: 'seg', s, off: s.lado === 'v' ? p.my - s.y : p.mx - s.x }; }
+    else if (fi >= 0) { const m = S.moveis[fi]; sel = { k: 'm', i: fi }; placeRot = m.rot; snapshot(); drag = { kind: 'move', dx: p.mx - m.x, dy: p.my - m.y }; }
+    else sel = null;
+    renderProps(); draw();
+  }
+});
+cv.addEventListener('pointermove', (e) => {
+  const p = pointer(e); hover = p;
+  $('stPos').textContent = p.inside ? `Posição: ${fmt(q(p.mx))} m × ${fmt(q(p.my))} m` : '';
+  if (drag?.kind === 'rect') { drag.x1 = clamp(p.bx, 0, S.largura - P); drag.y1 = clamp(p.by, 0, S.altura - P); }
+  if (drag?.kind === 'paint' && p.inside) { fillM(p.bx, p.by, p.bx + P, p.by + P, tool === 'erase' ? 0 : roomSel); recompute(); }
+  if (drag?.kind === 'move') { const m = S.moveis[sel.i]; m.x = q(p.mx - drag.dx); m.y = q(p.my - drag.dy); }
+  if (drag?.kind === 'seg') { const s = drag.s; if (s.lado === 'v') s.y = q(p.my - drag.off); else s.x = q(p.mx - drag.off); }
+  if (drag?.kind === 'spawn') S.inicio = { x: q(p.mx), y: q(p.my) };
+  draw();
+});
+function endDrag() {
+  if (drag?.kind === 'rect') { snapshot(); const [x0, y0, x1, y1] = rectOf(drag), id = tool === 'erase' ? 0 : roomSel; fillM(x0, y0, x1, y1, id); recompute(); }
+  if (drag) { drag = null; persist(); renderRooms(); draw(); }
+}
+cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('pointerleave', () => { hover = null; if (!drag) draw(); });
+$('stage').addEventListener('wheel', (e) => { if (mode === '3d') { e.preventDefault(); V3.scale = clamp(V3.scale * (e.deltaY < 0 ? 1.1 : 0.9), 8, 200); draw3D(); return; } if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); setZoom(zoom + (e.deltaY < 0 ? 10 : -10)); }, { passive: false });
+function setZoom(z) { zoom = clamp(z, 20, 140); resize(); }
+$('zin').onclick = () => setZoom(zoom + 10); $('zout').onclick = () => setZoom(zoom - 10);
+
+// ===================== Visão 3D (maquete) =====================
+const cv3 = $('cv3'), c3 = cv3.getContext('2d'), V3 = { yaw: -0.55, pitch: 0.85, scale: 0 };
+// caixas de cada móvel: [x0,x1, z0,z1 (0..1 dentro do móvel, fundo = 0, frente = 1), altura0, altura1 (m), cor, transparência]
+const legs = (h, col, s = 0.1) => [[0.03, 0.03 + s, 0.05, 0.05 + s * 1.5, 0, h, col], [0.97 - s, 0.97, 0.05, 0.05 + s * 1.5, 0, h, col], [0.03, 0.03 + s, 0.95 - s * 1.5, 0.95, 0, h, col], [0.97 - s, 0.97, 0.95 - s * 1.5, 0.95, 0, h, col]];
+const couch3 = (c) => [[0, 1, 0, 1, 0, 0.42, c], [0, 1, 0, 0.28, 0.42, 0.9, shade2(c, -0.12)], [0, 0.12, 0.28, 1, 0.42, 0.62, shade2(c, -0.08)], [0.88, 1, 0.28, 1, 0.42, 0.62, shade2(c, -0.08)]];
+function shade2(hex, k) { const n = parseInt(hex.slice(1), 16), f = (c) => clamp(Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k)), 0, 255); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => f(v).toString(16).padStart(2, '0')).join(''); }
+const MODEL = {
+  sofa: () => couch3('#8f93b8'), poltrona: () => couch3('#7fa8cf'),
+  cama_casal: () => [[0, 1, 0, 1, 0, 0.25, '#3a3f55'], [0, 1, 0, 1, 0.25, 0.5, '#f4f1ea'], [0.06, 0.46, 0.04, 0.2, 0.5, 0.6, '#ffffff'], [0.54, 0.94, 0.04, 0.2, 0.5, 0.6, '#ffffff'], [0, 1, 0.3, 1, 0.5, 0.55, '#a8d4e6']],
+  cama: () => [[0, 1, 0, 1, 0, 0.25, '#3a3f55'], [0, 1, 0, 1, 0.25, 0.5, '#f4f1ea'], [0.12, 0.88, 0.04, 0.2, 0.5, 0.6, '#ffffff'], [0, 1, 0.3, 1, 0.5, 0.55, '#f6b8cc']],
+  mesa: () => [...legs(0.7, '#b88655'), [0, 1, 0, 1, 0.7, 0.76, '#d9a874']],
+  mesinha: () => [...legs(0.42, '#ffd23f', 0.12), [0, 1, 0, 1, 0.42, 0.5, '#e0393d']],
+  escrivaninha: () => [...legs(0.72, '#2a2a2e', 0.06), [0, 1, 0, 1, 0.72, 0.77, '#d9a874'], [0.45, 0.55, 0.12, 0.22, 0.77, 0.9, '#2a2a2e'], [0.26, 0.74, 0.14, 0.2, 0.88, 1.25, '#2b2b40']],
+  cadeira: () => [...legs(0.42, '#5a3020', 0.14), [0.05, 0.95, 0.05, 0.95, 0.42, 0.48, '#efe2c8'], [0.05, 0.95, 0.05, 0.17, 0.48, 0.98, '#5a3020']],
+  estante: () => [[0, 1, 0, 1, 0, 1.9, '#d9a874'], [0.06, 0.94, 0.9, 1.02, 0.15, 0.5, '#e76f51'], [0.06, 0.94, 0.9, 1.02, 0.7, 1.05, '#2a9d8f'], [0.06, 0.94, 0.9, 1.02, 1.25, 1.6, '#9d8df1']],
+  armario: () => [[0, 1, 0, 1, 0, 2.05, '#f1e8d4']], rack: () => [[0, 1, 0, 1, 0, 0.65, '#d9a874']],
+  pc: () => [[0.15, 0.85, 0.05, 0.95, 0, 0.9, '#23232a'], [0.3, 0.7, 0.93, 0.99, 0.2, 0.7, '#ff3b3b']],
+  geladeira: () => [[0.04, 0.96, 0.04, 0.96, 0, 1.7, '#f8f8f5'], [0.15, 0.85, 0.2, 0.9, 1.7, 1.98, '#e3e6ea']],
+  fogao: () => [[0, 1, 0, 1, 0, 0.88, '#2a2a2e'], [0.15, 0.55, 0.15, 0.55, 0.88, 1.02, '#d8322f']],
+  pia: () => [[0, 1, 0, 1, 0, 0.82, '#3a2a22'], [0, 1, 0, 1, 0.82, 0.9, '#c8ccd2'], [0.3, 0.38, 0.05, 0.15, 0.9, 1.15, '#9aa3ad']],
+  maquina: () => [[0.04, 0.96, 0.04, 0.96, 0, 0.92, '#f4f4f2']],
+  vaso: () => [[0.12, 0.88, 0, 0.3, 0, 0.8, '#ffffff'], [0.18, 0.82, 0.3, 1, 0, 0.42, '#ffffff']],
+  pia_banho: () => [[0, 1, 0, 1, 0, 0.8, '#f1e8d4'], [0, 1, 0, 1, 0.8, 0.88, '#9a9a9a']],
+  chuveiro: () => [[0, 1, 0, 1, 0, 0.03, '#cfe9f2'], [0.45, 0.55, 0, 0.08, 0.03, 2.05, '#c8ccd2'], [0.3, 0.7, 0, 0.35, 2.05, 2.12, '#c8ccd2'], [0, 1, 0.97, 1, 0.03, 1.9, '#7fd18b', 0.3]],
+  tapete: () => [[0, 1, 0, 1, 0, 0.02, '#8a8a8a']],
+  planta: () => [[0.28, 0.72, 0.28, 0.72, 0, 0.35, '#d9734e'], [0.1, 0.9, 0.1, 0.9, 0.35, 1.0, '#4fb24d']],
+  ventilador: () => [[0.25, 0.75, 0.25, 0.75, 0, 0.06, '#3a3a3a'], [0.45, 0.55, 0.45, 0.55, 0.06, 1.2, '#3a3a3a'], [0.1, 0.9, 0.42, 0.58, 1.2, 1.75, '#55555c']],
+  caixa: () => [[0.04, 0.96, 0.04, 0.96, 0, 0.45, '#c99a66'], [0.5, 0.9, 0.2, 0.75, 0.45, 0.75, '#ffd23f']],
+  brinquedo: () => [[0.08, 0.44, 0.1, 0.46, 0, 0.2, '#ff6f91'], [0.5, 0.86, 0.2, 0.56, 0, 0.2, '#5aa9ff'], [0.14, 0.48, 0.55, 0.89, 0, 0.2, '#ffd23f'], [0.56, 0.88, 0.58, 0.9, 0, 0.3, '#7ac74f']],
+};
+function build3D() {
+  const B = [], T = S.parede, tall = $('tall').checked, WHt = tall ? 2.6 : 1.1;
+  const kindAt = (lado, x, y) => { const mid = lado === 'v' ? y + STEP / 2 : x + STEP / 2, on = (s) => s.lado === lado && Math.abs((lado === 'v' ? s.x : s.y) - (lado === 'v' ? x : y)) < 1e-6 && mid > (lado === 'v' ? s.y : s.x) && mid < (lado === 'v' ? s.y : s.x) + s.c; return S.portas.some(on) ? 'p' : S.janelas.some(on) ? 'j' : 'w'; };
+  const wbox = (lado, x, y, len, h0, h1, col, a) => B.push(lado === 'v' ? { x0: x - T / 2, x1: x + T / 2, y0: y, y1: y + len, h0, h1, col, a } : { x0: x, x1: x + len, y0: y - T / 2, y1: y + T / 2, h0, h1, col, a });
+  for (const w of WALLS) { // corta a parede em pedaços pequenos (ajuda a desenhar na ordem certa)
+    for (let t = 0; t < w.c - 1e-6;) { const x = w.lado === 'v' ? w.x : w.x + t, y = w.lado === 'v' ? w.y + t : w.y, k = kindAt(w.lado, x, y); let len = STEP;
+      if (len < 0.5 && t + STEP < w.c - 1e-6 && kindAt(w.lado, w.lado === 'v' ? x : x + STEP, w.lado === 'v' ? y + STEP : y) === k) len = 0.5;
+      if (k === 'w') wbox(w.lado, x, y, len, 0, WHt, '#f3ede2');
+      if (k === 'p' && tall) wbox(w.lado, x, y, len, 2.1, 2.6, '#f3ede2');
+      if (k === 'j') { wbox(w.lado, x, y, len, 0, 0.9, '#f3ede2'); wbox(w.lado, x, y, len, 0.9, tall ? 2.1 : 1.1, '#8fd0ff', 0.45); if (tall) wbox(w.lado, x, y, len, 2.1, 2.6, '#f3ede2'); }
+      t += len; } }
+  for (const m of S.moveis) { const f = footprint(m), parts = (MODEL[m.tipo] || MODEL.caixa)();
+    for (const [u0, u1, v0, v1, h0, h1, col, a] of parts) { const map = (u, v) => [[u, v], [1 - v, u], [1 - u, 1 - v], [v, 1 - u]][m.rot % 4], A = map(u0, v0), C = map(u1, v1);
+      B.push({ x0: m.x + Math.min(A[0], C[0]) * f.w, x1: m.x + Math.max(A[0], C[0]) * f.w, y0: m.y + Math.min(A[1], C[1]) * f.h, y1: m.y + Math.max(A[1], C[1]) * f.h, h0, h1, col, a }); } }
+  if (S.inicio) B.push({ x0: S.inicio.x - 0.15, x1: S.inicio.x + 0.15, y0: S.inicio.y - 0.15, y1: S.inicio.y + 0.15, h0: 0, h1: 0.5, col: '#ffd23f' });
+  // corta caixas grandes em pedaços de até 0,5 m para a ordem de desenho ficar certa
+  const out = []; for (const b of B) { const nx = Math.max(1, Math.ceil((b.x1 - b.x0) / 0.5 - 1e-6)), ny = Math.max(1, Math.ceil((b.y1 - b.y0) / 0.5 - 1e-6));
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) out.push({ ...b, x0: b.x0 + (b.x1 - b.x0) * i / nx, x1: b.x0 + (b.x1 - b.x0) * (i + 1) / nx, y0: b.y0 + (b.y1 - b.y0) * j / ny, y1: b.y0 + (b.y1 - b.y0) * (j + 1) / ny }); }
+  return out;
+}
+function draw3D() {
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = cv3.clientWidth, H = cv3.clientHeight; if (!W || !H) return;
+  if (cv3.width !== Math.round(W * dpr) || cv3.height !== Math.round(H * dpr)) { cv3.width = Math.round(W * dpr); cv3.height = Math.round(H * dpr); }
+  const c = c3; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [i, j, n] of RUNS) { x0 = Math.min(x0, i / Q); x1 = Math.max(x1, (i + n) / Q); y0 = Math.min(y0, j / Q); y1 = Math.max(y1, (j + 1) / Q); }
+  if (x0 > x1) { x0 = 0; y0 = 0; x1 = S.largura; y1 = S.altura; }
+  const ox = (x0 + x1) / 2, oy = (y0 + y1) / 2; if (!V3.scale) V3.scale = clamp(Math.min(W / ((x1 - x0) * 1.5 + 2), H / ((y1 - y0) * 1.2 + 3)), 8, 200);
+  const cyw = Math.cos(V3.yaw), syw = Math.sin(V3.yaw), sp = Math.sin(V3.pitch), cp = Math.cos(V3.pitch), s = V3.scale;
+  const Pj = (x, y, h) => { const X = x - ox, Y = y - oy; return [W / 2 + (X * cyw - Y * syw) * s, H / 2 + ((X * syw + Y * cyw) * sp - h * cp) * s]; };
+  const poly = (pts, fill, a = 1) => { c.globalAlpha = a; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = fill; c.lineWidth = 0.6; c.stroke(); c.globalAlpha = 1; };
+  // chão de cada cômodo
+  const cor = {}; S.comodos.forEach(r => { cor[r.id] = r.cor; });
+  for (const [i, j, n, id] of RUNS) poly([Pj(i / Q, j / Q, 0), Pj((i + n) / Q, j / Q, 0), Pj((i + n) / Q, (j + 1) / Q, 0), Pj(i / Q, (j + 1) / Q, 0)], cor[id] || '#dddddd');
+  c.strokeStyle = 'rgba(59,47,42,.12)'; c.lineWidth = 1; c.beginPath(); for (const [i, j, n] of RUNS) if (j % Q === 0) { const a = Pj(i / Q, j / Q, 0), b = Pj((i + n) / Q, j / Q, 0); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); } c.stroke();
+  const sums = {}; for (const [i, j, n, id] of RUNS) { const t = sums[id] || (sums[id] = { x: 0, y: 0, n: 0 }); t.x += (i + n / 2) * n; t.y += (j + 0.5) * n; t.n += n; }
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${clamp(s * 0.3, 10, 18)}px "Baloo 2", sans-serif`; c.fillStyle = 'rgba(59,47,42,.55)';
+  for (const id in sums) { const r = roomById(+id), t = sums[id]; if (r) { const p = Pj(t.x / t.n / Q, t.y / t.n / Q, 0); c.fillText(r.nome, p[0], p[1]); } }
+  // caixas: do fundo para a frente
+  const B = build3D(); for (const b of B) { const X = (b.x0 + b.x1) / 2 - ox, Y = (b.y0 + b.y1) / 2 - oy; b.d = X * syw + Y * cyw + b.h0 * 0.01 + (b.a ? 0.02 : 0); }
+  B.sort((a, b) => a.d - b.d);
+  for (const b of B) { const a = b.a || 1, top = [Pj(b.x0, b.y0, b.h1), Pj(b.x1, b.y0, b.h1), Pj(b.x1, b.y1, b.h1), Pj(b.x0, b.y1, b.h1)], bot = [Pj(b.x0, b.y0, b.h0), Pj(b.x1, b.y0, b.h0), Pj(b.x1, b.y1, b.h0), Pj(b.x0, b.y1, b.h0)];
+    const side = (i, j, k) => poly([top[i], top[j], bot[j], bot[i]], shade(b.col, k), a);
+    if (-cyw > 0) side(0, 1, -0.3); if (cyw > 0) side(3, 2, -0.3); if (-syw > 0) side(0, 3, -0.16); if (syw > 0) side(1, 2, -0.16);
+    poly(top, b.col, a); }
+}
+let orbit = null;
+cv3.addEventListener('pointerdown', (e) => { orbit = { x: e.clientX, y: e.clientY }; cv3.setPointerCapture(e.pointerId); cv3.style.cursor = 'grabbing'; });
+cv3.addEventListener('pointermove', (e) => { if (!orbit) return; V3.yaw += (e.clientX - orbit.x) * 0.008; V3.pitch = clamp(V3.pitch + (e.clientY - orbit.y) * 0.006, 0.3, 1.5); orbit = { x: e.clientX, y: e.clientY }; draw3D(); });
+const endOrbit = () => { orbit = null; cv3.style.cursor = 'grab'; }; cv3.addEventListener('pointerup', endOrbit); cv3.addEventListener('pointercancel', endOrbit);
+$('rl').onclick = () => { V3.yaw -= Math.PI / 4; draw3D(); }; $('rr').onclick = () => { V3.yaw += Math.PI / 4; draw3D(); }; $('tall').onchange = draw3D;
+function setMode(m) { mode = m; $('wrap').hidden = m === '3d'; $('wrap3').hidden = m !== '3d'; $('v2d').setAttribute('aria-pressed', m === '2d'); $('v3d').setAttribute('aria-pressed', m === '3d'); $('stPos').textContent = ''; if (m === '3d') draw3D(); else resize(); }
+$('v2d').onclick = () => setMode('2d'); $('v3d').onclick = () => setMode('3d');
+addEventListener('resize', () => { if (mode === '3d') draw3D(); });
+
+// ===================== Teclado =====================
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input, select, textarea')) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); return; }
+  if (e.ctrlKey || e.metaKey) return;
+  if (k === 'r') { rotateSel(e.shiftKey ? -1 : 1); return; }
+  const t = TOOLS.find(t => t[2].toLowerCase() === k); if (t) { setTool(t[0]); return; }
+  if (k === 'delete' || k === 'backspace') deleteSel();
+  if (k === '+' || k === '=') setZoom(zoom + 10); if (k === '-') setZoom(zoom - 10);
+});
+
+// ===================== Tamanho, arquivos e modelos =====================
+function setSize(w, h) {
+  w = clamp(w | 0, 4, 40); h = clamp(h | 0, 4, 40); if (w === S.largura && h === S.altura) return; snapshot();
+  const nw = w * Q, nh = h * Q, n = Array(nw * nh).fill(0); for (let j = 0; j < Math.min(nh, GH); j++) for (let i = 0; i < Math.min(nw, GW); i++) n[j * nw + i] = S.celulas[j * GW + i];
+  S.celulas = n; S.largura = w; S.altura = h; refreshAll();
+}
+$('gw').onchange = () => setSize(+$('gw').value, S.altura); $('gh').onchange = () => setSize(S.largura, +$('gh').value);
+$('wallT').onchange = (e) => { snapshot(); S.parede = +e.target.value; persist(); draw(); };
+$('save').onclick = () => { const blob = new Blob([JSON.stringify(S)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'planta-ape.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Planta salva como planta-ape.json'); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('JSON copiado! Pode colar na conversa.'); } catch (e) { toast('Não deu para copiar aqui'); } };
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const d = migrate(JSON.parse(await f.text())); snapshot(); S = d; sel = null; roomSel = S.comodos[0]?.id || 0; V3.scale = 0; refreshAll(); toast('Planta aberta'); } catch (err) { toast(err.message || 'Não consegui abrir esse arquivo'); } e.target.value = ''; };
+$('tpl').onclick = () => { snapshot(); S = example(); sel = null; V3.scale = 0; refreshAll(); toast('Planta de exemplo carregada (Ctrl+Z desfaz)'); };
+$('clear').onclick = () => { snapshot(); S = blank(S.largura, S.altura); sel = null; refreshAll(); toast('Tudo limpo (Ctrl+Z desfaz)'); };
+$('undo').onclick = undo; $('redo').onclick = redo;
+// manda a planta para o jogo (index.html na mesma pasta) e abre o jogo
+$('play').onclick = () => { if (!Object.keys(AREA).length) return toast('Desenhe pelo menos um cômodo antes de jogar'); try { localStorage.setItem('planta-ape-jogo', JSON.stringify(S)); location.href = 'index.html'; } catch (err) { toast('Não deu para passar a planta direto. Salve o arquivo e abra no jogo.'); } };
+
+function refreshAll() { recompute(); persist(); renderTools(); renderRooms(); renderProps(); syncUndo(); if (mode === '3d') draw3D(); else resize(); }
+renderCat(); refreshAll();
+document.fonts && document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
