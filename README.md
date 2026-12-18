@@ -18,6 +18,7 @@ Abra o `index.html` no navegador (dois cliques no arquivo). Se quiser publicar, 
 | Trocar de pelúcia | C | M |
 | Mãos · abraço · dança · sentar | 1 2 3 4 | 7 8 9 0 |
 
+- **Tab** (ou o botão Select/View de qualquer controle) troca as pelúcias entre os dois jogadores. Cada um continua no seu lugar, com o seu controle.
 - **T** troca as telas de lado e **H** mostra os controles.
 - Dois controles de videogame também funcionam. LB/RB trocam de pelúcia.
 
