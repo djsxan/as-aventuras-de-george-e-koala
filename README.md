@@ -33,6 +33,16 @@ Abra o `index.html` no navegador (dois cliques no arquivo). Se quiser publicar, 
 
 Quem não está sendo jogado vira amigo, acompanha os jogadores pela casa e entra nas brincadeiras.
 
+## Quem vai brincar
+
+Ao apertar **Jogar**, o jogo pergunta como vocês vão brincar:
+
+- **1 jogador**: a tela inteira é de quem joga. Os outros amigos acompanham e fazem a parte de dois: pulam na ponta alta da gangorra e sobem no outro botão do coreto. No teclado, as duas mãos (W A S D ou setas) controlam a mesma pelúcia. No celular e no tablet aparecem botões na tela.
+- **2 na mesma tela**: a tela dividida de sempre, com teclado ou dois controles.
+- **2 com outro aparelho**: o jogo mostra um código de sala e um QR code. No celular, tablet ou outro computador, o Jogador 2 abre o link (`controle.html`) e escolhe entre ver o jogo na tela dele ou usar o aparelho só como controle. Os dois aparelhos precisam de internet. A conexão é feita pelo [PeerJS](https://peerjs.com), e depois os comandos e a imagem vão direto de um aparelho para o outro.
+
+O modo também pode ser trocado durante o jogo em **Opções**.
+
 ## Aventura 1: A Corrida da Chuva
 
 O apartamento agora é o lobby. Na sala tem um portal brilhante: quando os dois jogadores ficam juntos dentro dele, a turma parte para a **Pracinha do Bairro**.

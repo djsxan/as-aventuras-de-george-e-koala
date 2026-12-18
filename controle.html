@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#fdf3e1">
+<title>Jogador 2 · Koala, George & Amigos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* Tela do Jogador 2 no celular, tablet ou outro computador: mesma cara de brinquedo do jogo */
+:root{color-scheme:light;--ink:#3b2f2a;--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#fdf3e1;color:var(--ink);font:16px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{background:repeating-linear-gradient(90deg,#ffe9a8 0 34px,#fff1c4 34px 68px)}
+.screen{position:fixed;inset:0;display:flex;padding:12px;z-index:10;overflow:auto}
+.screen>.panel{margin:auto}
+.screen[hidden],[hidden]{display:none!important}
+.panel{max-width:560px;width:100%;text-align:center;background:#fff6e4;border:5px solid var(--wood);border-radius:28px;box-shadow:0 10px 0 var(--wood),0 24px 50px rgba(60,25,5,.3);padding:22px 20px;max-height:calc(100% - 20px);overflow:auto}
+h1{font:400 clamp(30px,7vw,46px)/1.05 "Lilita One","Baloo 2",sans-serif;margin:0 0 4px;color:var(--toyY);-webkit-text-stroke:3px var(--wood);paint-order:stroke fill;text-shadow:0 4px 0 var(--wood)}
+.sub{font-weight:600;font-size:17px;margin:0 0 14px}
+label.big{display:block;font:400 20px "Lilita One","Baloo 2",sans-serif;color:var(--wood);margin:6px 0}
+#code{font:400 52px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:10px;text-align:center;text-transform:uppercase;width:250px;padding:8px 0 4px 10px;border:4px solid var(--wood);border-radius:18px;background:#fff;color:var(--toyR);box-shadow:inset 0 4px 0 rgba(0,0,0,.06)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.choice button{font:inherit;background:#fff;border:4px solid var(--wood);border-radius:18px;padding:12px 8px;box-shadow:0 5px 0 var(--wood);color:var(--ink);cursor:pointer}
+.choice button b{display:block;font:400 19px "Lilita One","Baloo 2",sans-serif;color:var(--wood)}
+.choice button small{font-size:13px;opacity:.8}
+.choice button.sel{background:#bdeab0;transform:translateY(3px);box-shadow:0 2px 0 var(--wood)}
+.toybtn{font:400 26px/1 "Lilita One","Baloo 2",sans-serif;color:#fff;padding:14px 34px;min-height:56px;border-radius:22px;border:4px solid var(--wood);background:linear-gradient(#ff7a55,var(--toyR));box-shadow:0 8px 0 var(--wood),inset 0 4px 0 rgba(255,255,255,.45);text-shadow:0 3px 0 rgba(90,30,0,.35);cursor:pointer}
+.toybtn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--wood)}
+.toybtn.blue{background:linear-gradient(#6cc8ff,var(--toyB))}
+#joinMsg{font-weight:700;min-height:24px;margin:12px 0 0}#joinMsg.err{color:#c0392b}
+#game{position:fixed;inset:0}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#d7f0ff}
+#pad{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 20px 140px;text-align:center}
+#pad .me{width:120px;height:120px;border-radius:50%;border:6px solid var(--wood);box-shadow:0 6px 0 var(--wood);background:#f7ec9e}
+#pad .who{font:400 36px "Lilita One","Baloo 2",sans-serif;color:var(--wood)}
+#pad .look{font-weight:700;font-size:16px;max-width:420px}
+.badge{position:fixed;top:10px;left:10px;display:flex;gap:8px;align-items:center;padding:4px 14px 4px 6px;border-radius:999px;background:#fff;border:3px solid var(--wood);box-shadow:0 4px 0 var(--wood);font-weight:700;pointer-events:none;z-index:4;max-width:46vw}
+.badge i{width:26px;height:26px;border-radius:50%;display:block;border:3px solid #fff;box-shadow:0 0 0 2px rgba(59,47,42,.2);flex:none}
+.badge small{font-weight:500;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mission{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border-radius:16px;background:#fff;border:3px solid var(--wood);box-shadow:0 4px 0 var(--wood);pointer-events:none;font-weight:700;font-size:13px;white-space:nowrap;z-index:4}
+#mission span{padding:1px 8px;border-radius:10px;background:#f5efe6}#mission span.ok{background:#bdeab0}#mission span.rain{background:#c9d6ea}
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100% - 320px));display:flex;justify-content:center;pointer-events:none;z-index:4}
+#hint div{background:rgba(255,255,255,.95);padding:6px 14px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:0 3px 0 rgba(59,47,42,.18);text-align:center}
+#hint div:empty{display:none}
+#tools{position:fixed;left:10px;bottom:10px;display:flex;gap:6px;z-index:8}
+#tools button{font:700 13px "Baloo 2",sans-serif;padding:4px 12px;border-radius:999px;border:3px solid var(--wood);background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--wood)}
+#status{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9;background:rgba(70,35,10,.45);padding:20px}
+#status .panel{max-width:420px}
+#keysTip{font-size:14px;margin:10px 0 0;opacity:.8}
+@media (max-height:520px){h1{font-size:30px}.sub{display:none}#code{font-size:38px;width:200px}.choice{margin:8px 0}.choice button{padding:6px}.choice button small{display:none}.toybtn{font-size:22px;padding:10px 28px;min-height:46px}#keysTip{display:none}.panel{padding:14px}}
+@media (max-height:420px){#mission{font-size:12px}.badge{font-size:14px}}
+.tZone{position:fixed;left:0;top:0;bottom:0;width:52%;touch-action:none;z-index:6}
+.tStick{position:fixed;width:126px;height:126px;margin:-63px 0 0 -63px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid rgba(91,46,18,.45);pointer-events:none;display:none;z-index:7}
+.tStick.on{display:block}
+.tKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;border:4px solid #5b2e12;box-shadow:0 4px 0 #5b2e12}
+.tBtns{position:fixed;right:16px;bottom:16px;display:grid;grid-template-columns:auto auto;gap:10px;align-items:end;z-index:7;touch-action:none}
+.tb{font:400 19px "Lilita One","Baloo 2",sans-serif;color:#fff;width:80px;height:80px;border-radius:50%;border:4px solid #5b2e12;box-shadow:0 5px 0 #5b2e12,inset 0 3px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(90,30,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.tb.j{width:100px;height:100px;font-size:23px;background:linear-gradient(#ff7a55,#e8452c)}
+.tb.p{background:linear-gradient(#ffd75e,#f0a91c)}
+.tb.s{background:linear-gradient(#6cc8ff,#2b8de0)}
+.tb.w{background:linear-gradient(#7ee08a,#3cb553)}
+.tb.on{transform:translateY(4px);box-shadow:0 1px 0 #5b2e12,inset 0 3px 0 rgba(255,255,255,.4)}
+.tEm{position:fixed;right:12px;top:62px;display:flex;gap:6px;z-index:7;touch-action:none}
+.tEm button{font:700 14px "Baloo 2",sans-serif;padding:5px 11px;border-radius:999px;border:3px solid #5b2e12;background:#fff;color:#3b2f2a;box-shadow:0 3px 0 #5b2e12;touch-action:none;user-select:none;-webkit-user-select:none}
+.tEm button.on{transform:translateY(3px);box-shadow:none}
+</style>
+</head>
+<body>
+<div id="join" class="screen">
+  <div class="panel">
+    <h1>Jogador 2</h1>
+    <p class="sub">Koala, George &amp; Amigos</p>
+    <label class="big" for="code">Código da sala</label>
+    <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="····">
+    <div class="choice">
+      <button id="cScreen" class="sel"><b>Ver o jogo aqui</b><small>A tela do Jogador 2 aparece neste aparelho</small></button>
+      <button id="cPad"><b>Só controle</b><small>O jogo fica na tela do outro aparelho</small></button>
+    </div>
+    <button class="toybtn" id="go">Entrar</button>
+    <p id="joinMsg"></p>
+    <p id="keysTip" hidden>No computador: setas ou W A S D andam, Espaço pula, F poder, R skate, C troca de pelúcia, 1 2 3 4 mãos · abraço · dança · sentar.</p>
+  </div>
+</div>
+<div id="game" hidden>
+  <video id="video" autoplay playsinline muted></video>
+  <div id="pad" hidden><div class="me" id="meDot"></div><div class="who" id="meName">Jogador 2</div><p class="look">Olhe a tela do outro aparelho: você é o lado direito.</p></div>
+  <div class="badge"><i id="bDot"></i><b id="bName">Jogador 2</b> <small id="bSub"></small></div>
+  <div id="mission"><span id="m1"></span><span id="m2"></span><span id="m3"></span></div>
+  <div id="hint"><div></div></div>
+  <div id="touch"></div>
+  <div id="tools"><button id="full">Tela cheia</button><button id="leave">Sair</button></div>
+</div>
+<div id="status" hidden><div class="panel"><h1 id="stT">Opa!</h1><p class="sub" id="stP"></p><button class="toybtn blue" id="stBtn">Conectar de novo</button></div></div>
+<script>
+// ---------- Controle de toque (celular e tablet) ----------
+// Mesmo código no jogo e no controle.html: um joystick que aparece onde o dedo encosta,
+// do lado esquerdo, e botões grandes do lado direito.
+function makeTouchPad(host, onMove, onBtn) {
+  host.innerHTML = '<div class="tZone"></div><div class="tStick"><div class="tKnob"></div></div>' +
+    '<div class="tBtns"><button data-b="power" class="tb p">Poder</button><button data-b="skate" class="tb s">Skate</button>' +
+    '<button data-b="swap" class="tb w">Trocar</button><button data-b="jump" class="tb j">Pular</button></div>' +
+    '<div class="tEm"><button data-b="em0">Mãos</button><button data-b="em1">Abraço</button><button data-b="em2">Dança</button><button data-b="em3">Sentar</button></div>';
+  const zone = host.querySelector('.tZone'), stick = host.querySelector('.tStick'), knob = host.querySelector('.tKnob'), R = 58;
+  let sid = null, ox = 0, oy = 0;
+  const move = (e) => {
+    let dx = e.clientX - ox, dy = e.clientY - oy; const d = Math.hypot(dx, dy);
+    if (d > R) { dx = dx / d * R; dy = dy / d * R; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    const k = Math.min(1, d / R) < 0.18 ? 0 : 1; onMove(dx / R * k, dy / R * k);
+  };
+  zone.addEventListener('pointerdown', (e) => { e.preventDefault(); if (sid !== null) return; sid = e.pointerId; try { zone.setPointerCapture(sid); } catch (err) { /* tudo bem */ } ox = e.clientX; oy = e.clientY; stick.style.left = ox + 'px'; stick.style.top = oy + 'px'; stick.classList.add('on'); move(e); });
+  zone.addEventListener('pointermove', (e) => { if (e.pointerId === sid) move(e); });
+  const end = (e) => { if (e.pointerId !== sid) return; sid = null; stick.classList.remove('on'); knob.style.transform = ''; onMove(0, 0); };
+  zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+  host.querySelectorAll('button[data-b]').forEach((b) => {
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); onBtn(b.dataset.b); if (navigator.vibrate) navigator.vibrate(12); });
+    const up = () => b.classList.remove('on'); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
+}
+const $ = (id) => document.getElementById(id);
+const PEER_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', PREFIX = 'koala-george-amigos-';
+const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+const params = new URLSearchParams(location.search);
+$('code').value = (params.get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+$('keysTip').hidden = isTouch;
+let wantScreen = true, peer = null, conn = null, inGame = false, joinTimer = 0, wake = null;
+const pick = (v) => { wantScreen = v; $('cScreen').classList.toggle('sel', v); $('cPad').classList.toggle('sel', !v); };
+$('cScreen').onclick = () => pick(true); $('cPad').onclick = () => pick(false);
+$('code').addEventListener('input', () => { $('code').value = $('code').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); });
+$('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
+const msg = (t, err = false) => { setText($('joinMsg'), t); $('joinMsg').classList.toggle('err', err); };
+const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+function status(title, text, btn = true) { setText($('stT'), title); setText($('stP'), text); $('stBtn').hidden = !btn; $('status').hidden = false; }
+
+async function join() {
+  const code = $('code').value.trim().toUpperCase();
+  if (code.length !== 4) { msg('O código da sala tem 4 letras e números.', true); return; }
+  msg('Conectando...'); $('status').hidden = true;
+  try { if (!window.Peer) await loadScript(PEER_URL); } catch (e) { msg('Não consegui carregar a conexão. Confira a internet.', true); return; }
+  try { if (isTouch && document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) { /* tudo bem */ }
+  try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* tudo bem */ }
+  if (!peer || peer.destroyed) {
+    peer = new window.Peer({ debug: 0 });
+    peer.on('call', (call) => { call.answer(); call.on('stream', (st) => { const v = $('video'); v.srcObject = st; v.play().catch(() => {}); }); });
+    peer.on('error', (e) => {
+      clearTimeout(joinTimer);
+      if (e.type === 'peer-unavailable') { if (inGame) lost(); else msg('Não achei essa sala. Confira o código na tela do jogo.', true); }
+      else if (inGame) lost(); else msg('A conexão falhou (' + (e.type || 'erro') + '). Tente de novo.', true);
+    });
+    peer.on('disconnected', () => { if (!peer.destroyed) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+    try { await new Promise((ok, no) => { peer.on('open', ok); setTimeout(() => no(new Error('tempo')), 12000); }); }
+    catch (e) { msg('Não consegui me conectar. Confira a internet e tente de novo.', true); peer.destroy(); peer = null; return; }
+  }
+  if (conn) { try { conn.close(); } catch (e) { /* tudo bem */ } }
+  const c = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' }); conn = c;
+  joinTimer = setTimeout(() => { if (!c.open) { msg('Não achei essa sala. Confira o código na tela do jogo.', true); if (inGame) lost(); } }, 9000);
+  c.on('open', () => { clearTimeout(joinTimer); history.replaceState(null, '', '?sala=' + code); c.send({ t: 'hello', screen: wantScreen, w: innerWidth, h: innerHeight }); enterGame(); });
+  c.on('data', onMsg);
+  c.on('close', () => { if (conn === c) lost(); });
+}
+$('go').onclick = join; $('stBtn').onclick = join;
+
+function enterGame() {
+  inGame = true; $('join').hidden = true; $('status').hidden = true; $('game').hidden = false;
+  $('video').hidden = !wantScreen; $('pad').hidden = wantScreen;
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then((w) => { wake = w; }).catch(() => {});
+}
+function lost() {
+  if (!inGame) return;
+  status('A conexão caiu', 'O jogo continua no outro aparelho. Toque para entrar de novo com o mesmo código.');
+}
+function onMsg(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'hud') {
+    setText($('bName'), m.n || ''); setText($('bSub'), m.s || ''); $('bDot').style.background = m.css || '#f7ec9e';
+    setText($('meName'), m.n || ''); $('meDot').style.background = m.css || '#f7ec9e';
+    setText($('hint').firstElementChild, m.h || '');
+    (m.m || []).forEach(([txt, cls], i) => { const el = $('m' + (i + 1)); setText(el, txt); el.className = cls || ''; });
+  } else if (m.t === 'full') { inGame = false; $('game').hidden = true; $('join').hidden = false; msg('Essa sala já tem um Jogador 2.', true); }
+  else if (m.t === 'bye') { status('Fim da brincadeira', 'O jogo fechou a sala. Para jogar de novo, escolha "2 com outro aparelho" no jogo.', false); inGame = false; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && inGame && navigator.wakeLock) navigator.wakeLock.request('screen').then((w) => { wake = w; }).catch(() => {}); });
+
+// ---------- comandos: toque, teclado e controle de videogame ----------
+const T = { x: 0, z: 0 }, K = {}, out = { x: 0, z: 0, head: 0 };
+let sentAt = 0, last = '';
+const send = (o) => { if (conn && conn.open) try { conn.send(o); } catch (e) { /* tudo bem */ } };
+const press = (b) => send({ t: 'b', b });
+if (isTouch) makeTouchPad($('touch'), (x, z) => { T.x = x; T.z = z; }, press);
+const BTN = { Space: 'jump', Enter: 'jump', KeyF: 'power', KeyL: 'power', KeyR: 'skate', KeyK: 'skate', KeyC: 'swap', KeyM: 'swap', Digit1: 'em0', Digit2: 'em1', Digit3: 'em2', Digit4: 'em3', Digit7: 'em0', Digit8: 'em1', Digit9: 'em2', Digit0: 'em3' };
+addEventListener('keydown', (e) => { if (!inGame) return; if (BTN[e.code] || /^Arrow/.test(e.code)) e.preventDefault(); K[e.code] = true; if (!e.repeat && BTN[e.code]) press(BTN[e.code]); });
+addEventListener('keyup', (e) => { K[e.code] = false; });
+addEventListener('blur', () => { for (const k in K) K[k] = false; });
+let gpPrev = [];
+function loop(now) {
+  requestAnimationFrame(loop); if (!inGame) return;
+  let x = T.x, z = T.z, head = 0;
+  const kx = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0), kz = (K.KeyS || K.ArrowDown ? 1 : 0) - (K.KeyW || K.ArrowUp ? 1 : 0);
+  if (kx || kz) { x = kx; z = kz; }
+  head = (K.KeyQ || K.Comma ? 1 : 0) - (K.KeyE || K.Period ? 1 : 0);
+  const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(Boolean) : null;
+  if (gp) {
+    const dz = (v) => (Math.abs(v) > 0.2 ? v : 0);
+    if (dz(gp.axes[0]) || dz(gp.axes[1])) { x = dz(gp.axes[0]); z = dz(gp.axes[1]); }
+    if (dz(gp.axes[2] || 0)) head = -gp.axes[2];
+    const b = (i) => gp.buttons[i] && gp.buttons[i].pressed, e = (i) => b(i) && !gpPrev[i];
+    if (e(0)) press('jump'); if (e(2)) press('power'); if (e(3)) press('skate'); if (e(4) || e(5)) press('swap');
+    [12, 1, 13, 14].forEach((bi, i) => { if (e(bi)) press('em' + i); });
+    gpPrev = gp.buttons.map((bt) => bt.pressed);
+  }
+  out.x = Math.round(x * 100) / 100; out.z = Math.round(z * 100) / 100; out.head = head;
+  const s = out.x + ',' + out.z + ',' + out.head;
+  if ((s !== last && now - sentAt > 30) || now - sentAt > 500) { last = s; sentAt = now; send({ t: 'in', x: out.x, z: out.z, head: out.head }); }
+}
+requestAnimationFrame(loop);
+let rsT = 0; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => send({ t: 'size', w: innerWidth, h: innerHeight }), 300); });
+$('full').onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* tudo bem */ } };
+$('leave').onclick = () => { inGame = false; try { conn && conn.close(); } catch (e) { /* tudo bem */ } location.href = location.pathname; };
+addEventListener('pagehide', () => send({ t: 'bye' }));
+</script>
+</body>
+</html>

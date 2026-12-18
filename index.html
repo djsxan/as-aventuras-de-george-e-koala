@@ -93,6 +93,48 @@ body.menu .badge,body.menu #mission,body.menu .hint,body.menu #divider,body.menu
 #wipe h2{margin:4px 0 10px;font:400 clamp(44px,8vw,100px)/1 "Lilita One","Baloo 2",sans-serif;color:#fff;-webkit-text-stroke:5px var(--wood);paint-order:stroke fill;text-shadow:0 6px 0 var(--wood)}
 #wipeS{max-width:640px;margin:0 auto!important;font-weight:600!important}
 #mission span.rain{background:#c9d6ea}
+.tZone{position:fixed;left:0;top:0;bottom:0;width:52%;touch-action:none;z-index:6}
+.tStick{position:fixed;width:126px;height:126px;margin:-63px 0 0 -63px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid rgba(91,46,18,.45);pointer-events:none;display:none;z-index:7}
+.tStick.on{display:block}
+.tKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;border:4px solid #5b2e12;box-shadow:0 4px 0 #5b2e12}
+.tBtns{position:fixed;right:16px;bottom:16px;display:grid;grid-template-columns:auto auto;gap:10px;align-items:end;z-index:7;touch-action:none}
+.tb{font:400 19px "Lilita One","Baloo 2",sans-serif;color:#fff;width:80px;height:80px;border-radius:50%;border:4px solid #5b2e12;box-shadow:0 5px 0 #5b2e12,inset 0 3px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(90,30,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.tb.j{width:100px;height:100px;font-size:23px;background:linear-gradient(#ff7a55,#e8452c)}
+.tb.p{background:linear-gradient(#ffd75e,#f0a91c)}
+.tb.s{background:linear-gradient(#6cc8ff,#2b8de0)}
+.tb.w{background:linear-gradient(#7ee08a,#3cb553)}
+.tb.on{transform:translateY(4px);box-shadow:0 1px 0 #5b2e12,inset 0 3px 0 rgba(255,255,255,.4)}
+.tEm{position:fixed;right:12px;top:62px;display:flex;gap:6px;z-index:7;touch-action:none}
+.tEm button{font:700 14px "Baloo 2",sans-serif;padding:5px 11px;border-radius:999px;border:3px solid #5b2e12;background:#fff;color:#3b2f2a;box-shadow:0 3px 0 #5b2e12;touch-action:none;user-select:none;-webkit-user-select:none}
+.tEm button.on{transform:translateY(3px);box-shadow:none}
+
+body.solo #b2,body.solo #h2,body.solo #divider{display:none}
+body.solo #h1,body.solo.swap #h1{width:calc(100% - 40px);left:20px}
+body.solo #b1,body.solo.swap #b1{left:12px}
+body.menu #touch,body.menu #netTag{display:none}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0 22px}
+.modeCard{font:inherit;cursor:pointer;background:#fff;border:4px solid var(--wood);border-radius:24px;box-shadow:0 7px 0 var(--wood);padding:18px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);transition:transform .12s}
+.modeCard:hover{transform:translateY(-4px) rotate(-1deg)}.modeCard:active{transform:translateY(5px);box-shadow:0 2px 0 var(--wood)}
+.modeCard b{font:400 25px "Lilita One","Baloo 2",sans-serif;color:var(--wood)}
+.modeCard small{font-size:15px;line-height:1.25;opacity:.8}
+.ic{display:flex;gap:6px;align-items:flex-end;height:64px}
+.ic i{width:52px;height:52px;border-radius:50%;border:4px solid var(--wood);background:#cdc6c2;box-shadow:inset -6px -6px 0 rgba(0,0,0,.08)}
+.ic.two i:last-child,.ic.net i{background:#f7ec9e}
+.ic.net em{width:30px;height:50px;border-radius:8px;border:4px solid var(--wood);background:#6cc8ff;box-shadow:inset 0 -8px 0 #fff}
+#netBox{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+#qr{width:210px;height:210px;background:#fff;border:4px solid var(--wood);border-radius:18px;padding:8px;display:grid;place-items:center;box-shadow:0 6px 0 var(--wood);font-weight:700}
+#qr img{width:100%;height:100%;image-rendering:pixelated}
+.netInfo{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:360px}
+.netInfo small{font-weight:700;opacity:.7}
+#netCode{font:400 64px/1 "Lilita One","Baloo 2",sans-serif;letter-spacing:8px;color:var(--toyR);-webkit-text-stroke:3px var(--wood);paint-order:stroke fill;text-shadow:0 4px 0 var(--wood)}
+#netLink{font-size:14px;word-break:break-all;color:var(--toyB);font-weight:700}
+#netStatus{font-weight:700;margin:4px 0 0}#netStatus.err{color:#c0392b}
+#netTag{position:fixed;right:12px;top:12px;z-index:5;font:700 14px "Baloo 2",sans-serif;padding:5px 14px;border-radius:999px;border:3px solid var(--wood);background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--wood);cursor:pointer}
+#netTag.ok{background:#bdeab0}
+#netTag[hidden],#touch[hidden]{display:none}
+#touchMenu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:7;width:48px;height:48px;border-radius:50%;border:3px solid var(--wood);background:#fff;font:400 18px "Lilita One",sans-serif;color:var(--wood);box-shadow:0 3px 0 var(--wood)}
+body.touchOn #h1{top:64px;bottom:auto;left:12px;width:calc(100% - 380px);justify-content:flex-start}body.touchOn .hint div{font-size:14px;padding:5px 12px}body.touchOn #helpTag{display:none}
+.mini.sel{background:#bdeab0}
 </style>
 <div id="intro" class="screen">
   <div class="title"><h1 id="logo">Koala, George<br><span class="amp">&amp; Amigos</span></h1><p class="tag">Aventuras de pelúcia</p></div>
@@ -127,6 +169,7 @@ body.menu .badge,body.menu #mission,body.menu .hint,body.menu #divider,body.menu
         <dt><kbd>K</kbd></dt><dd>skate, patins ou barriga</dd>
         <dt><kbd>M</kbd></dt><dd>trocar de pelúcia</dd>
         <dt><kbd>7</kbd><kbd>8</kbd><kbd>9</kbd><kbd>0</kbd></dt><dd>mãos · abraço · dança · sentar</dd></dl></div>
+      <div class="card"><h2>Sozinho ou com outro aparelho</h2><p>Em <b>1 jogador</b>, os amigos acompanham e fazem a parte de dois: pulam na gangorra e sobem no outro botão do coreto. Em <b>2 com outro aparelho</b>, o Jogador 2 entra pelo celular, tablet ou outro computador com o código da sala. No celular e no tablet aparecem botões na tela.</p></div>
       <div class="card"><h2>Aventura 1: A Corrida da Chuva</h2><p>A chuva está chegando na pracinha! Corram até o coreto, quebrem caixas, juntem peças e ajudem o menino da pipa, a menina do escorregador, o vovô das flores e o cachorrinho perdido. No fim, um em cada botão brilhante monta o telhado do coreto.</p></div>
       <div class="card"><h2>O robô brincalhão</h2><p>O robô aspirador só quer brincar: ele aspira as pelúcias e cospe por um dos braços, sorteado. Não machuca, só atrasa! Na gangorra, um fica na ponta baixa e o outro pula na ponta alta.</p></div>
     </div>
@@ -138,6 +181,7 @@ body.menu .badge,body.menu #mission,body.menu .hint,body.menu #divider,body.menu
   <div class="panel">
     <h1>Opções</h1>
     <div class="opt">
+      <div><b>Jogadores</b><button class="mini" data-pmode="solo">1 jogador</button> <button class="mini" data-pmode="two">2 na mesma tela</button> <button class="mini" data-pmode="net">2 com outro aparelho</button></div>
       <div><b>Telas</b><button class="mini" id="swapBtn">Telas: Jogador 1 à esquerda</button></div>
       <div><b>Planta do apartamento</b><span id="planInfo"></span> <a class="mini" id="editLink" href="planta.html">Editor de planta</a> <label class="mini" for="planFile">Abrir outra planta (.json)</label><input type="file" id="planFile" accept=".json,.txt,application/json" hidden> <button class="mini" id="planReset" hidden>Voltar à planta original</button></div>
       <div><b>Paisagem das janelas</b><label class="mini" for="viewFile">Escolher uma foto</label><input type="file" id="viewFile" accept="image/*" hidden> <button class="mini" id="viewReset" hidden>Voltar à paisagem pintada</button></div>
@@ -160,6 +204,31 @@ body.menu .badge,body.menu #mission,body.menu .hint,body.menu #divider,body.menu
     <div class="row"><button class="toybtn" id="lwHome">Voltar ao apartamento</button><button class="toybtn blue" id="lwAgain">Jogar de novo</button></div>
   </div>
 </div>
+<div id="modeSel" class="screen modal" hidden>
+  <div class="panel">
+    <h1>Quem vai brincar?</h1>
+    <div class="modes">
+      <button class="modeCard" id="modeSolo"><span class="ic one"><i></i></span><b>1 jogador</b><small>Os amigos vão junto e ajudam nas partes de dois.</small></button>
+      <button class="modeCard" id="modeTwo"><span class="ic two"><i></i><i></i></span><b>2 na mesma tela</b><small>Tela dividida, teclado ou controles.</small></button>
+      <button class="modeCard" id="modeNet"><span class="ic net"><i></i><em></em></span><b>2 com outro aparelho</b><small>O Jogador 2 entra pelo celular, tablet ou outro computador.</small></button>
+    </div>
+    <div class="row"><button class="toybtn small" id="modeBack">Voltar</button></div>
+  </div>
+</div>
+<div id="net" class="screen modal" hidden>
+  <div class="panel">
+    <h1>Jogar com outro aparelho</h1>
+    <p class="sub">No celular, tablet ou outro computador, aponte a câmera para o quadradinho ou abra o link e digite o código da sala.</p>
+    <div id="netBox">
+      <div id="qr"></div>
+      <div class="netInfo"><small>Código da sala</small><div id="netCode">····</div><a id="netLink" target="_blank" rel="noopener"></a><p id="netStatus"></p></div>
+    </div>
+    <p class="note">Lá, o Jogador 2 escolhe se quer ver o jogo na tela dele ou usar o aparelho só como controle. Os dois aparelhos precisam estar na internet.</p>
+    <div class="row"><button class="toybtn green" id="netGo">Começar e esperar jogando</button><button class="toybtn small" id="netBack">Voltar</button></div>
+  </div>
+</div>
+<button id="netTag" hidden></button>
+<div id="touch" hidden><div id="touchPad"></div><button id="touchMenu" aria-label="Menu">II</button></div>
 <div id="wipe" aria-live="polite"><div><p id="wipeK"></p><h2 id="wipeT"></h2><p id="wipeS"></p></div></div>
 <div id="divider"></div>
 <div class="badge" id="b1"><i id="i1"></i><b id="n1">Koala</b> <small id="s1"></small></div>
@@ -532,8 +601,9 @@ const PORTAL = (() => {
   const disk = mesh(new THREE.CircleGeometry(2.05, 40), new THREE.MeshBasicMaterial({ color: 0xbff0ff, transparent: true, opacity: 0.45, depthWrite: false }), 0, 0.06, 0, g); disk.rotation.x = -Math.PI / 2; disk.castShadow = false;
   const st = canvasTex((c, w, h) => { c.fillStyle = '#ff9a3c'; c.fillRect(0, 0, w, h); c.strokeStyle = '#5b2e12'; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '800 44px "Baloo 2", sans-serif'; c.fillText('Aventura 1', w / 2, h * 0.32); c.font = '700 36px "Baloo 2", sans-serif'; c.fillText('A Corrida da Chuva', w / 2, h * 0.66); }, 512, 256);
-  const sign = grp(2.9, 0, -0.4, g); cyl(0.12, 0.14, 4.2, matte(0x8a5530, 0.6), 0, 0, 0, sign, 8); mesh(new RoundedBoxGeometry(3.8, 1.9, 0.2, 2, 0.1), new THREE.MeshStandardMaterial({ map: st, roughness: 0.7 }), 0, 4.6, 0, sign);
-  return { x: px, z: pz, g, ring, disk, t: 0, cool: 0 };
+  const sign = grp(2.9, 0, -0.4, g), signMat = new THREE.MeshStandardMaterial({ map: st, roughness: 0.7, transparent: true }), poleMat = matte(0x8a5530, 0.6); poleMat.transparent = true;
+  cyl(0.12, 0.14, 4.2, poleMat, 0, 0, 0, sign, 8); const board = mesh(new RoundedBoxGeometry(3.8, 1.9, 0.2, 2, 0.1), signMat, 0, 4.6, 0, sign);
+  return { x: px, z: pz, g, ring, disk, t: 0, cool: 0, sign, signMats: [signMat, poleMat], board };
 })();
 ROOT = scene;
 // ---------- Sons (sintetizados, sem arquivos) ----------
@@ -758,7 +828,7 @@ function swapChar(pl) {
   const free = chars.filter(c => !c.controller);
   if (!free.length) return;
   const nxt = free.find(c => c.ci > pl.char.ci) || free[0], old = pl.char;
-  old.controller = null; nxt.controller = pl; pl.char = nxt; nxt.sitting = false;
+  old.controller = null; nxt.controller = pl; pl.char = nxt; nxt.sitting = false; nxt.hold = null;
   burst('star', V(nxt.pos.x, nxt.pos.y + 1, nxt.pos.z), 12, 1.4, 0.9, 0.35, 1.5); burst('heart', V(old.pos.x, old.pos.y + 1.5, old.pos.z), 3, 0.5, 1, 0.3, 1);
   tone(660, 0.1, 'triangle', 0.07); tone(990, 0.12, 'triangle', 0.07, 0, 0.08);
   hint(nxt, `Agora você é ${nxt.name === 'Lily' ? 'a' : 'o'} ${nxt.name}! Poder: ${nxt.powerName}`, 2.5);
@@ -876,11 +946,17 @@ addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const pressed = (c) => !!hit[c];
 function readInput(p) {
-  const k = p.keys;
+  if (p.remote) return extInput(p.remote);
+  const inp0 = readKeys(p, p.keys);
+  if (p === P1 && players.length === 1) { const b = readKeys(p, P2.keys); if (b.x || b.z) { inp0.x = b.x; inp0.z = b.z; } if (b.head) inp0.head = b.head; for (const f of ['jump', 'power', 'skate', 'swap']) inp0[f] = inp0[f] || b[f]; if (b.em >= 0) inp0.em = b.em; }
+  if (p.ext) { const e = extInput(p.ext); if (e.x || e.z) { inp0.x = e.x; inp0.z = e.z; } for (const f of ['jump', 'power', 'skate', 'swap']) inp0[f] = inp0[f] || e[f]; if (e.em >= 0) inp0.em = e.em; }
+  return inp0;
+}
+function readKeys(p, k) {
   let x = (keys[k.right] ? 1 : 0) - (keys[k.left] ? 1 : 0), z = (keys[k.down] ? 1 : 0) - (keys[k.up] ? 1 : 0), head = (keys[k.hl] ? 1 : 0) - (keys[k.hr] ? 1 : 0);
   const inp = { jump: pressed(k.jump), power: pressed(k.power), skate: pressed(k.skate), swap: pressed(k.swap), em: -1 };
   k.em.forEach((c, i) => { if (pressed(c) || (k.em2 && pressed(k.em2[i]))) inp.em = i; });
-  const gp = navigator.getGamepads ? navigator.getGamepads()[p.gp] : null;
+  const gp = k === p.keys && navigator.getGamepads ? navigator.getGamepads()[p.gp] : null;
   if (gp) {
     const dz = (v) => (Math.abs(v) > 0.2 ? v : 0);
     if (dz(gp.axes[0]) || dz(gp.axes[1])) { x = dz(gp.axes[0]); z = dz(gp.axes[1]); }
@@ -896,11 +972,11 @@ function readInput(p) {
 // ---------- Amigos que andam sozinhos ----------
 function npcInput(c) {
   const inp = { x: 0, z: 0, head: 0, jump: false, power: false, skate: false, em: -1 };
-  if (c.hugT > 0) return inp;
+  if (c.hugT > 0 || c.hold) return inp;
   const dancer = chars.find(o => o !== c && o.danceT > 0.3 && flat(o, c) < 6);
   if (dancer && c.danceT <= 0) { c.danceT = dancer.danceT; c.sitting = false; }
   if (c.danceT > 0) return inp;
-  const pcs = players.map(p => p.char), t = flat(pcs[0], c) < flat(pcs[1], c) ? pcs[0] : pcs[1], dT = flat(t, c);
+  const pcs = players.map(p => p.char), t = pcs.length > 1 && flat(pcs[1], c) < flat(pcs[0], c) ? pcs[1] : pcs[0], dT = flat(t, c);
   const mate = partnerOf(c); let tx, tz, stop = 0.7;
   if (mate) { tx = mate.pos.x; tz = mate.pos.z; stop = 1.3; }
   else { const a = c.ci * 2.4 + 0.8; tx = t.pos.x + Math.cos(a) * 2.3; tz = t.pos.z + 1 + Math.abs(Math.sin(a)) * 1.6; }
@@ -967,7 +1043,7 @@ function moveAndCollide(p, dt) {
 // ---------- Atualização de cada pelúcia ----------
 function updateChar(c, inp, dt) {
   c.suckCd = Math.max(0, (c.suckCd || 0) - dt);
-  if (c.suck || c.rag || c.splash || c.slide) { charSpecial(c, dt); return; }
+  if (c.suck || c.rag || c.splash || c.slide || c.hop) { charSpecial(c, dt); return; }
   const kit = c.kit, mate = partnerOf(c), human = !!c.controller;
   c.powerCd -= dt; c.flapT -= dt;
   if (inp.skate) { c.skating = !c.skating; c.board.visible = c.skating; if (human) { SFX.skate(); hint(c, c.skating ? ({ skate: 'Skate! Pule para fazer manobra', patins: 'Patins! Pule para fazer manobra', barriga: 'Deslizando de barriga, igual pinguim de verdade!' })[c.ride] : 'A pé', 1.6); } }
@@ -1061,9 +1137,11 @@ function updateApt(dt) {
   // portal da aventura: os dois jogadores juntos no círculo brilhante
   { const P = PORTAL, t2 = performance.now() / 1000; P.ring.rotation.z += dt * 1.5; P.ring.material.emissiveIntensity = 0.9 + Math.sin(t2 * 4) * 0.4; P.disk.material.opacity = 0.35 + Math.sin(t2 * 3) * 0.15;
     if (Math.random() < dt * 10) spawn('star', V(P.x + rnd(3.6), 0.3, P.z + rnd(3.6)), V(0, 2.2, 0), 1.1, 0.28);
+    { const sp = P.sign.getWorldPosition(V(0, 0, 0)), near = players.some(pl => { const c = pl.char.pos; return Math.abs(c.x - sp.x) < 3.2 && c.z < sp.z + 0.5 && c.z > sp.z - 9; }), op = near ? 0.22 : 1;
+      for (const m of P.signMats) { m.opacity += (op - m.opacity) * Math.min(1, dt * 8); m.depthWrite = m.opacity > 0.9; } P.board.castShadow = !near; }
     P.cool = Math.max(0, P.cool - dt); const inP = players.filter(pl => Math.hypot(pl.char.pos.x - P.x, pl.char.pos.z - P.z) < 2.4);
-    if (inP.length === 2 && P.cool <= 0 && !transitioning) { P.t += dt; const n = Math.ceil(2.4 - P.t); players.forEach(pl => hint(pl.char, n > 0 ? `Partindo para a pracinha em ${n}...` : 'Lá vamos nós!', 0.2)); if (P.t > 2.4) { P.t = 0; enterLevel(); } }
-    else { P.t = 0; if (inP.length === 1 && P.cool <= 0) hint(inP[0].char, 'Portal da Aventura 1! Chame o outro jogador para entrar junto.', 0.2); } }
+    if (inP.length === players.length && P.cool <= 0 && !transitioning) { P.t += dt; const n = Math.ceil(2.4 - P.t); players.forEach(pl => hint(pl.char, n > 0 ? `Partindo para a pracinha em ${n}...` : 'Lá vamos nós!', 0.2)); if (P.t > 2.4) { P.t = 0; enterLevel(); } }
+    else { P.t = 0; if (inP.length === 1 && players.length === 2 && P.cool <= 0) hint(inP[0].char, 'Portal da Aventura 1! Chame o outro jogador para entrar junto.', 0.2); } }
 }
 function updateShared(dt) {
   // mãos dadas e empurrãozinho entre todos
@@ -1412,11 +1490,42 @@ function seesawHit(S, side, p, vy) {
   if (!high) return false;
   S.down = side; S.back = 1.8; const other = side === 'A' ? S.B : S.A, dir = side === 'A' ? -1 : 1;
   SFX.boing(); burst('star', V(p.pos.x, p.pos.y + 0.5, p.pos.z), 8, 1.2, 0.6, 0.3, 1);
-  for (const c of chars) { if (c === p || c.groundCol !== other) continue; c.vel.set(dir * 2.7, 19.5, 0); c.onGround = false; c.groundCol = null; c.pos.y += 0.15; c.jumps = 1; if (c.controller) hint(c, 'Voooa! Pousem lá em cima da torre!', 2); burst('confetti', V(c.pos.x, c.pos.y + 1, c.pos.z), 14, 2, 1, 0.3, 2, 3); }
+  for (const c of chars) { if (c === p || c.groundCol !== other) continue; c.vel.set(dir * 3.2, 21, 0); c.onGround = false; c.groundCol = null; c.pos.y = 1.2 + 4.4 * Math.sin(0.26) + 0.3; /* a ponta sobe junto, então já começa lá em cima */ c.jumps = 1; if (c.controller) hint(c, 'Voooa! Pousem lá em cima da torre!', 2); burst('confetti', V(c.pos.x, c.pos.y + 1, c.pos.z), 14, 2, 1, 0.3, 2, 3); }
   return false;
+}
+
+// ---------- Amigos ajudando quem joga sozinho ----------
+function helperFor(me) {
+  return chars.filter(o => !o.controller && !o.suck && !o.rag && !o.splash && !o.slide && !o.hop && !o.hold && o.kit.root.visible).sort((a, b) => flat(a, me) - flat(b, me))[0] || null;
+}
+// um pulo em arco, com cambalhota, até um ponto; no fim cai firme (e assim aperta a gangorra)
+function friendHop(c, to, hold, T = 1.15) {
+  c.hop = { from: c.pos.clone(), to: to.clone(), t: 0, T, H: 4 + Math.max(0, to.y - c.pos.y), hold }; c.sitting = false; c.danceT = 0; c.skating = false; c.board.visible = false;
+  SFX.boing(); burst('star', V(c.pos.x, c.pos.y + 1, c.pos.z), 8, 1.2, 0.8, 0.3, 1);
+}
+function soloPadHelp(onPad, dt) {
+  const me = P1.char, i = onPad.indexOf(me);
+  if (i < 0 || onPad[1 - i]) { LV.padWait = 0; return; }
+  LV.padWait = (LV.padWait || 0) + dt; if (LV.padWait < 0.7 || chars.some(o => o.hop)) return;
+  const f = helperFor(me); if (!f) return; LV.padWait = -3;
+  const pd = LV.pads[1 - i]; friendHop(f, V(pd.x, 0, pd.z), true); hint(me, `${f.name} vai no outro botão!`, 2.5);
+}
+function soloSeesawHelp(S, dt) {
+  const me = P1.char;
+  if (me.groundCol !== S.A || S.down !== 'A' || S.back > 0) { LV.seeWait = 0; return; }
+  LV.seeWait = (LV.seeWait || 0) + dt; if (LV.seeWait < 0.6 || chars.some(o => o.hop)) return;
+  const f = helperFor(me); if (!f) return; LV.seeWait = -2.5;
+  friendHop(f, V((S.B.minX + S.B.maxX) / 2, S.B.maxY, (S.B.minZ + S.B.maxZ) / 2), false, 1.0); hint(me, `${f.name} vai pular na gangorra! Segura firme!`, 2);
 }
 function charSpecial(c, dt) { // aspirado, rolando molenga, caindo na água ou escorregando
   const kit = c.kit, root = kit.root, bd = kit.body, t = performance.now() / 1000;
+  if (c.hop) {
+    const h = c.hop; h.t += dt; const k = Math.min(1, h.t / h.T);
+    c.pos.lerpVectors(h.from, h.to, k); c.pos.y = h.from.y + (h.to.y - h.from.y) * k + Math.sin(k * Math.PI) * h.H + 0.4 * k;
+    c.yaw = Math.atan2(h.to.x - h.from.x, h.to.z - h.from.z); root.rotation.y = c.yaw; bd.rotation.x = k * Math.PI * 2; root.position.copy(c.pos);
+    if (k >= 1) { c.hop = null; bd.rotation.x = 0; c.vel.set(0, -15, 0); c.onGround = false; c.groundCol = null; c.hold = h.hold ? h.to.clone() : null; c.stuck = 0; c.lost = 0; }
+    return;
+  }
   if (c.suck) {
     const s = c.suck, Rb = s.Rb; s.t += dt; const m = robotMouth(Rb);
     if (s.t < 0.35) { const k = s.t / 0.35; c.pos.lerpVectors(s.from, m, k * k); root.scale.setScalar(1 - 0.8 * k); root.rotation.y += dt * 25; root.visible = true; }
@@ -1523,6 +1632,7 @@ function updateLevel(dt) {
   { const B = LV.boat, nx = 7 * Math.sin(LV.timeT * 0.55), dx = nx - B.x; B.x = nx; B.col.minX = nx - 2.3; B.col.maxX = nx + 2.3; B.g.position.x = nx; B.g.rotation.z = Math.sin(t * 1.4) * 0.05; for (const c of chars) if (c.groundCol === B.col) c.pos.x += dx; }
   // gangorra
   { const S = LV.seesaw; if (S.back > 0) { S.back -= dt; if (S.back <= 0) S.down = 'A'; } const tgt = S.down === 'A' ? -0.26 : 0.26; S.theta += (tgt - S.theta) * Math.min(1, dt * 14); S.plank.rotation.z = S.theta;
+    if (players.length === 1) soloSeesawHelp(S, dt);
     S.A.maxY = 1.2 + 4.4 * Math.sin(S.theta) + 0.15; S.B.maxY = 1.2 - 4.4 * Math.sin(S.theta) + 0.15; for (const c of chars) if (c.groundCol === S.A || c.groundCol === S.B) c.pos.y = c.groundCol.maxY; }
   // escorregador: quem chega na ponta da torre escorrega
   for (const c of chars) if (!c.slide && !c.suck && !c.rag && c.onGround && c.pos.y > 6.5 && c.pos.z < -193.2 && Math.abs(c.pos.x - LV.slideX) < 1.4) { c.slide = { t: 0 }; if (c.controller) hint(c, 'Uhuuu!', 1); }
@@ -1573,15 +1683,16 @@ function updateLevel(dt) {
   if (LV.raining) for (const pl of players) for (let i = 0; i < 3; i++) { const x = pl.char.pos.x + rnd(22), z = pl.char.pos.z + rnd(18) - 4; if (LV.built && Math.hypot(x - LV.coreto.x, z - LV.coreto.z) < LV.coreto.R + 1.5) continue; spawn('drop', V(x, 14, z), V(-1, -26, 0), 0.55, 0.22); }
   // os dois botões de montar e o telhado do coreto
   const C = LV.coreto, pcs = players.map(p => p.char);
-  const onPad = LV.pads.map(pd => pcs.find(c => Math.hypot(c.pos.x - pd.x, c.pos.z - pd.z) < 1.9 && c.pos.y < 0.6 && !c.suck));
+  const padders = players.length === 1 ? chars : pcs, onPad = LV.pads.map(pd => padders.find(c => Math.hypot(c.pos.x - pd.x, c.pos.z - pd.z) < 1.9 && c.pos.y < 0.6 && !c.suck));
   LV.pads.forEach((pd, i) => { const on = !!onPad[i]; pd.ring.rotation.z += dt * (on ? 4 : 1); pd.disk.material.emissiveIntensity = on ? 1.4 : 0.5 + Math.sin(t * 3) * 0.2; pd.brick.position.y = 0.2 + (on ? 0 : Math.abs(Math.sin(t * 3)) * 0.3); pd.brick.rotation.y += dt; });
+  if (!LV.built && players.length === 1) soloPadHelp(onPad, dt);
   if (!LV.built) {
     if (onPad[0] && onPad[1] && onPad[0] !== onPad[1]) {
       LV.build += dt / 6; for (const c of [onPad[0], onPad[1]]) { c.danceT = 0; if (Math.random() < dt * 14) spawn('stud', V(c.pos.x, c.pos.y + 1.4, c.pos.z), V((C.x - c.pos.x) * 0.9 + rnd(2), 14, (C.z - c.pos.z) * 0.9 + rnd(2)), 1.0, 0.45, 18); }
       const n = Math.min(C.parts.length, Math.floor(LV.build * C.parts.length + 0.001)); while (LV.roofN < n) { const p = C.parts[LV.roofN++]; p.userData.t = 0; SFX.click(); }
-      if (LV.build >= 1) { LV.built = true; LV.raining = true; rainAmbient(true); SFX.win(); LV.crowd.forEach(p => { p.mood = 'happy'; }); Rb.state = 'goto'; Rb.zone = null; Rb.wp = V(-12, 0, -306); LV.endT = 6;
+      if (LV.build >= 1) { LV.built = true; chars.forEach(o => { o.hold = null; }); LV.raining = true; rainAmbient(true); SFX.win(); LV.crowd.forEach(p => { p.mood = 'happy'; }); Rb.state = 'goto'; Rb.zone = null; Rb.wp = V(-12, 0, -306); LV.endT = 6;
         players.forEach(pl => hint(pl.char, 'Telhado montado! Chegou a chuva, mas todo mundo está sequinho!', 5)); burst('confetti', V(C.x, 15, C.z), 50, 6, 2, 0.4, 2, 4); }
-    } else if (onPad[0] || onPad[1]) { const c = onPad[0] || onPad[1]; hint(c, 'Falta alguém no outro botão de montar!', 0.3); }
+    } else if (onPad[0] || onPad[1]) { const c = onPad[0] || onPad[1]; if (players.length === 2) hint(c, 'Falta alguém no outro botão de montar!', 0.3); }
   }
   C.parts.forEach((p, i) => { if (p.userData.t === undefined) return; p.userData.t = Math.min(1, p.userData.t + dt * 2.5); const u = p.userData.t, e = u < 1 ? 1 + Math.sin(u * Math.PI) * 0.35 : 1; p.scale.setScalar(Math.max(0.001, u * e)); });
   if (LV.endT > 0) { LV.endT -= dt; if (LV.endT <= 0 && !LV.done) { LV.done = true; showLevelWin(); } }
@@ -1589,7 +1700,7 @@ function updateLevel(dt) {
 
 // ---------- entrar e sair da aventura ----------
 function placeChars(p0, yaw) {
-  chars.forEach((c, i) => { c.pos.set(p0.x + (i - 2) * 1.7, p0.y, p0.z + (i % 2) * 1.4); c.vel.set(0, 0, 0); c.yaw = yaw; c.trail.length = 0; c.suck = c.rag = c.slide = null; c.splash = 0; c.suckCd = 0;
+  chars.forEach((c, i) => { c.pos.set(p0.x + (i - 2) * 1.7, p0.y, p0.z + (i % 2) * 1.4); c.vel.set(0, 0, 0); c.yaw = yaw; c.trail.length = 0; c.suck = c.rag = c.slide = c.hop = c.hold = null; c.splash = 0; c.suckCd = 0;
     c.kit.root.visible = true; c.kit.root.scale.setScalar(1); c.kit.body.position.set(0, 0, 0); c.kit.body.rotation.set(0, 0, 0); c.sitting = false; c.danceT = 0; c.hugT = 0; c.groundCol = null; c.onGround = false; });
   shared.hands = null; players.forEach(pl => { pl.cam.position.copy(pl.char.pos).add(OFF); pl.look.copy(pl.char.pos); });
 }
@@ -1625,9 +1736,9 @@ function levelHint(pl) {
   if (!H.garden.done && near(-13, -219.5, 8)) return c.ability === 'bloom' ? `Aperte ${pl.label.power}: faça as flores do vovô florescerem!` : `As flores do vovô murcharam! Koala e Lily ajudam (${pl.label.swap})`;
   const d = H.dog; if (d.state === 'lost' && near(d.g.position.x, d.g.position.z, c.ability === 'call' ? 18 : 8)) return c.ability === 'call' ? `Aperte ${pl.label.power}: chame o cachorrinho perdido!` : 'Um cachorrinho perdido! Encoste nele para ele te seguir.';
   if (d.state === 'follow' && d.leader === c) return 'Leve o cachorrinho até a dona dele, lá no coreto!';
-  if (near(LV.seesaw.x, LV.seesaw.z, 8) && c.pos.y < 3) return 'Gangorra! Um fica na ponta baixa, o outro pula forte na ponta alta.';
+  if (near(LV.seesaw.x, LV.seesaw.z, 8) && c.pos.y < 3) return players.length === 1 ? 'Gangorra! Fique na ponta baixa: um amigo pula na ponta alta para você voar.' : 'Gangorra! Um fica na ponta baixa, o outro pula forte na ponta alta.';
   if (LV.robot.state === 'chase' && c.pos.z < -228 && c.pos.z > -290) return 'Pega-pega! Fujam do robô (de skate e patins é mais rápido)!';
-  if (!LV.built && c.pos.z < -292) return 'Um em cada botão brilhante para montar o telhado do coreto!';
+  if (!LV.built && c.pos.z < -292) return players.length === 1 ? 'Suba num botão brilhante: um amigo sobe no outro e o telhado se monta!' : 'Um em cada botão brilhante para montar o telhado do coreto!';
   if (c.pos.z > -18 && c.pos.z < 8) return `Pule em cima das caixas para quebrar! Os poderes (${pl.label.power}) também quebram.`;
   return '';
 }
@@ -1635,14 +1746,14 @@ function levelHint(pl) {
 // ---------- HUD e dicas ----------
 const $ = (id) => document.getElementById(id);
 const introEl = $('intro'), winEl = $('win');
-const anyModal = () => !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden;
+const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden;
 function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
 const who = { bloom: 'O Koala e a Lily sabem fazer ela florescer.', gust: 'O George e o Penguim sopram essa poeira.' };
 function contextHint(pl) {
   if (pl.hintT > 0) return pl.hintMsg;
   if (MODE !== 'apt') return LV ? levelHint(pl) : '';
   const c = pl.char, s = stats();
-  if (Math.hypot(c.pos.x - PORTAL.x, c.pos.z - PORTAL.z) < 6) return 'Portal da Aventura 1! Os dois jogadores juntos no círculo para partir.';
+  if (Math.hypot(c.pos.x - PORTAL.x, c.pos.z - PORTAL.z) < 6) return players.length === 1 ? 'Portal da Aventura 1! Fique no círculo brilhante para partir.' : 'Portal da Aventura 1! Os dois jogadores juntos no círculo para partir.';
   for (const p of plants) if (!p.done && c.pos.distanceTo(p.pos) < 3.3) return c.ability === 'bloom' ? `Aperte ${pl.label.power}: ${c.powerName} faz a plantinha florescer!` : `Plantinha murcha! ${who.bloom} (${pl.label.swap} troca de pelúcia)`;
   for (const d of dusts) if (!d.done && c.pos.distanceTo(d.pos) < 4.5) return c.ability === 'gust' ? `Aperte ${pl.label.power}: ${c.powerName} espanta a poeira!` : `Poeira cinza! ${who.gust} (${pl.label.swap} troca de pelúcia)`;
   if (c.ability === 'call' && ducks.some(k => k.state === 'lost' && c.pos.distanceTo(k.g.position) < 14)) return `Tem patinho perdido por perto! Aperte ${pl.label.power}: ${c.powerName}`;
@@ -1661,7 +1772,8 @@ function updateHUD() {
   const s = stats();
   [['m1', `Plantinhas ${s.p}/${TOT.p}`, s.p === TOT.p], ['m2', `Poeira ${s.d}/${TOT.d}`, s.d === TOT.d], ['m3', `Patinhos ${s.k}/${TOT.k}`, s.k === TOT.k]].forEach(([id, txt, ok]) => { setText($(id), txt); $(id).classList.toggle('ok', ok); $(id).classList.remove('rain'); });
   }
-  players.forEach((pl, i) => { const c = pl.char, n = i + 1; pl.hintT -= 1 / 60; setText($('n' + n), c.name); $('i' + n).style.background = c.css; setText($('s' + n), (MODE === 'apt' ? roomAt(c.pos.x, c.pos.z) : sectionAt(c.pos.z)) + ' · ' + (c.skating ? RIDE[c.ride] : 'a pé') + (c.tricks ? ` · ${c.tricks} manobras` : '')); setText($('h' + n).firstElementChild, contextHint(pl)); });
+  if (P2.remote && players.includes(P2)) { setText($('n2'), P2.char.name); }
+  players.forEach((pl, i) => { const c = pl.char, n = pl === P1 ? 1 : 2; pl.hintT -= 1 / 60; setText($('n' + n), c.name); $('i' + n).style.background = c.css; setText($('s' + n), (MODE === 'apt' ? roomAt(c.pos.x, c.pos.z) : sectionAt(c.pos.z)) + ' · ' + (c.skating ? RIDE[c.ride] : 'a pé') + (c.tricks ? ` · ${c.tricks} manobras` : '')); setText($('h' + n).firstElementChild, contextHint(pl)); });
 }
 
 // ---------- Câmeras e tela dividida ----------
@@ -1674,14 +1786,201 @@ function onResize() { renderer.setSize(innerWidth, innerHeight); players.forEach
 addEventListener('resize', onResize); onResize();
 
 let started = false;
-function start() { started = true; introEl.hidden = true; document.body.classList.remove('menu'); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { actx = null; } renderer.domElement.focus(); players.forEach(pl => { pl.hintMsg = 'Bem-vindos! Para a Aventura 1, os dois vão até o portal brilhante na porta de entrada.'; pl.hintT = 7; }); }
-$('start').addEventListener('click', start);
+function start() { started = true; introEl.hidden = true; document.body.classList.remove('menu'); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { actx = null; } renderer.domElement.focus(); layout(); players.forEach(pl => { pl.hintMsg = players.length === 1 ? 'Bem-vindo! Para a Aventura 1, vá até o portal brilhante na porta de entrada. Os amigos vão junto!' : 'Bem-vindos! Para a Aventura 1, os dois vão até o portal brilhante na porta de entrada.'; pl.hintT = 7; }); }
+$('start').addEventListener('click', () => { $('modeSel').hidden = false; });
 $('again').addEventListener('click', () => { winEl.hidden = true; });
 $('howBtn').addEventListener('click', () => { $('howto').hidden = false; }); $('optBtn').addEventListener('click', () => { $('opts').hidden = false; });
 $('howClose').addEventListener('click', () => { $('howto').hidden = true; }); $('optClose').addEventListener('click', () => { $('opts').hidden = true; });
 $('backApt').addEventListener('click', () => { $('howto').hidden = true; exitLevel(); });
 $('lwHome').addEventListener('click', () => { exitLevel(); });
 $('lwAgain').addEventListener('click', () => { $('lvlwin').hidden = true; wipe('Aventura 1', 'De novo!', 'A chuva voltou a se aproximar da pracinha...', () => { buildLevel(); colliders = levelCols; scene.fog = LV.fog; placeChars(V(0, 0, 7), Math.PI); rainAmbient(false); }, 1.6); });
+// ---------- Controle de toque (celular e tablet) ----------
+// Mesmo código no jogo e no controle.html: um joystick que aparece onde o dedo encosta,
+// do lado esquerdo, e botões grandes do lado direito.
+function makeTouchPad(host, onMove, onBtn) {
+  host.innerHTML = '<div class="tZone"></div><div class="tStick"><div class="tKnob"></div></div>' +
+    '<div class="tBtns"><button data-b="power" class="tb p">Poder</button><button data-b="skate" class="tb s">Skate</button>' +
+    '<button data-b="swap" class="tb w">Trocar</button><button data-b="jump" class="tb j">Pular</button></div>' +
+    '<div class="tEm"><button data-b="em0">Mãos</button><button data-b="em1">Abraço</button><button data-b="em2">Dança</button><button data-b="em3">Sentar</button></div>';
+  const zone = host.querySelector('.tZone'), stick = host.querySelector('.tStick'), knob = host.querySelector('.tKnob'), R = 58;
+  let sid = null, ox = 0, oy = 0;
+  const move = (e) => {
+    let dx = e.clientX - ox, dy = e.clientY - oy; const d = Math.hypot(dx, dy);
+    if (d > R) { dx = dx / d * R; dy = dy / d * R; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    const k = Math.min(1, d / R) < 0.18 ? 0 : 1; onMove(dx / R * k, dy / R * k);
+  };
+  zone.addEventListener('pointerdown', (e) => { e.preventDefault(); if (sid !== null) return; sid = e.pointerId; try { zone.setPointerCapture(sid); } catch (err) { /* tudo bem */ } ox = e.clientX; oy = e.clientY; stick.style.left = ox + 'px'; stick.style.top = oy + 'px'; stick.classList.add('on'); move(e); });
+  zone.addEventListener('pointermove', (e) => { if (e.pointerId === sid) move(e); });
+  const end = (e) => { if (e.pointerId !== sid) return; sid = null; stick.classList.remove('on'); knob.style.transform = ''; onMove(0, 0); };
+  zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+  host.querySelectorAll('button[data-b]').forEach((b) => {
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); onBtn(b.dataset.b); if (navigator.vibrate) navigator.vibrate(12); });
+    const up = () => b.classList.remove('on'); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+    b.addEventListener('contextmenu', (e) => e.preventDefault());
+  });
+}
+// ---------- Quantos jogadores: 1, 2 na mesma tela ou 2 com outro aparelho ----------
+const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+const KEY_LABEL = { P1: P1.label, P2: P2.label }, TOUCH_LABEL = { power: 'Poder', skate: 'Skate', swap: 'Trocar', em: 'Mãos · Abraço · Dança · Sentar' };
+let PMODE = 'two';
+const soloView = () => players.length === 1 || !!(P2.remote && P2.remote.screen);
+function setPlayers(n) {
+  if (n === 1 && players.length === 2) { players.splice(1, 1); P2.char.controller = null; P2.char.hold = null; }
+  else if (n === 2 && players.length === 1) {
+    let c = P2.char; if (c.controller) c = chars.find(o => !o.controller);
+    P2.char = c; c.controller = P2; c.sitting = false; c.hold = null; players.push(P2);
+    P2.cam.position.copy(c.pos).add(OFF); P2.look.copy(c.pos); P2.hintT = 0;
+  }
+  layout();
+}
+function layout() {
+  document.body.classList.toggle('solo', soloView());
+  P1.label = isTouch && players.length === 1 ? TOUCH_LABEL : KEY_LABEL.P1;
+  P2.label = P2.remote ? TOUCH_LABEL : KEY_LABEL.P2;
+  $('touch').hidden = !(isTouch && started && players.length === 1); document.body.classList.toggle('touchOn', !$('touch').hidden);
+  document.querySelectorAll('[data-pmode]').forEach(b => b.classList.toggle('sel', b.dataset.pmode === PMODE));
+  netTagUpdate();
+}
+function setMode(m) {
+  PMODE = m; try { localStorage.setItem('modo-jogo', m); } catch (e) { /* tudo bem */ }
+  if (m !== 'net') netStop();
+  if (m === 'solo') setPlayers(1);
+  else if (m === 'two') setPlayers(2);
+  else { setPlayers(P2.remote ? 2 : 1); hostRoom(); }
+  layout();
+}
+// toque na tela para quem joga sozinho no celular ou tablet
+P1.ext = { x: 0, z: 0, head: 0, hits: {} };
+makeTouchPad($('touchPad'), (x, z) => { P1.ext.x = x; P1.ext.z = z; }, (b) => { P1.ext.hits[b] = true; });
+$('touchMenu').addEventListener('click', () => { $('opts').hidden = false; });
+function extInput(e) {
+  const h = e.hits, inp = { x: e.x, z: e.z, head: e.head || 0, jump: !!h.jump, power: !!h.power, skate: !!h.skate, swap: !!h.swap, em: -1 };
+  for (let i = 0; i < 4; i++) if (h['em' + i]) inp.em = i;
+  e.hits = {}; return inp;
+}
+
+// ---------- Rede: o outro aparelho entra pelo código da sala ----------
+// Usa o PeerJS (conexão direta entre os aparelhos). O servidor gratuito do PeerJS só apresenta os dois;
+// depois disso os comandos e o vídeo vão direto de um aparelho para o outro.
+const PEER_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const QR_URL = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+const PEER_PREFIX = 'koala-george-amigos-', CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const SITE = 'https://djsxan.github.io/as-aventuras-de-george-e-koala/';
+const NET = { peer: null, code: '', status: '', err: false };
+const loadScript = (src) => new Promise((ok, no) => { if ([...document.scripts].some(s => s.src === src && s.dataset.ok)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = () => { s.dataset.ok = '1'; ok(); }; s.onerror = no; document.head.append(s); });
+const newCode = () => Array.from({ length: 4 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
+function guestURL() {
+  const here = location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+  const base = /^https?:$/.test(location.protocol) && (/github\.io$/.test(location.hostname) || /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) ? here : SITE;
+  return base + 'controle.html?sala=' + NET.code;
+}
+function setNet(msg, err = false) { NET.status = msg; NET.err = err; setText($('netStatus'), msg); $('netStatus').classList.toggle('err', err); netTagUpdate(); }
+function netTagUpdate() {
+  const tag = $('netTag'); tag.hidden = PMODE !== 'net' || !started;
+  setText(tag, P2.remote ? `Sala ${NET.code} · Jogador 2 conectado` : NET.code ? `Sala ${NET.code} · esperando o Jogador 2` : 'Preparando a sala...');
+  tag.classList.toggle('ok', !!P2.remote);
+}
+async function showCode() {
+  const url = guestURL(); setText($('netCode'), NET.code); const a = $('netLink'); a.href = url; setText(a, url.replace(/^https?:\/\//, ''));
+  try { await loadScript(QR_URL); const q = window.qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createImgTag(6, 8); }
+  catch (e) { $('qr').innerHTML = '<span>Use o link ao lado</span>'; }
+}
+async function hostRoom() {
+  $('net').hidden = false;
+  if (NET.peer && !NET.peer.destroyed) { showCode(); return; }
+  setText($('netCode'), '····'); $('qr').innerHTML = ''; setNet('Preparando a sala...');
+  try { if (!window.Peer) await loadScript(PEER_URL); }
+  catch (e) { setNet('Não consegui carregar a conexão. Confira se este aparelho está na internet.', true); return; }
+  let code = ''; try { code = sessionStorage.getItem('sala') || ''; } catch (e) { /* tudo bem */ }
+  if (!code) code = newCode();
+  const open = (tries) => {
+    const peer = new window.Peer(PEER_PREFIX + code, { debug: 0 }); NET.peer = peer;
+    peer.on('open', () => { NET.code = code; try { sessionStorage.setItem('sala', code); } catch (e) { /* tudo bem */ } showCode(); setNet(P2.remote ? 'Jogador 2 conectado!' : 'Esperando o Jogador 2 entrar...'); });
+    peer.on('connection', (conn) => conn.on('open', () => guestJoin(conn)));
+    peer.on('disconnected', () => { if (!peer.destroyed && NET.peer === peer) setTimeout(() => { if (!peer.destroyed) peer.reconnect(); }, 1500); });
+    peer.on('error', (e) => {
+      if (e.type === 'unavailable-id' && tries < 5) { peer.destroy(); code = newCode(); open(tries + 1); }
+      else if (e.type !== 'peer-unavailable') setNet('A conexão falhou (' + (e.type || 'erro') + '). Confira a internet e tente de novo.', true);
+    });
+  };
+  open(0);
+}
+function netStop() {
+  if (P2.remote) { const R = P2.remote; try { R.conn.send({ t: 'bye' }); } catch (e) { /* tudo bem */ } dropRemote(R); try { R.conn.close(); } catch (e) { /* tudo bem */ } }
+  if (NET.peer) { NET.peer.destroy(); NET.peer = null; }
+  NET.code = ''; $('net').hidden = true;
+}
+function guestJoin(conn) {
+  const R = { lastT: performance.now(), conn, x: 0, z: 0, head: 0, hits: {}, screen: false, w: 16, h: 9, hud: '', hudT: 0 };
+  conn.on('data', (m) => onGuestMsg(R, m));
+  conn.on('close', () => guestLeft(R)); conn.on('error', () => guestLeft(R));
+}
+function onGuestMsg(R, m) {
+  if (!m || typeof m !== 'object') return;
+  R.lastT = performance.now();
+  if (m.t === 'bye') { guestLeft(R); try { R.conn.close(); } catch (e) { /* tudo bem */ } return; }
+  if (m.t === 'hello') {
+    R.screen = !!m.screen; R.w = +m.w || 16; R.h = +m.h || 9;
+    if (P2.remote && P2.remote !== R) { const old = P2.remote; dropRemote(old); try { old.conn.close(); } catch (e) { /* tudo bem */ } }
+    P2.remote = R; setPlayers(2); if (R.screen) makeRemoteView(R);
+    if (!started) start();
+    $('net').hidden = true; $('modeSel').hidden = true; setNet('Jogador 2 conectado!'); layout();
+    hint(P1.char, 'O Jogador 2 entrou na brincadeira!', 3); hint(P2.char, `Oi! Você é ${P2.char.name}. O botão Trocar escolhe outra pelúcia.`, 5); SFX.cp();
+  } else if (m.t === 'in') { R.x = clamp(+m.x || 0, -1, 1); R.z = clamp(+m.z || 0, -1, 1); R.head = clamp(+m.head || 0, -1, 1); }
+  else if (m.t === 'b') { if (/^(jump|power|skate|swap|em[0-3])$/.test(m.b)) R.hits[m.b] = true; }
+  else if (m.t === 'size') { R.w = +m.w || R.w; R.h = +m.h || R.h; if (R.rend) sizeRemote(R); }
+}
+function guestLeft(R) {
+  if (P2.remote !== R) return;
+  dropRemote(R); setPlayers(1); layout();
+  setNet('O Jogador 2 saiu. Ele pode voltar com o mesmo código.');
+  hint(P1.char, `O Jogador 2 saiu. Ele volta com o código ${NET.code}.`, 5);
+}
+function dropRemote(R) {
+  if (R.call) try { R.call.close(); } catch (e) { /* tudo bem */ }
+  if (R.stream) R.stream.getTracks().forEach(t => t.stop());
+  if (R.rend) { R.rend.dispose(); R.rend.forceContextLoss(); }
+  R.rend = R.stream = R.call = null; if (P2.remote === R) P2.remote = null;
+}
+// a tela do Jogador 2 é desenhada aqui e enviada como vídeo para o outro aparelho
+function makeRemoteView(R) {
+  const cv = document.createElement('canvas');
+  const rr = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+  rr.setPixelRatio(1); rr.shadowMap.enabled = true; rr.shadowMap.type = THREE.PCFSoftShadowMap; rr.shadowMap.autoUpdate = false;
+  rr.toneMapping = renderer.toneMapping; rr.toneMappingExposure = renderer.toneMappingExposure;
+  R.rend = rr; sizeRemote(R);
+  R.stream = cv.captureStream(30);
+  R.call = NET.peer.call(R.conn.peer, R.stream);
+  // imagem mais nítida e sem travar: mais bits por segundo e prioridade para a fluidez
+  setTimeout(() => { try { const pc = R.call && R.call.peerConnection; if (!pc) return; for (const snd of pc.getSenders()) { if (!snd.track || snd.track.kind !== 'video') continue; const prm = snd.getParameters(); prm.encodings = prm.encodings && prm.encodings.length ? prm.encodings : [{}]; prm.encodings[0].maxBitrate = 4000000; prm.encodings[0].maxFramerate = 30; prm.degradationPreference = 'maintain-framerate'; snd.setParameters(prm).catch(() => {}); } } catch (e) { /* tudo bem */ } }, 2500);
+}
+function sizeRemote(R) {
+  const asp = clamp(R.w / R.h, 0.45, 2.4); let cw = 1280, ch = Math.round(cw / asp);
+  if (ch > 720) { ch = 720; cw = Math.round(ch * asp); }
+  cw -= cw % 2; ch -= ch % 2; R.cw = cw; R.ch = ch; R.rend.setSize(cw, ch, false);
+}
+let remoteTick = 0;
+function renderRemote(pl, dt) {
+  const R = pl.remote; remoteTick += dt; if (remoteTick < 1 / 31) return; remoteTick = 0;
+  const asp = R.cw / R.ch; if (pl.cam.aspect !== asp) { pl.cam.aspect = asp; pl.cam.updateProjectionMatrix(); }
+  R.rend.shadowMap.needsUpdate = true; R.rend.render(scene, pl.cam);
+}
+// o placar e as dicas do Jogador 2 vão para o aparelho dele
+function sendHud(R, dt) {
+  if (performance.now() - R.lastT > 7000) { guestLeft(R); try { R.conn.close(); } catch (e) { /* tudo bem */ } return; }
+  R.hudT -= dt; if (R.hudT > 0 || !R.conn.open) return; R.hudT = 0.2;
+  const c = P2.char, msg = JSON.stringify({ t: 'hud', n: c.name, css: c.css, s: $('s2').textContent, h: $('h2').firstElementChild.textContent, m: ['m1', 'm2', 'm3'].map(id => [$(id).textContent, $(id).className]), lvl: MODE !== 'apt' });
+  if (msg !== R.hud) { R.hud = msg; try { R.conn.send(JSON.parse(msg)); } catch (e) { /* tudo bem */ } }
+}
+$('modeSolo').addEventListener('click', () => { $('modeSel').hidden = true; setMode('solo'); start(); });
+$('modeTwo').addEventListener('click', () => { $('modeSel').hidden = true; setMode('two'); start(); });
+$('modeNet').addEventListener('click', () => { $('modeSel').hidden = true; setMode('net'); });
+$('modeBack').addEventListener('click', () => { $('modeSel').hidden = true; });
+$('netGo').addEventListener('click', () => { $('net').hidden = true; if (!started) start(); layout(); });
+$('netBack').addEventListener('click', () => { $('net').hidden = true; if (!started) { setMode('two'); $('modeSel').hidden = false; } });
+$('netTag').addEventListener('click', () => { $('net').hidden = false; showCode(); });
+document.querySelectorAll('[data-pmode]').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.pmode); if (b.dataset.pmode !== 'net') $('opts').hidden = true; else $('opts').hidden = true; }));
 { const lg = $('logo'); let i = 0; const wrap = (node) => { for (const ch of [...node.childNodes]) { if (ch.nodeType === 3) { const frag = document.createDocumentFragment(); for (const l of ch.textContent) { if (l === ' ') { frag.append(' '); continue; } const sp = document.createElement('span'); sp.className = 'l'; sp.style.setProperty('--i', i++); sp.textContent = l; frag.append(sp); } ch.replaceWith(frag); } else if (ch.nodeType === 1 && ch.tagName !== 'BR') wrap(ch); } }; wrap(lg); }
 // planta do apartamento: mostra qual está em uso e deixa abrir outra feita no editor
 $('planInfo').textContent = `Planta: ${Object.keys(AREA).length} cômodos, ${Math.round(Object.values(AREA).reduce((a, b) => a + b, 0))} m²${customPlan ? ' (aberta por você)' : ''}.`;
@@ -1770,6 +2069,7 @@ function frame() {
     renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); renderer.render(introScene, introCam); return;
   }
   const play = !anyModal() && !transitioning;
+  if (!play) { if (P2.remote) P2.remote.hits = {}; P1.ext.hits = {}; }
   const inps = new Map();
   players.forEach(pl => { const inp = play ? readInput(pl) : idle; if (inp.swap) swapChar(pl); inps.set(pl.char, inp); });
   if (play || MODE === 'apt') chars.forEach(c => updateChar(c, inps.get(c) || (play ? npcInput(c) : idle), dt));
@@ -1777,7 +2077,13 @@ function frame() {
   updateShared(dt); updateParticles(dt); updateHUD();
   for (const k in hit) delete hit[k];
   const hw = Math.floor(w / 2);
-  players.forEach((pl, i) => { const p = pl.char; updateCam(pl, dt); if (MODE === 'apt') cutaway(p); sun.position.set(p.pos.x - 14, 34, p.pos.z + 24); sun.target.position.set(p.pos.x, 0, p.pos.z); sun.updateMatrixWorld(); sun.target.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; const vi = swapSides ? 1 - i : i; renderer.setViewport(vi * hw, 0, hw, h); renderer.setScissor(vi * hw, 0, hw, h); renderer.render(scene, pl.cam); });
+  const one = soloView();
+  if (P2.remote) sendHud(P2.remote, dt);
+  players.forEach((pl, i) => { const p = pl.char; updateCam(pl, dt); if (MODE === 'apt') cutaway(p); sun.position.set(p.pos.x - 14, 34, p.pos.z + 24); sun.target.position.set(p.pos.x, 0, p.pos.z); sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
+    if (pl.remote && pl.remote.rend) { renderRemote(pl, dt); return; }
+    renderer.shadowMap.needsUpdate = true; const vi = swapSides ? 1 - i : i, x0 = one ? 0 : vi * hw, vw = one ? w : hw, asp = vw / h;
+    if (pl.cam.aspect !== asp) { pl.cam.aspect = asp; pl.cam.updateProjectionMatrix(); }
+    renderer.setViewport(x0, 0, vw, h); renderer.setScissor(x0, 0, vw, h); renderer.render(scene, pl.cam); });
 }
 frame();
 }
