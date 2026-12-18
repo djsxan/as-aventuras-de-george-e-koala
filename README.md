@@ -33,6 +33,21 @@ Abra o `index.html` no navegador (dois cliques no arquivo). Se quiser publicar, 
 
 Quem não está sendo jogado vira amigo, acompanha os jogadores pela casa e entra nas brincadeiras.
 
+## Aventura 1: A Corrida da Chuva
+
+O apartamento agora é o lobby. Na sala tem um portal brilhante: quando os dois jogadores ficam juntos dentro dele, a turma parte para a **Pracinha do Bairro**.
+
+A chuva está chegando e o coreto da praça está sem telhado. A turma atravessa a pracinha até o coreto:
+
+1. **Calçadão**: caixas para quebrar, peças de montar para juntar e um menino com a pipa presa no ipê.
+2. **Praça do chafariz**: o robô aspirador brincalhão anda por aí. Se chegar perto da boca dele, ele aspira a pelúcia e solta por um dos braços, sorteado. A pelúcia sai rolando molenga.
+3. **Lago dos patos**: pular nas vitórias-régias e no barquinho de papel. Quem cai na água volta para o último ponto de retorno.
+4. **Parquinho**: gangorra que lança até a torre, escorregador empoeirado, canteiro do vovô e um cachorrinho perdido.
+5. **Pega-pega**: o robô corre atrás da turma. De skate ou patins é mais fácil fugir.
+6. **Coreto**: os dois jogadores sobem nos botões de montar ao mesmo tempo e o telhado se monta peça por peça.
+
+O jogo conta as ajudas (4), as peças, as peças de ouro (3) e as caixas quebradas. O robô não é vilão: ele só atrasa a turma sem querer.
+
 ## Editor de planta
 
 O `planta.html` é o editor da planta do apartamento. Com ele você desenha cômodos, portas, janelas e móveis numa grade de 0,25 m e vê o resultado em 3D.
