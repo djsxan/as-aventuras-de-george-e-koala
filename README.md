@@ -46,14 +46,18 @@ O modo também pode ser trocado durante o jogo em **Opções**.
 
 ## O bairro (mundo aberto)
 
-O portal da sala agora leva para **Laranjeiras**, montada a partir do mapa do bairro: do Cosme Velho até o Largo do Machado e o Flamengo, com o Aterro e a praia. A pé, atravessar de ponta a ponta leva uns 6 minutos.
+O portal da sala agora leva para **Laranjeiras**, montada com o mapa de verdade do bairro: do Cosme Velho até o Largo do Machado e o Flamengo, com o Aterro e a praia. A pé, atravessar de ponta a ponta leva uns 6 minutos.
 
 - **Lugares:** a casa (Pereira da Silva, ao lado do Liceu Molière), o Liceu, o Pereirão (a comunidade no alto da Pereira da Silva, com o morrinho de tijolinhos), a casa antiga, a casa da vó (Rua Dois de Dezembro), o Largo do Machado com a igreja e o metrô, o Parque Guinle com o lago, a Praça São Salvador com o coreto e os bombeiros, a feira da General Glicério com chorinho, a pracinha em frente à Rua Alice (onde começa a Aventura 1), o Rio Carioca, a estação do trem do Corcovado no Cosme Velho, o Palácio Guanabara, o Aterro com a pista de skate e a Praia do Flamengo.
-- **Relevo:** o vale da Rua das Laranjeiras sobe até o Cosme Velho; Rua Alice, Pereira da Silva, Parque Guinle e General Glicério são ladeiras. De skate, a descida embala. Na pista do Aterro, o bowl e as rampas funcionam de verdade.
+- **Relevo:** o vale da Rua das Laranjeiras sobe até o Cosme Velho; Rua Alice, Pereira da Silva, Parque Guinle e General Glicério são ladeiras. De skate, a descida embala. A pista do Aterro segue a planta da pista real, e as rampas funcionam de verdade.
 - **Mapinha:** no canto da tela, mostra onde cada jogador está.
 - Os prédios na frente da câmera se abrem para não tampar as pelúcias.
 
-O bairro é gerado por `ferramentas/gerar_bairro.py` a partir de um print do mapa (o print não fica no repositório). O gerador produz `bairro.json` (prédios, casas, árvores, lugares e limites), `bairro-chao.png` (ruas, calçadas e gramados), `bairro-praia.png` (areia e mar), `bairro-relevo.png` (altura do terreno) e `bairro-mapa.png` (mapinha). O bairro só abre pelo site (ou um servidor local), não com o arquivo aberto direto no computador.
+As ruas, os contornos dos prédios, as praças e boa parte das árvores são os de verdade: **© colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright)**, dados sob a licença ODbL (o `bairro.json` e os arquivos em `ferramentas/dados` seguem a mesma licença). O relevo vem do SRTM (NASA). Onde o mapa não tem o prédio desenhado, o jogo inventa um. As alturas que o mapa não informa também são estimadas.
+
+**Escalas:** 1 metro vale 1,15 unidade nas distâncias e uns 1,8 nas coisas (andares, carros, pessoas). Uma pelúcia tem 1,5.
+
+`ferramentas/gerar_bairro.py` monta tudo a partir de `ferramentas/dados`: `bairro.json` (ruas, prédios, árvores, lugares), `bairro-chao.png` (grama, praças e areia), `bairro-relevo.png` (altura) e `bairro-mapa.png` (mapinha). O bairro só abre pelo site (ou um servidor local), não com o arquivo aberto direto no computador.
 
 ## Aventura 1: A Corrida da Chuva
 

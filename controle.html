@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ffc23f">
 <meta name="apple-mobile-web-app-title" content="Koala & George">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Tela do Jogador 2 no celular, tablet ou outro computador: mesma cara de brinquedo do jogo */
 :root{color-scheme:light;--ink:#3b2f2a;--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -70,6 +70,22 @@ video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:
 .tEm{position:fixed;right:12px;top:62px;display:flex;gap:6px;z-index:7;touch-action:none}
 .tEm button{font:700 14px "Baloo 2",sans-serif;padding:5px 11px;border-radius:999px;border:3px solid #5b2e12;background:#fff;color:#3b2f2a;box-shadow:0 3px 0 #5b2e12;touch-action:none;user-select:none;-webkit-user-select:none}
 .tEm button.on{transform:translateY(3px);box-shadow:none}
+</style>
+<style>
+/* visual novo, igual ao do jogo */
+:root{--ink:#23352f;--wood:#23423a;--toyR:#e2633f;--toyB:#3f86bd;--toyG:#4c9a5e;--toyY:#f2c25a;--f1:"Fredoka","Baloo 2",system-ui,sans-serif;--f2:"Nunito","Baloo 2",system-ui,sans-serif;--sh:0 8px 24px rgba(25,40,35,.2)}
+html,body{font-family:var(--f2);color:var(--ink);background:#efe4cc}
+.panel{border:0;border-radius:32px;background:linear-gradient(#fffdf6,#fbf0da);box-shadow:0 24px 60px rgba(15,35,29,.28);outline:2px dashed rgba(227,171,69,.6);outline-offset:-11px}
+h1{font:600 clamp(28px,7vw,42px)/1.1 var(--f1);color:#1f4a3d;-webkit-text-stroke:0;text-shadow:none}
+label.big,.choice button b,#pad .who{font:600 20px var(--f1);color:#1f4a3d}#pad .who{font-size:34px}
+#code{font:600 48px/1.1 var(--f1);border:2px solid #e3ab45;box-shadow:none;color:#1f4a3d}
+.choice button{border:0;box-shadow:0 0 0 1.5px rgba(35,66,58,.18)}.choice button.sel{background:#fff;transform:none;box-shadow:0 0 0 3px #e3ab45}
+.toybtn{font:600 23px/1 var(--f1);border:0;border-radius:999px;background:linear-gradient(#f0805c,#d9542f);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 10px 22px rgba(190,70,35,.3);text-shadow:none}.toybtn:active{transform:scale(.97);box-shadow:none}.toybtn.blue{background:linear-gradient(#5fa3d3,#3476aa)}
+#pad .me{border:4px solid #fffaf0;box-shadow:0 0 0 3px #e3ab45,var(--sh)}
+.badge{border:0;box-shadow:var(--sh);background:rgba(255,250,240,.94)}#mission{border:0;border-radius:999px;background:#1f4a3d;color:#fffaf0;box-shadow:var(--sh)}#mission span,#mission span.ok,#mission span.rain{background:none}#mission span:empty{display:none}
+#tools button,.tEm button{border:0;font:700 13px var(--f2);padding:9px 13px;box-shadow:var(--sh);background:rgba(255,250,240,.95);color:var(--ink)}
+.tStick{background:rgba(255,250,240,.35);border:2px solid #fffaf0}.tKnob{border:0;box-shadow:0 4px 14px rgba(20,40,34,.35),inset 0 0 0 2px #e3ab45}
+.tb{border:0;font:600 16px var(--f1);box-shadow:0 6px 16px rgba(20,40,34,.3),inset 0 1.5px 0 rgba(255,255,255,.5);text-shadow:0 1px 2px rgba(40,20,0,.35)}.tb.j{font-size:20px;background:linear-gradient(#f0805c,#d9542f)}.tb.p{background:linear-gradient(#f2c25a,#d5942c)}.tb.s{background:linear-gradient(#5fa3d3,#3476aa)}.tb.w{background:linear-gradient(#67b277,#3d8650)}.tb.on{transform:scale(.94);box-shadow:none}
 </style>
 </head>
 <body>

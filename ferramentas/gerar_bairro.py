@@ -1,238 +1,287 @@
-"""Gera o bairro do jogo (Laranjeiras, Largo do Machado e Flamengo até a praia) a partir do print do mapa.
-Saídas: bairro-chao.png (mapa de pintura do chão), bairro.json (prédios, árvores, lugares, limites), bairro-mapa.png (minimapa).
-Escala: 1 pixel do print = 1,6 unidades do jogo (atravessar o bairro a pé leva uns 6 minutos)."""
-import cv2, numpy as np, json, math, random
-
-SRC = '/mnt/user-data/uploads/833d8cb8-image.png'
-OUT = '/home/claude/work/bairro/out/'
-S, PX0, PY0 = 1.6, 1600, 500             # pixel do print -> mundo: x = (px-PX0)*S, z = (py-PY0)*S
-X0, X1, Y0, Y1 = 900, 2300, 100, 900     # recorte que vira o chão do jogo
-TW, TH = 2048, 1170                      # textura do chão
-random.seed(7); np.random.seed(7)
-w2 = lambda px, py: [round(float(px - PX0) * S, 1), round(float(py - PY0) * S, 1)]
-E = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r))
-
-im = cv2.imread(SRC)
-m = np.load('/home/claude/work/bairro/masks.npz')
-H, W = im.shape[:2]
-
-# limites do mundo: do Cosme Velho até a praia, do Catete (Dois de Dezembro) até o pé do morro
-POLY = np.array([(965, 640), (1000, 560), (1090, 470), (1200, 400), (1330, 330), (1400, 262), (1560, 200), (1750, 160), (1950, 145),
-                 (2140, 140), (2236, 200), (2240, 560), (2205, 700), (2060, 762), (1880, 800), (1720, 830), (1500, 852), (1400, 862),
-                 (1250, 805), (1100, 762), (990, 722)], np.int32)
-inpoly = np.zeros((H, W), np.uint8); cv2.fillPoly(inpoly, [POLY], 1)
-
-ui = np.zeros((H, W), np.uint8); ui[:122] = 1; ui[:, :72] = 1; ui[1015:, 1150:1480] = 1
-road = m['road'].astype(np.uint8); road[ui > 0] = 0
-road = cv2.morphologyEx(road, cv2.MORPH_CLOSE, E(5))
-n, lab, st, _ = cv2.connectedComponentsWithStats(road, 8); keep = st[:, 4] >= 60; keep[0] = False; road = keep[lab].astype(np.uint8)
-traffic = cv2.morphologyEx(m['traffic'].astype(np.uint8), cv2.MORPH_CLOSE, E(5))
-water = cv2.morphologyEx(m['water'].astype(np.uint8), cv2.MORPH_CLOSE, E(11)); water[ui > 0] = 0
-water = cv2.morphologyEx(water, cv2.MORPH_OPEN, E(5))
-sand = cv2.morphologyEx(m['sand'].astype(np.uint8), cv2.MORPH_CLOSE, E(5)) & (1 - water)
-green = cv2.morphologyEx(m['green'].astype(np.uint8), cv2.MORPH_CLOSE, E(7)); green[ui > 0] = 0
-road_w = cv2.dilate(road, E(3)) & (1 - water)               # ruas um pouco mais largas: cabem carros e pelúcias
-side = cv2.dilate(road_w, E(7)) & (1 - road_w) & (1 - water) # calçadas
-green = green & (1 - road_w) & (1 - water)
-main = cv2.dilate(traffic, E(9))                             # ruas principais (Laranjeiras, Pinheiro Machado, Aterro...)
-
-# ---------- textura do chão: R asfalto, G calçada, B grama, A areia; água = transparente ----------
-def up(mask):
-    c = mask[Y0:Y1, X0:X1].astype(np.float32)
-    return cv2.resize(c, (TW, TH), interpolation=cv2.INTER_LINEAR)
-R, G, B, A = up(road_w), up(side), up(green), up(sand)
-WAT = cv2.GaussianBlur(up(water), (5, 5), 0)
-for c in (R, G, B, A): c[:] = cv2.GaussianBlur(c, (3, 3), 0)
-rgb = (np.clip(np.dstack([R, G, B]), 0, 1) * 255).astype(np.uint8)
-cv2.imwrite(OUT + 'bairro-chao.png', rgb[..., ::-1])                 # R asfalto, G calçada, B grama
-praia = (np.clip(np.dstack([A, WAT, np.zeros_like(A)]), 0, 1) * 255).astype(np.uint8)
-cv2.imwrite(OUT + 'bairro-praia.png', praia[..., ::-1])              # R areia, G mar
-
-
-# ---------- relevo: o vale da Rua das Laranjeiras sobe até o Cosme Velho; Rua Alice, Pereira da Silva, Guinle e General Glicério são ladeiras ----------
-VS = 0.9   # metro de altura -> unidades do jogo (um pouco exagerado de propósito: ladeira boa de skate)
-SPINES = [[(975, 690, 58), (1060, 700, 52), (1150, 712, 45), (1230, 650, 35), (1300, 630, 30), (1420, 605, 24), (1470, 540, 18), (1550, 470, 14), (1650, 440, 10), (1760, 400, 7), (1900, 340, 5), (2050, 330, 3), (2180, 330, 1)],
-          [(1640, 430, 10), (1660, 560, 10), (1690, 700, 8), (1720, 830, 6), (1730, 900, 5)]]
-spine = np.zeros((H, W), np.uint8); pts_e = []
-for sp in SPINES:
-    for (xa, ya, ea), (xb, yb, eb) in zip(sp, sp[1:]):
-        n_ = int(max(abs(xb - xa), abs(yb - ya))) + 1
-        for t in np.linspace(0, 1, n_): pts_e.append((xa + (xb - xa) * t, ya + (yb - ya) * t, ea + (eb - ea) * t))
-        cv2.line(spine, (xa, ya), (xb, yb), 1, 3)
-pts_e = np.array(pts_e, np.float32)
-gx_, gy_ = np.meshgrid(np.arange(X0 - 200, X1 + 200, 2, dtype=np.float32), np.arange(Y0 - 200, Y1 + 200, 2, dtype=np.float32))
-# altura de base: a do ponto do vale mais perto
-base = np.zeros_like(gx_)
-best = np.full_like(gx_, 1e9)
-for x, y, e in pts_e[::3]:
-    d2 = (gx_ - x) ** 2 + (gy_ - y) ** 2; m_ = d2 < best; best[m_] = d2[m_]; base[m_] = e
-flat = cv2.dilate(spine, E(45)) | (water | sand)
-flat_e = np.zeros((H, W), np.uint8); fx = (np.arange(W)[None, :] > 1765) & (np.arange(H)[:, None] > 0); flat_e[fx] = 1
-flat = flat | (flat_e & inpoly) | (flat_e & (np.arange(H)[:, None] > 560) & (np.arange(W)[None, :] > 1765))
-dflat = cv2.distanceTransform((flat == 0).astype(np.uint8), cv2.DIST_L2, 5)
-doutp = cv2.distanceTransform(inpoly, cv2.DIST_L2, 5) * 0 + cv2.distanceTransform((1 - inpoly).astype(np.uint8), cv2.DIST_L2, 5)
-def samp(a): return cv2.remap(a.astype(np.float32), gx_, gy_, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-df, do_ = samp(dflat), samp(doutp)
-sea_side = (gx_ > 2120)
-hill = 0.24 * np.maximum(0, df - 6) ** 1.05
-hill = np.minimum(hill, 110) + np.where(sea_side, 0, 0.9 * do_)   # para fora do limite, o morro sobe forte (vira a borda do mundo)
-elev = base + hill
-elev = np.where(samp(water) > 0.5, -2.0, elev)
-elev = np.where(samp(sand) > 0.5, np.minimum(elev, 1.0), elev)
-elev = cv2.GaussianBlur(elev, (0, 0), 6)
-hu = np.clip(elev * VS, -2, 400)   # unidades do jogo
-enc = np.clip(np.round((hu + 10) * 100), 0, 65535).astype(np.uint16)  # 1 cm de precisão, deslocado 10 unidades
-hp = np.dstack([(enc >> 8).astype(np.uint8), (enc & 255).astype(np.uint8), np.zeros_like(enc, np.uint8)])
-cv2.imwrite(OUT + 'bairro-relevo.png', hp[..., ::-1])
-HMAP = {'x0': round(float(X0 - 200 - PX0) * S, 1), 'z0': round(float(Y0 - 200 - PY0) * S, 1), 'passo': 2 * S, 'w': int(gx_.shape[1]), 'h': int(gx_.shape[0])}
-def hpx(px, py):  # altura (unidades) num ponto do print
-    i = int(round((py - (Y0 - 200)) / 2)); j = int(round((px - (X0 - 200)) / 2)); i = min(max(i, 0), hu.shape[0] - 1); j = min(max(j, 0), hu.shape[1] - 1)
-    return float(hu[i, j])
-print('relevo: min', float(hu.min()), 'max', float(hu.max()), 'Cosme Velho', hpx(1000, 690), 'Liceu', hpx(1440, 300), 'Alice alto', hpx(1150, 520), 'Glicerio', hpx(1394, 780), 'Largo', hpx(1902, 334), 'Guinle', hpx(1690, 318))
-
-# ---------- prédios e casas ----------
-block = ((1 - road_w) & (1 - side) & (1 - green) & (1 - water) & (1 - sand)).astype(np.uint8)
-block[:Y0] = 0; block[Y1:] = 0; block[:, :X0] = 0; block[:, X1:] = 0; block[ui > 0] = 0
-blockE = cv2.erode(block, E(3))
-src = (road_w == 0).astype(np.uint8)
-dist, labels = cv2.distanceTransformWithLabels(src, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
-zy, zx = np.nonzero(src == 0)
-distMain = cv2.distanceTransform((main == 0).astype(np.uint8), cv2.DIST_L2, 5)
-distSea = cv2.distanceTransform(((water | sand) == 0).astype(np.uint8), cv2.DIST_L2, 5)
-occ = np.zeros((H, W), np.uint8)
-inner = cv2.dilate(inpoly, E(41))  # um pouco além do limite também tem prédios (só de enfeite)
-
-PAL = ['#f4efe6', '#efe3cf', '#f2d4cc', '#cfe0ea', '#f1dc9a', '#e7b49a', '#cfe6d2', '#d9d6d0', '#f6f2ea', '#e9cfa8', '#bcd3e6', '#f0c8b8']
-HOUSE = ['#f3d36b', '#f29e8e', '#9fd1e8', '#a8dba8', '#f6f1e7', '#e9a46a', '#c7b3e6', '#f7c6d9']
-buildings, houses = [], []
-SPECIAL = []  # áreas reservadas para lugares especiais (sem prédio comum)
-def reserve(px, py, r): SPECIAL.append((px, py, r)); cv2.circle(occ, (int(px), int(py)), int(r), 1, -1)
-
-LM = {  # lugares (em pixels do print)
-    'casa': (1496, 312), 'liceu': (1440, 300), 'casaAntiga': (1298, 505), 'vo': (2000, 252),
-    'largo': (1902, 334), 'guinle': (1690, 318), 'saoSalvador': (1822, 452), 'glicerio': (1394, 780),
-    'alice': (1287, 656), 'rioCarioca': (1060, 690), 'cosmeVelho': (1010, 660), 'aterro': (2110, 420), 'praia': (2196, 420), 'skate': (2098, 228),
-    'guanabara': (1630, 585), 'estacioDeSa': (2190, 680),
-}
-for k, r in [('skate', 14), ('casa', 9), ('liceu', 11), ('largo', 16), ('saoSalvador', 12), ('glicerio', 12), ('alice', 10), ('vo', 8), ('casaAntiga', 7), ('cosmeVelho', 8)]:
-    reserve(*LM[k], r)
-
-def rect_pts(cx, cy, w, d, th):
-    c, s = math.cos(th), math.sin(th); hw, hd = w / 2, d / 2
-    return np.array([(cx + c * x - s * y, cy + s * x + c * y) for x, y in ((-hd, -hw), (hd, -hw), (hd, hw), (-hd, hw))], np.float32)
-
-def try_place(px, py, w, d, th):
-    pts = rect_pts(px, py, w, d, th)
-    mn = np.floor(pts.min(0)).astype(int); mx = np.ceil(pts.max(0)).astype(int)
-    if mn[0] < 0 or mn[1] < 0 or mx[0] >= W or mx[1] >= H: return False
-    tmp = np.zeros((mx[1] - mn[1] + 1, mx[0] - mn[0] + 1), np.uint8)
-    cv2.fillPoly(tmp, [np.round(pts - mn).astype(np.int32)], 1)
-    sub_b = blockE[mn[1]:mx[1] + 1, mn[0]:mx[0] + 1]; sub_o = occ[mn[1]:mx[1] + 1, mn[0]:mx[0] + 1]
-    if (tmp & (1 - sub_b)).sum() > tmp.sum() * 0.04 or (tmp & sub_o).any(): return False
-    cv2.fillPoly(occ, [np.round(rect_pts(px, py, w + 1.2, d + 1.2, th)).astype(np.int32)], 1)
-    return True
-
-def zone_height(px, py):
-    dm, ds = distMain[py, px], distSea[py, px]
-    if px > 1950 and ds < 140: return random.uniform(44, 64), 'b'
-    if px > 1760: return random.uniform(30, 52), 'b'
-    if dm < 22: return random.uniform(24, 46), 'b'
-    if dm > 55 and (py < 470 or py > 690) and px < 1700: return random.uniform(7, 12), 'h'
-    return random.uniform(14, 34), 'b'
-
-cand = [(x, y) for y in range(Y0, Y1, 3) for x in range(X0, X1, 3) if blockE[y, x] and inner[y, x]]
-random.shuffle(cand)
-for passno in range(2):
-    for (x, y) in cand:
-        x += random.uniform(-1, 1); y += random.uniform(-1, 1); xi, yi = int(x), int(y)
-        if not blockE[yi, xi] or occ[yi, xi]: continue
-        d0 = dist[yi, xi]
-        h, kind = zone_height(xi, yi)
-        if kind == 'h': w, d = random.uniform(5.5, 8.5), random.uniform(5, 7.5)
-        else: w, d = random.uniform(7, 13), random.uniform(7, 12)
-        if passno == 0 and not (d / 2 + 0.8 <= d0 <= d / 2 + 3.2): continue
-        if passno == 1 and d0 < 6: continue
-        li = labels[yi, xi] - 1; rx, ry = zx[li], zy[li]
-        th = math.atan2(ry - y, rx - x)  # a frente do prédio olha para a rua
-        if not try_place(x, y, w, d, th): continue
-        wx_, wz_ = w2(x, y); out = 0 if inpoly[yi, xi] else 1
-        if kind == 'h': houses.append([wx_, wz_, round(w * S, 1), round(d * S, 1), round(th, 3), round(h, 1), random.randrange(len(HOUSE)), out])
-        else: buildings.append([wx_, wz_, round(w * S, 1), round(d * S, 1), round(th, 3), round(h, 1), random.randrange(len(PAL)), out])
-
-# ---------- árvores ----------
-trees = []
-def add_tree(px, py, s, k): trees.append(w2(px, py) + [round(s, 2), k])
-gy, gx = np.nonzero(green[Y0:Y1, X0:X1]); gy += Y0; gx += X0
-for i in np.random.permutation(len(gx)):
-    x, y = gx[i], gy[i]
-    if random.random() > (0.03 if inpoly[y, x] else 0.012): continue
-    if occ[y, x]: continue
-    add_tree(x + random.uniform(-.5, .5), y + random.uniform(-.5, .5), random.uniform(0.9, 1.5), random.choice(['g', 'g', 'g', 'y', 'p']) if inpoly[y, x] else 'g')
-    cv2.circle(occ, (int(x), int(y)), 3, 1, -1)
-sy, sx = np.nonzero(side[Y0:Y1, X0:X1]); sy += Y0; sx += X0
-for i in np.random.permutation(len(sx)):  # árvores de calçada (Laranjeiras é bem arborizada)
-    x, y = sx[i], sy[i]
-    if not inner[y, x] or occ[y, x] or random.random() > 0.022: continue
-    add_tree(x, y, random.uniform(0.7, 1.05), random.choice(['g', 'g', 'g', 'g', 'y', 'p']))
-    cv2.circle(occ, (int(x), int(y)), 4, 1, -1)
-by, bx = np.nonzero((blockE & (1 - occ))[Y0:Y1, X0:X1]); by += Y0; bx += X0
-for i in np.random.permutation(len(bx)):  # quintais e miolos de quadra
-    x, y = bx[i], by[i]
-    if random.random() > 0.01: continue
-    add_tree(x, y, random.uniform(0.8, 1.3), random.choice(['g', 'g', 'y'])); cv2.circle(occ, (int(x), int(y)), 3, 1, -1)
-
-# postes nas ruas principais
-lamps = []
-my, mx_ = np.nonzero((side & main)[Y0:Y1, X0:X1]); my += Y0; mx_ += X0
-lampOcc = np.zeros((H, W), np.uint8)
-for i in np.random.permutation(len(mx_)):
-    x, y = mx_[i], my[i]
-    if lampOcc[y, x] or not inner[y, x]: continue
-    lamps.append(w2(x, y)); cv2.circle(lampOcc, (int(x), int(y)), 14, 1, -1)
-
-# morros em volta (Santa Teresa, Corcovado, Dona Marta) e a baía: cenário de fundo
-hills = []
-P = POLY.astype(np.float32); cxp, cyp = P.mean(0)
-for i in range(len(P)):
-    a, b = P[i], P[(i + 1) % len(P)]
-    if a[0] > 2120 and b[0] > 2120: continue  # lado do mar
-    L = np.linalg.norm(b - a); n_ = max(1, int(L / 90))
-    for k in range(n_):
-        p = a + (b - a) * (k + 0.5) / n_; o = p - (cxp, cyp); o /= np.linalg.norm(o)
-        if p[0] > 2050 and p[1] > 600: continue  # Botafogo/enseada: fica aberto
-        q = p + o * random.uniform(70, 120)
-        hills.append(w2(*q) + [round(random.uniform(110, 190), 1), round(random.uniform(50, 120), 1)])
-def ll(lat, lng): return w2(1280 + (lng + 43.1947457) * 37074, 601 - (lat + 22.937588) * 40258)
-peaks = {'paoDeAcucar': ll(-22.9486, -43.1566) + [230, 140], 'urca': ll(-22.9506, -43.1636) + [130, 180], 'corcovado': ll(-22.9519, -43.2105) + [400, 300], 'donaMarta': ll(-22.9455, -43.1965) + [190, 220], 'santaTeresa': ll(-22.9235, -43.1925) + [150, 300]}
-
-# contorno do mar (para a água e a areia)
-cnts, _ = cv2.findContours(water[Y0 - 60:Y1 + 60, X0:X1 + 300].copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-sea = []
-for c in cnts:
-    if cv2.contourArea(c) < 400: continue
-    c = cv2.approxPolyDP(c, 1.5, True).reshape(-1, 2)
-    sea.append([w2(x + X0, y + Y0 - 60) for x, y in c])
-
-data = {
-    'escala': S, 'origem': [PX0, PY0], 'chao': {'x0': w2(X0, Y0)[0], 'z0': w2(X0, Y0)[1], 'x1': w2(X1, Y1)[0], 'z1': w2(X1, Y1)[1]},
-    'limite': [w2(x, y) for x, y in POLY],
-    'lugares': {k: w2(*v) for k, v in LM.items()},
-    'predios': buildings, 'casas': houses, 'arvores': trees, 'postes': lamps, 'morros': hills, 'picos': peaks, 'mar': sea,
-    'relevo': HMAP, 'paleta': PAL, 'paletaCasas': HOUSE,
-}
-json.dump(data, open(OUT + 'bairro.json', 'w'), separators=(',', ':'))
-print('predios', len(buildings), 'casas', len(houses), 'arvores', len(trees), 'postes', len(lamps), 'morros', len(hills), 'mar', len(sea))
-
-# ---------- minimapa (desenho simples, com cores de brinquedo) ----------
-mm = np.zeros((Y1 - Y0, X1 - X0, 3), np.uint8); mm[:] = (214, 226, 232)
-crop = lambda a: a[Y0:Y1, X0:X1] > 0
-mm[crop(block)] = (226, 232, 238); mm[crop(green)] = (122, 201, 133); mm[crop(sand)] = (150, 221, 245); mm[crop(water)] = (225, 175, 90)
-mm[crop(side)] = (205, 212, 218); mm[crop(road_w)] = (255, 255, 255); mm[crop(main & road_w)] = (120, 214, 255)
-for b_ in buildings + houses:
-    px = b_[0] / S + PX0 - X0; py = b_[1] / S + PY0 - Y0
-    pts = rect_pts(px, py, b_[2] / S, b_[3] / S, b_[4]); cv2.fillPoly(mm, [np.round(pts).astype(np.int32)], (196, 186, 178) if b_ in buildings else (150, 170, 230))
-outside = np.ones((Y1 - Y0, X1 - X0), np.uint8); cv2.fillPoly(outside, [POLY - (X0, Y0)], 0)
-mm[outside > 0] = (mm[outside > 0] * 0.55 + np.array([200, 200, 200]) * 0.45).astype(np.uint8)
-cv2.polylines(mm, [POLY - (X0, Y0)], True, (40, 70, 110), 3, cv2.LINE_AA)
-cv2.imwrite(OUT + 'bairro-mapa.png', mm)
-np.save(OUT + 'mm_meta.npy', np.array([X0, Y0, X1, Y1]))
+"""Gera o bairro do jogo a partir do OpenStreetMap (© colaboradores do OpenStreetMap, ODbL) e do relevo SRTM.
+1 metro = 1,15 unidade na horizontal; as coisas (andares, carros, pessoas) usam 1,7 a 1,85 unidade por metro."""
+from mapa import *
+import numpy as np, cv2, json, math, random, re
+from scipy import ndimage as ndi
+from shapely.geometry import Polygon, LineString, Point, box
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+from shapely.prepared import prep
+random.seed(11); np.random.seed(11)
+K=1.15; OUT=AQUI+'../'
+import os; os.makedirs(OUT,exist_ok=True)
+u=lambda p:(p[0]*K,p[1]*K)
+POLYm=[(-1700,740),(-1640,560),(-1480,330),(-1400,140),(-1330,60),(-1040,0),(-960,-160),(-860,-420),(-800,-600),(-560,-640),(-330,-540),(-60,-560),(240,-640),(430,-560),(640,-780),(760,-1010),(960,-1150),(1300,-1260),(1700,-1330),(1840,-1330),(1720,-950),(1590,-520),(1590,60),(1790,130),(1900,330),(1840,640),(1560,940),(1180,1100),(900,980),(620,1030),(420,1080),(230,930),(60,1000),(-150,1030),(-350,1110),(-640,1180),(-820,1010),(-930,830),(-1100,840),(-1300,910),(-1500,850)]
+POLY=Polygon([u(p) for p in POLYm]); WIDE=POLY.buffer(170); pP=prep(POLY); pW=prep(WIDE)
+X0,Z0,X1,Z1=-2360,-1720,2360,1520      # área com relevo
+# ---------- ruas ----------
+LW=4.6
+def width(h):
+    t=h['t']; n=h['lanes']
+    if t in('motorway','trunk'): return (n or 3)*LW
+    if t in('primary',): return (n or 3)*LW
+    if t=='secondary': return (n or 2)*LW
+    if t=='tertiary': return max(2,(n or 2))*LW+.6 if h['ow']!='yes' else max(1.7,(n or 1.7))*LW
+    if t in('residential','unclassified'): return 9.6 if h['ow']!='yes' and (n or 2)>=2 else 8.4
+    if t=='living_street': return 7
+    if t.endswith('_link'): return max(1.5,(n or 1.5))*LW
+    if t=='service': return 5.2
+    if t=='pedestrian': return 6.5
+    if t=='cycleway': return 3.4
+    if t=='steps': return 3
+    return 2.7
+CLS={'motorway':0,'trunk':0,'primary':0,'secondary':0,'tertiary':0,'residential':0,'unclassified':0,'living_street':0,'service':0,'pedestrian':1,'cycleway':2,'steps':3,'footway':1,'path':1}
+roads=[]
+for h in H:
+    if (h['tun'] and h['tun']!='no') or len(h['p'])<2: continue
+    if h['layer'].startswith('-'): continue
+    ls=LineString([u(p) for p in h['p']])
+    if not pW.intersects(ls) or ls.length<3: continue
+    t=h['t'].replace('_link','')
+    if t not in CLS: continue
+    s=h['s']; cob = s in('sett','cobblestone','unhewn_cobblestone')
+    if CLS[t]==0 and h['n'] in('Rua Pereira da Silva','Praça São Salvador','Largo do Machado') and s!='asphalt': cob=True
+    kind=CLS[t]
+    if kind==0 and cob: kind=4                      # paralelepípedo
+    if kind==1 and h['t']=='path': kind=5            # trilha de terra
+    roads.append(dict(ls=ls.simplify(.35),w=width(h),k=kind,n=h['n'],t=h['t'],ow=h['ow']=='yes',lanes=h['lanes'] or 0,br=bool(h['br'])))
+car=[r for r in roads if r['k'] in(0,4)]
+MAIN=('motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street')
+street=[r for r in car if r['t'].replace('_link','') in MAIN]
+print('ruas',len(roads),'carros',len(car),'km',sum(r['ls'].length for r in car)/K/1000)
+# ---------- mar e areia ----------
+R=2.0; rw,rh=int((X1-X0)/R),int((Z1-Z0)/R)
+pt=lambda c: np.array([[(x-X0)/R,(z-Z0)/R] for x,z in c]).round().astype(np.int32)
+coast=np.zeros((rh,rw),np.uint8)
+for a in A:
+    if a['k']=='natural:coastline': cv2.polylines(coast,[pt([u(p) for p in a['p']])],False,1,3)
+cv2.polylines(coast,[pt([u((1867,-1488)),u((1880,-1560))])],False,1,3)
+coast=cv2.dilate(coast,np.ones((3,3),np.uint8))
+ff=coast.copy(); mask=np.zeros((rh+2,rw+2),np.uint8); seed=(int((2330-X0)/R),int((0-Z0)/R)); cv2.floodFill(ff,mask,seed,2)
+water=(ff==2).astype(np.uint8); water=cv2.dilate(water,np.ones((5,5),np.uint8)); print('mar %',water.mean())
+green=np.zeros((rh,rw),np.uint8); wood=green.copy(); plaza=green.copy(); pitch=[]; greens=[]
+for a in A:
+    if len(a['p'])<4 or a['p'][0]!=a['p'][-1]: continue
+    q=[u(p) for p in a['p']]; pg=Polygon(q).buffer(0)
+    if pg.is_empty or not pW.intersects(pg): continue
+    k=a['k'].replace('R:','leisure:')
+    if k in('leisure:park','landuse:grass','leisure:garden','landuse:flowerbed','natural:scrub','leisure:dog_park'): cv2.fillPoly(green,[pt(q)],1); greens.append(pg)
+    if k in('natural:wood','landuse:forest','leisure:wood','leisure:forest'): cv2.fillPoly(wood,[pt(q)],1)
+    if k=='leisure:pitch' and pg.area>60: pitch.append((a['sport'],pg))
+for nm in('Praça São Salvador','Largo do Machado','Praça do Choro','Praça José de Alencar'):
+    for a in A:
+        if a['n']==nm and 'park' in a['k']: cv2.fillPoly(plaza,[pt([u(p) for p in a['p']])],1)
+plaza_alice=Point(u((-372,256))).buffer(15); cv2.fillPoly(plaza,[pt(list(plaza_alice.exterior.coords))],1)
+gx,gz=np.meshgrid(np.arange(rw)*R+X0,np.arange(rh)*R+Z0)
+dsea=ndi.distance_transform_edt(1-water)*R
+sand=((dsea>0)&(dsea<105)&(gx>1500)&(gz>-1480)&(gz<150)&(green==0)&(gx>1560-0.32*(gz+300).clip(-900,0))).astype(np.uint8)
+# ---------- relevo ----------
+EL=np.array([float(v) for v in open(AQUI+'dados/elev.txt').read().split()]).reshape(40,58)
+lat=-22.9222-(np.arange(40)/39)*0.0253; lng=-43.2075+(np.arange(58)/57)*0.0425
+ex=(lng-OLNG)*102520*K; ez=-(lat-OLAT)*110760*K
+STEP=6.0; hx=np.arange(X0,X1+1,STEP); hz=np.arange(Z0,Z1+1,STEP); HX,HZ=np.meshgrid(hx,hz)
+def samp(g,X,Z,o=3): return ndi.map_coordinates(g,[(Z-ez[0])/(ez[1]-ez[0]),(X-ex[0])/(ex[1]-ex[0])],order=o,mode='nearest')
+mn=ndi.gaussian_filter(ndi.minimum_filter(EL,3),.7); sm=ndi.gaussian_filter(EL,.6)
+t=np.clip((ndi.gaussian_filter(EL,1.1)-30)/45,0,1); base=mn*(1-t)+sm*t
+hm=samp(base,HX,HZ)
+ctrl=[(-22.9315483,-43.1885037,63),(-22.9342793,-43.1871758,15),(-22.9327985,-43.1858866,14),(-22.9309156,-43.1899884,39),(-22.9310427,-43.1907551,51),(-22.9365231,-43.1982677,92),(-22.9401507,-43.1995785,43),(-22.9400314,-43.1916268,25),(-22.9420305,-43.1916651,29),(-22.9337132,-43.1799516,9),(-22.9290703,-43.1768604,7),(-22.9304423,-43.1785859,7),(-22.9390286,-43.1944799,24),(-22.9330921,-43.1720995,3),(-22.9330,-43.1830,11),(-22.9360,-43.1772,6),(-22.9390,-43.1815,8),(-22.9372,-43.1900,20),(-22.9262,-43.1764,7),(-22.9405,-43.1770,5)]
+num_=0; den=1e-3
+for la,lo,e in ctrl:
+    x,z=u(ll(la,lo)); r=e-samp(base,np.array([z*0+x]),np.array([z]))[0]; w=np.exp(-((HX-x)**2+(HZ-z)**2)/(2*300**2)); num_=num_+w*r; den=den+w
+fl=np.clip((HX-350)/500,0,1)*np.clip((HZ+900)/200,0,1)      # planície do Flamengo
+hm=hm+num_/den
+low=5+np.clip((900-HX)/500,0,1)*4; vi=np.exp(-((HX-1660)**2+(HZ-820)**2)/(2*190**2))
+hm=np.where(True, hm*(1-fl*(1-vi))+np.minimum(hm,low)*fl*(1-vi), hm)
+VS=K*1.12
+# rampa até o mar
+ds=ndi.map_coordinates(dsea,[(HZ-Z0)/R,(HX-X0)/R],order=1,mode='nearest'); hm=np.minimum(hm,1.2+ds*0.10+np.clip(ds-120,0,None)*.5)
+hm=np.where(ds<=1,-3,hm)*VS
+# perfil suave das ruas, e o terreno se ajusta a elas
+acc=np.zeros_like(hm); wt=np.zeros_like(hm)
+hs=lambda X,Z,g=hm: ndi.map_coordinates(g,[(Z-Z0)/STEP,(X-X0)/STEP],order=1,mode='nearest')
+from collections import defaultdict
+byname=defaultdict(list)
+lin=ndi.gaussian_filter(hm,2.2)
+for r in sorted(car,key=lambda r:r['w']):
+    L=r['ls'].length; n=max(2,int(L/3)); s=np.linspace(0,L,n); P=np.array([r['ls'].interpolate(q).coords[0] for q in s])
+    z=hs(P[:,0],P[:,1],lin); z=ndi.gaussian_filter1d(z,max(1,14/3*1.6),mode='nearest') if n>6 else z
+    ww=4 if r['t'] in('secondary','primary','tertiary','trunk','motorway') else 1
+    N_=np.gradient(P,axis=0); N_=np.stack([-N_[:,1],N_[:,0]],1); N_/=np.maximum(1e-6,np.linalg.norm(N_,axis=1,keepdims=True))
+    for o in np.arange(-r['w']/2-5,r['w']/2+5.1,3):
+        Q=P+N_*o; i=np.round((Q[:,1]-Z0)/STEP).astype(int); j=np.round((Q[:,0]-X0)/STEP).astype(int); ok=(i>=0)&(j>=0)&(i<hm.shape[0])&(j<hm.shape[1])
+        np.add.at(acc,(i[ok],j[ok]),z[ok]*ww); np.add.at(wt,(i[ok],j[ok]),ww)
+m=wt>0; rz=np.where(m,acc/np.maximum(wt,1e-6),0)
+nb=ndi.gaussian_filter(rz*m,1.0)/np.maximum(ndi.gaussian_filter(m.astype(float),1.0),1e-6); rz=np.where(m,nb,0)
+d,(ii,jj)=ndi.distance_transform_edt(~m,return_indices=True); near=rz[ii,jj]; b=np.exp(-(d*STEP/22)**2)
+hm=near*b+ndi.gaussian_filter(hm,1.0)*(1-b); hm=np.where(m,rz,hm); hm=ndi.gaussian_filter(hm,.55)
+hm=np.where(ds<=1,-3,hm); hm=np.where((ds>1)&(hm<.7),.7,hm)
+# borda: fora do limite o morro continua
+print('altura',hm.min(),hm.max())
+for n,p in {'liceu':(-458,-388),'alice':(-372,256),'cosme':(-1265,702),'largo':(804,-380),'glicerio':(-558,706),'salvador':(613,-39),'aliceAlta':(-1240,250),'pereirao':(-647,-463),'praia':(1450,0)}.items(): print(n,round(float(hs(np.array([p[0]*K]),np.array([p[1]*K]),hm)[0]),1),end=' ')
+print()
+enc=np.clip(np.round((hm+10)*100),0,65535).astype(np.uint16); cv2.imwrite(OUT+'bairro-relevo.png',np.dstack([np.zeros_like(enc),enc&255,enc>>8]).astype(np.uint8))
+# ---------- prédios de verdade ----------
+bufs=[r['ls'].buffer(r['w']/2+(2.4 if r['t'] in MAIN else .8),cap_style=2) for r in car]; RT=STRtree(bufs)
+def cut(pg):
+    idx=[i for i in RT.query(pg) if bufs[i].intersects(pg)]
+    if idx: pg=pg.difference(unary_union([bufs[i] for i in idx]))
+    if pg.geom_type!='Polygon':
+        gs=[g for g in getattr(pg,'geoms',[]) if g.geom_type=='Polygon']; pg=max(gs,key=lambda g:g.area) if gs else Polygon()
+    return pg
+fav=[]
+for a in A:
+    if a['k']=='landuse:residential' and a['n'] in('Favela Pereira da Silva','Júlio Otoni','Guararapes','Cerro-Corá','Vila Cândido','Vila da Imaculada Conceição','Morro dos Prazeres','Morro do Escondidinho','Luiz Marcelino','Francisco de Castro','Vila Elza','Vila Anchieta'): fav.append(prep(Polygon([u(p) for p in a['p']]).buffer(6)))
+stree=STRtree([r['ls'] for r in street]); mainl=[r['ls'] for r in street if r['t'] in('secondary','primary','trunk','tertiary') or r['n'] in('Rua General Glicério','Rua do Catete','Rua Marquês de Abrantes','Rua Senador Vergueiro','Praia do Flamengo','Rua Conde de Baependi','Rua Gago Coutinho','Rua Bento Lisboa')]; MT=STRtree(mainl)
+LMK={'casa':(-408,-398,17),'liceu':(-458,-388,19),'casaAntiga':(-818,112,15),'vo':(842,-497,17),'largo':(804,-380,0),'saoSalvador':(613,-39,0),'glicerio':(-558,706,0),'alice':(-372,256,16),'guinle':(344,-392,0),'cosmeVelho':(-1262,716,24),'aterro':(1370,-180,0),'praia':(1480,-60,0),'guanabara':(231,363,0),'pereirao':(-647,-463,0),'skate':(1605.5,-1056.5,0),'rioCarioca':(-1420,650,0),'igreja':(657,-344,0),'fluminense':(178,238,0),'catete':(1028,-933,0),'laranjeirasPal':(286,-310,0),'morrinho':(-640,-430,9)}
+res=[Point(u((x,z))).buffer(r*K) for x,z,r in LMK.values() if r]
+out=[]; placed=[]
+def add(pg,h,style,fixed=False):
+    pg=pg.simplify(.45)
+    if pg.is_empty or pg.area<16: return False
+    out.append((pg,h,style)); placed.append(pg); return True
+FL=5.1
+def style_for(pg,c,area,lv,name,t):
+    infav=any(f.contains(c) for f in fav); dm=min([mainl[i].distance(c) for i in MT.query(c.buffer(70))] or [99]); hill=float(hs(np.array([c.x]),np.array([c.y]),hm)[0])/VS
+    if infav: return (lv or random.choice([1,2,2,3])), random.choice([8,8,9])
+    if lv is None:
+        if area<150*K*K: lv=random.choice([2,2,3]) if dm>30 else random.choice([2,3,3,4])
+        elif area<260*K*K: lv=random.choice([3,4,5,7]) if hill<40 else random.choice([2,3,4])
+        else: lv=(random.choice([8,9,10,11]) if dm<45 or c.x>450 else random.choice([5,6,8])) if hill<55 else random.choice([3,4,5,8])
+        if t=='house': lv=2
+    lv=min(lv,17)
+    if lv<=3: return lv, random.choice([5,5,6]) if hill>20 or c.x<450 else random.choice([5,6,6])
+    if abs(c.x/K+558)<190 and 560<c.y/K<1080: return min(max(lv,7),8),3                 # General Glicério: prédios brancos, janelas em fita
+    return lv, random.choice([0,0,1,1,2,4] if lv>5 else [2,2,4,0])
+named={'Palácio Guanabara':10,'Palácio do Catete':10,'Palácio Laranjeiras':10}
+nB=0
+for b in B:
+    if len(b['p'])<4 or b['t'] in('roof','no','grandstand','stadium') or b['n'].startswith('Igreja Matriz'): continue
+    pg=Polygon([u(p) for p in b['p']]).buffer(0)
+    if pg.geom_type!='Polygon' or pg.area<18 or not pW.contains(pg.centroid): continue
+    if any(r.intersects(pg) for r in res): continue
+    lv=b['lv'] or (max(1,round(b['h']/3.05)) if b['h'] else None); c=pg.centroid; a0=pg.area; pg=cut(pg)
+    if pg.is_empty or pg.area<a0*.3: continue
+    if water[int((c.y-Z0)/R),int((c.x-X0)/R)]: continue
+    if b['n'] in named: add(pg,3,named[b['n']]); continue
+    l,s=style_for(pg,c,a0,lv,b['n'],b['t']); nB+=add(pg,l,s)
+print('prédios reais',nB)
+# lotes vazios na beira da rua ganham casas e prédios inventados
+PT=STRtree(placed); extra=[]
+grn=unary_union([g.buffer(0) for g in greens]).buffer(1); pg_=prep(grn); pit=prep(unary_union([g for _,g in pitch]).buffer(2))
+for r in street:
+    if r['t'] not in('secondary','tertiary','residential','living_street'): continue
+    L=r['ls'].length; s=8
+    while s<L-8:
+        for sd in(-1,1):
+            p=r['ls'].interpolate(s); q=r['ls'].interpolate(s+.5); dx,dy=q.x-p.x,q.y-p.y; l=math.hypot(dx,dy) or 1; dx/=l; dy/=l
+            w=random.uniform(11,16); dp=random.uniform(11,16); o=r['w']/2+3.2+dp/2; cx,cy=p.x-dy*o*sd,p.y+dx*o*sd
+            if not pP.contains(Point(cx,cy)): continue
+            if any(f.contains(Point(cx,cy)) for f in fav): continue
+            i,j=int((cy-Z0)/R),int((cx-X0)/R)
+            if water[i,j] or sand[i,j] or (wood[i,j] and random.random()<.55): continue
+            pg=Polygon([(cx+dx*a*w/2-dy*b_*dp/2,cy+dy*a*w/2+dx*b_*dp/2) for a,b_ in((-1,-1),(1,-1),(1,1),(-1,1))]); g2=pg.buffer(.8)
+            if pg_.intersects(pg) or pit.intersects(pg) or any(q_.intersects(pg) for q_ in res): continue
+            if any(placed[k].intersects(g2) for k in PT.query(g2)) or any(e.intersects(g2) for e in extra[-400:]) or any(bufs[k].intersects(pg) for k in RT.query(pg)): continue
+            extra.append(pg); lvv,ss=style_for(pg,Point(cx,cy),200,None,'',''); out.append((pg,lvv,ss))
+        s+=15
+print('inventados',len(extra)); allb=[p for p,_,_ in out]; BT=STRtree(allb)
+def free(x,z,r=1.2):
+    q=Point(x,z).buffer(r); return not any(allb[k].intersects(q) for k in BT.query(q))
+def onroad(x,z,r=.3):
+    q=Point(x,z).buffer(r); return any(cb[k].intersects(q) for k in CT.query(q))
+cb=[r['ls'].buffer(r['w']/2,cap_style=2) for r in car]; CT=STRtree(cb)
+# ---------- cruzamentos ----------
+nodes=defaultdict(int)
+for r in street:
+    c=list(r['ls'].coords)
+    for i,p in enumerate(c): nodes[(round(p[0],1),round(p[1],1))]+= 1 if i in(0,len(c)-1) else 2
+cross=[p for p,n in nodes.items() if n>=3]; XT=STRtree([Point(p) for p in cross])
+nearx=lambda x,z,d: len(XT.query(Point(x,z).buffer(d)))>0
+# ---------- árvores: g copa de rua, f figueira grande, y/p ipês, c coqueiro/palmeira, m mata ----------
+trees=[]; tocc=set()
+def tree(x,z,s,k,gap=5):
+    c=(int(x//gap),int(z//gap))
+    if any((c[0]+a,c[1]+b_) in tocc for a in(-1,0,1) for b_ in(-1,0,1)) if gap>4 else c in tocc: return
+    i,j=int((z-Z0)/R),int((x-X0)/R)
+    if not(0<=i<rh and 0<=j<rw) or water[i,j] or onroad(x,z,.4) or not free(x,z,.9): return
+    if any(q.contains(Point(x,z)) for q in res) or skp.contains(Point(x,z)): return
+    tocc.add(c); trees.append((x,z,s,k))
+skc=u((1605.5,-1056.5)); skp=box(skc[0]-32,skc[1]-52,skc[0]+32,skc[1]+52)
+for p in T:
+    x,z=u(p)
+    if pW.contains(Point(x,z)): tree(x,z,random.uniform(.85,1.2),random.choice('ggggfc') if x>1250 else random.choice('gggf'),3)
+for r in street:
+    if r['t'] in('motorway','trunk') or not pP.intersects(r['ls']): continue
+    gl=r['n'] in('Rua Alice','Rua Pereira da Silva','Rua General Glicério','Rua das Laranjeiras','Rua Cosme Velho'); L=r['ls'].length; s=random.uniform(4,12)
+    while s<L-4:
+        for sd in(-1,1):
+            if random.random()<(.86 if gl else .62):
+                ss=s+random.uniform(-3,3); p=r['ls'].interpolate(ss); q=r['ls'].interpolate(ss+.5); dx,dy=q.x-p.x,q.y-p.y; l=math.hypot(dx,dy) or 1; o=(r['w']/2+1.3)*sd; x,z=p.x-dy/l*o,p.y+dx/l*o
+                if pP.contains(Point(x,z)) and not nearx(x,z,9): tree(x,z,random.uniform(.8,1.15),'f' if random.random()<(.22 if gl else .1) else random.choices('gypc',[86,5,4,5])[0],7)
+        s+=random.uniform(13,19)
+ys,xs=np.nonzero(green)
+for i in np.random.permutation(len(xs))[:15000]:
+    x,z=X0+xs[i]*R,Z0+ys[i]*R
+    if pP.contains(Point(x,z)) and not pit.contains(Point(x,z)): tree(x,z,random.uniform(.85,1.35),random.choices('gfypc',[60,16,7,6,11])[0],9)
+ys,xs=np.nonzero(wood|((hs(gx.ravel(),gz.ravel(),hm).reshape(gx.shape)>70)&(~np.isin(np.zeros_like(wood),1))).astype(np.uint8))
+nw=0
+for i in np.random.permutation(len(xs)):
+    x,z=X0+xs[i]*R,Z0+ys[i]*R
+    if nw>7000: break
+    n0=len(trees); inside=pW.contains(Point(x,z)); tree(x,z,random.uniform(1.0,1.6) if inside else random.uniform(2.2,3.6),'m',9 if inside else 17); nw+=len(trees)-n0
+for _ in range(9000):  # quintais
+    x,z=random.uniform(X0,X1),random.uniform(Z0,Z1)
+    if pP.contains(Point(x,z)) and not sand[int((z-Z0)/R),int((x-X0)/R)]: tree(x,z,random.uniform(.7,1.05),random.choices('gypc',[80,6,5,9])[0],11)
+print('árvores',len(trees),{k:sum(t[3]==k for t in trees) for k in 'gfypcm'})
+# ---------- carros estacionados, postes com fio ----------
+cars=[]; poles=[]
+for r in street:
+    if not pP.intersects(r['ls']): continue
+    L=r['ls'].length
+    if r['t'] in('residential','tertiary','living_street') and L>24:
+        s=10
+        while s<L-10:
+            for sd in((-1,1) if r['w']>9 else (1,)):
+                if random.random()<.42:
+                    p=r['ls'].interpolate(s); q=r['ls'].interpolate(s+.5); dx,dy=q.x-p.x,q.y-p.y; l=math.hypot(dx,dy) or 1; o=(r['w']/2-1.75)*sd; x,z=p.x-dy/l*o,p.y+dx/l*o
+                    if pP.contains(Point(x,z)) and not nearx(x,z,13) and free(x,z,2.5) and not any(Point(x,z).distance(q_)<8 for q_ in res): cars.append((x,z,math.atan2(dx,dy)+(math.pi if sd<0 else 0)))
+            s+=9.4
+    if r['t'] in('residential','secondary','tertiary') and L>40:
+        s=12; line=[]
+        while s<L-6:
+            p=r['ls'].interpolate(s); q=r['ls'].interpolate(s+.5); dx,dy=q.x-p.x,q.y-p.y; l=math.hypot(dx,dy) or 1; o=r['w']/2+.55; x,z=p.x+dy/l*o,p.y-dx/l*o
+            if pP.contains(Point(x,z)) and not onroad(x,z,.2): line.append((x,z))
+            s+=34
+        if len(line)>1: poles.append(line)
+if len(cars)>1100: cars=random.sample(cars,1100)
+print('carros',len(cars),'postes',sum(map(len,poles)))
+# ---------- saída compacta (décimos de unidade, em diferenças) ----------
+def e(c):
+    px=py=0; o=[]
+    for x,z in c: a,b_=round(x*10),round(z*10); o+= [a-px,b_-py]; px,py=a,b_
+    return o
+names=sorted({r['n'] for r in roads if r['n']}); ni={n:i for i,n in enumerate(names)}
+J={'v':2,'k':K,'fonte':'© colaboradores do OpenStreetMap (ODbL)','area':[X0,Z0,X1,Z1],'relevo':{'x0':X0,'z0':Z0,'passo':STEP,'w':len(hx),'h':len(hz)},
+ 'limite':e(POLY.exterior.coords[:-1]),'nomes':names,
+ 'ruas':[[r['k'],round(r['w'],1),ni.get(r['n'],-1),r['t'],int(r['ow']),int(r['lanes']),e(r['ls'].coords)] for r in roads],
+ 'predios':[[s,int(l),e(p.exterior.coords[:-1])] for p,l,s in out],
+ 'arv':[[round(x*2),round(z*2),round(s*20),k] for x,z,s,k in trees],'carros':[[round(x*10),round(z*10),round(a*100)] for x,z,a in cars],'postes':[e(l) for l in poles],
+ 'quadras':[[sp,e(p.exterior.coords[:-1])] for sp,p in pitch if pP.intersects(p)],'cruz':[[round(x),round(z)] for x,z in cross if pP.contains(Point(x,z))],
+ 'lugares':{k:[round(v[0]*K,1),round(v[1]*K,1)] for k,v in LMK.items()},
+ 'lago':[e([u(p) for p in a['p'][:-1]]) for a in A if a['k']=='natural:water' and pP.intersects(Polygon([u(p) for p in a['p']]))],
+ 'rio':[e([u(p) for p in a['p']]) for a in A if a['k'].startswith('waterway') and a['tun'] in('','no') and pP.intersects(LineString([u(p) for p in a['p']]))],
+ 'tunel':[e([u(p) for p in h['p']][:1]+[u(p) for p in h['p']][-1:]) for h in H if h['tun']=='yes' and h['t'] in('primary','trunk','motorway','secondary') and pW.intersects(LineString([u(p) for p in h['p']]))],
+ 'praca':{n:e(max([Polygon([u(p) for p in a['p']]) for a in A if a['n']==n and 'park' in a['k']],key=lambda g:g.area).exterior.coords[:-1]) for n in('Praça São Salvador','Largo do Machado','Praça do Choro')},
+ 'igreja':e([u(p) for b in B if b['n'].startswith('Igreja Matriz') for p in b['p'][:-1]])}
+json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
+# máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
+g2=cv2.GaussianBlur((green|wood).astype(np.float32),(0,0),1.1); p2=cv2.GaussianBlur(plaza.astype(np.float32),(0,0),1.0); s2=cv2.GaussianBlur(np.maximum(sand,water).astype(np.float32),(0,0),1.4)
+cv2.imwrite(OUT+'bairro-chao.png',(np.dstack([s2,p2,g2])*255).astype(np.uint8))   # BGR -> R=verde G=praça B=areia
+# mapinha
+S=.42; mm=np.full((int((Z1-Z0)*S),int((X1-X0)*S),3),(226,236,240),np.uint8); q=lambda c: np.array([[(x-X0)*S*8,(z-Z0)*S*8] for x,z in c]).round().astype(np.int32)
+rs=lambda a: cv2.resize(a,(mm.shape[1],mm.shape[0]),interpolation=cv2.INTER_AREA)>0
+mm[rs(green)]=(166,222,178); mm[rs(wood)]=(140,200,150); mm[rs(sand)]=(170,226,246); mm[rs(water)]=(226,190,120); mm[rs(plaza)]=(190,215,235)
+for p,l,s in out: cv2.fillPoly(mm,[q(p.exterior.coords)],(206,214,222) if s not in(8,9) else (150,180,225),cv2.LINE_AA,3)
+for r in sorted(car,key=lambda r:r['w']): cv2.polylines(mm,[q(r['ls'].coords)],False,(255,255,255) if r['w']<13 else (130,205,255),max(1,int(r['w']*S)),cv2.LINE_AA,3)
+o_=np.ones(mm.shape[:2],np.uint8); cv2.fillPoly(o_,[q(POLY.exterior.coords)],0,shift=3); f=(o_>0); mm[f]=(mm[f]*.45+np.array([216,214,206])*.55).astype(np.uint8)
+cv2.polylines(mm,[q(POLY.exterior.coords)],True,(96,120,150),4,cv2.LINE_AA,3); cv2.imwrite(OUT+'bairro-mapa.png',mm); print(mm.shape)
