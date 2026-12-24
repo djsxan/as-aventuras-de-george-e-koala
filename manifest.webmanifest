@@ -1,0 +1,17 @@
+{
+  "name": "Koala, George & Amigos",
+  "short_name": "Koala & George",
+  "description": "Aventuras de pelúcia para brincar em dupla.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#ffe27a",
+  "theme_color": "#ffc23f",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
