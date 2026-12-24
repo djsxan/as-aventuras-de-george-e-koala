@@ -59,6 +59,25 @@ As ruas, os contornos dos prédios, as praças e boa parte das árvores são os 
 
 `ferramentas/gerar_bairro.py` monta tudo a partir de `ferramentas/dados`: `bairro.json` (ruas, prédios, árvores, lugares), `bairro-chao.png` (grama, praças e areia), `bairro-relevo.png` (altura) e `bairro-mapa.png` (mapinha). O bairro só abre pelo site (ou um servidor local), não com o arquivo aberto direto no computador.
 
+## Skate
+
+Com o skate, os patins ou a barriga ligados (R / K):
+
+| Manobra | Como fazer |
+|---|---|
+| Pulo (ollie) | segure e solte o pulo: quanto mais segura, mais alto |
+| Flip | toque no Poder no ar; com uma direção, muda a manobra |
+| Grab | segure o Poder no ar |
+| Giro 180, 360, 540 | botões de girar a cabeça, no ar |
+| Manual | botões de girar a cabeça, no chão; alterne os dois para equilibrar |
+| Corrimão | pule perto de corrimãos, bancos e bordas: encaixa sozinho |
+
+Manobras seguidas somam e multiplicam no combo. Quando a barrinha dourada enche, o próximo flip é a manobra especial da pelúcia. No círculo amarelo da pista do Aterro começa um desafio de 2 minutos, com pontos, estrelas e as letras K O A L A. Em **Opções**, a **Ajuda nas manobras** deixa o pouso e o equilíbrio fáceis (ligada) ou exigentes (desligada).
+
+## Mapa 3D para correções
+
+O `mapa.html` mostra o bairro inteiro em 3D, com zoom e giro. Clique num prédio ou no chão, diga o que está errado (andares, relevo, rua, lugar) e use **Copiar para o Claude** para colar a lista na conversa. As correções ficam guardadas no navegador e também podem ser salvas em arquivo.
+
 ## Aventura 1: A Corrida da Chuva
 
 A aventura começa na pracinha em frente à Rua Alice: quando os dois jogadores ficam juntos no círculo brilhante, a turma parte para a **Pracinha do Bairro**.

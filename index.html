@@ -177,6 +177,14 @@ kbd,.hint kbd{display:inline-block;min-width:27px;padding:2px 8px;margin:0 1px;b
 body:not(.solo) #miniBox{right:auto;left:50%;transform:translateX(-50%);bottom:18px;width:158px;height:158px}
 body:not(.solo) .hint{width:calc(50% - 130px)}body:not(.solo) #h1{left:24px}body:not(.solo) #h2{left:calc(50% + 104px)}body.swap:not(.solo) #h1{left:calc(50% + 104px)}body.swap:not(.solo) #h2{left:24px}
 body.menu #miniBox{display:none}body.touchOn #miniBox{bottom:auto;top:120px;right:14px;left:auto;transform:none;width:124px;height:124px}
+/* manobras */
+.combo{position:fixed;bottom:104px;width:calc(50% - 60px);text-align:center;pointer-events:none;color:var(--cream);z-index:3;text-shadow:0 2px 3px rgba(20,40,34,.6),0 3px 16px rgba(20,40,34,.6)}.combo[hidden],.combo [hidden]{display:none!important}
+.combo span{display:block;font:700 17px/1.25 var(--f2);text-wrap:balance}.combo b{display:block;font:600 34px/1.1 var(--f1);color:var(--toyY);font-variant-numeric:tabular-nums}.combo.won b{color:#fff;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.combo .bal{position:relative;width:210px;height:14px;margin:9px auto 0;border-radius:9px;background:linear-gradient(90deg,#d9542f,#f2c25a 22%,#5fae6e 40%,#5fae6e 60%,#f2c25a 78%,#d9542f);box-shadow:0 0 0 2px var(--cream),var(--sh)}.combo .bal i{position:absolute;top:-5px;width:8px;height:24px;margin-left:-4px;border-radius:5px;background:var(--deep);box-shadow:0 0 0 2px var(--cream)}
+.combo .spc{width:150px;height:7px;margin:9px auto 0;border-radius:9px;background:rgba(20,40,34,.5);overflow:hidden}.combo .spc i{display:block;height:100%;background:var(--gold)}.combo .spc.full{box-shadow:0 0 0 2px #fff,0 0 18px var(--toyY)}
+#c1{left:30px}#c2{left:calc(50% + 30px)}body.swap #c1{left:calc(50% + 30px)}body.swap #c2{left:30px}body.solo #c1{left:30px;width:calc(100% - 60px)}body.solo #c2,body.menu .combo{display:none}
+#swPts{font:600 72px/1 var(--f1);color:var(--coral);font-variant-numeric:tabular-nums}#swStats{list-style:none;margin:0 auto 22px;padding:0;max-width:380px;display:grid;gap:7px}#swStats li{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:8px 18px;box-shadow:0 0 0 1px var(--line);font-weight:700}#swStats b{font-size:24px;color:var(--gold);line-height:1}
+.opt div span{font-size:14.5px;opacity:.8}
 /* telas */
 .modal{background:rgba(24,48,41,.55);backdrop-filter:blur(9px) saturate(1.1)}
 .panel{position:relative;border:0;border-radius:34px;background:linear-gradient(#fffdf6,#fbf0da);box-shadow:0 2px 0 #fff inset,0 30px 80px rgba(15,35,29,.45);padding:clamp(22px,3.4vw,40px)}
@@ -255,6 +263,8 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
         <dt><kbd>M</kbd></dt><dd>trocar de pelúcia</dd>
         <dt><kbd>7</kbd><kbd>8</kbd><kbd>9</kbd><kbd>0</kbd></dt><dd>mãos · abraço · dança · sentar</dd></dl></div>
       <div class="card"><h2>O bairro</h2><p>O portal da sala leva para Laranjeiras: Largo do Machado, Parque Guinle, Praça São Salvador, a feira da General Glicério, o Liceu, a casa da vó, o Aterro com a pista de skate e a praia. As ladeiras da Rua Alice, da Pereira da Silva, do Cosme Velho e da General Glicério são ótimas para descer de skate. A Aventura 1 começa na pracinha em frente à Rua Alice.</p></div>
+      <div class="card"><h2>Skate: manobras</h2><dl><dt>Pular</dt><dd>segure e solte: quanto mais segura, mais alto</dd><dt>Poder no ar</dt><dd>toque = flip · segure = grab (com uma direção muda a manobra)</dd><dt>Girar a cabeça</dt><dd>no ar, gira 180, 360, 540... No chão, faz manual. No corrimão, dá equilíbrio</dd><dt>Corrimão</dt><dd>pule perto de corrimãos, bancos e bordas: encaixa sozinho</dd></dl></div>
+      <div class="card"><h2>Combo e desafio</h2><p>Manobras seguidas somam e multiplicam. Emende um pouso no outro com o manual para o combo não acabar. Quando a barrinha dourada enche, o próximo flip vira a manobra especial da pelúcia. Na pista do Aterro, o círculo amarelo começa o desafio de 2 minutos: façam pontos e juntem as letras K O A L A.</p></div>
       <div class="card"><h2>Sozinho ou com outro aparelho</h2><p>Em <b>1 jogador</b>, os amigos acompanham e fazem a parte de dois: pulam na gangorra e sobem no outro botão do coreto. Em <b>2 com outro aparelho</b>, o Jogador 2 entra pelo celular, tablet ou outro computador com o código da sala. No celular e no tablet aparecem botões na tela.</p></div>
       <div class="card"><h2>Aventura 1: A Corrida da Chuva</h2><p>A chuva está chegando na pracinha! Corram até o coreto, quebrem caixas, juntem peças e ajudem o menino da pipa, a menina do escorregador, o vovô das flores e o cachorrinho perdido. No fim, um em cada botão brilhante monta o telhado do coreto.</p></div>
       <div class="card"><h2>O robô brincalhão</h2><p>O robô aspirador só quer brincar: ele aspira as pelúcias e cospe por um dos braços, sorteado. Não machuca, só atrasa! Na gangorra, um fica na ponta baixa e o outro pula na ponta alta.</p></div>
@@ -269,6 +279,8 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
     <div class="opt">
       <div><b>Jogadores</b><button class="mini" data-pmode="solo">1 jogador</button> <button class="mini" data-pmode="two">2 na mesma tela</button> <button class="mini" data-pmode="net">2 com outro aparelho</button></div>
       <div><b>Telas</b><button class="mini" id="swapBtn">Telas: Jogador 1 à esquerda</button> <button class="mini" id="tradeBtn">Trocar as pelúcias dos dois jogadores (Tab)</button></div>
+      <div><b>Skate</b><button class="mini" id="helpSk"></button> <span>Ligada: pousa fácil e quase não cai. Desligada: precisa acertar o pouso e o equilíbrio.</span></div>
+      <div><b>Mapa do bairro</b><a class="mini" href="mapa.html">Abrir o mapa 3D para apontar correções</a></div>
       <div><b>Planta do apartamento</b><span id="planInfo"></span> <a class="mini" id="editLink" href="planta.html">Editor de planta</a> <label class="mini" for="planFile">Abrir outra planta (.json)</label><input type="file" id="planFile" accept=".json,.txt,application/json" hidden> <button class="mini" id="planReset" hidden>Voltar à planta original</button></div>
       <div><b>Paisagem das janelas</b><label class="mini" for="viewFile">Escolher uma foto</label><input type="file" id="viewFile" accept="image/*" hidden> <button class="mini" id="viewReset" hidden>Voltar à paisagem pintada</button></div>
     </div>
@@ -289,6 +301,10 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
     <ul id="lwStats"></ul>
     <div class="row"><button class="toybtn" id="lwHome">Voltar ao bairro</button><button class="toybtn blue" id="lwAgain">Jogar de novo</button></div>
   </div>
+</div>
+<div id="skwin" class="screen modal" hidden>
+  <div class="panel" style="max-width:560px"><h1>Desafio da pista</h1><div id="swPts"></div><p class="sub" id="swSub"></p><ul id="swStats"></ul>
+    <div class="row"><button class="toybtn" id="swAgain">De novo</button><button class="toybtn blue" id="swClose">Continuar andando</button></div></div>
 </div>
 <div id="modeSel" class="screen modal" hidden>
   <div class="panel">
@@ -321,6 +337,7 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
 <div class="badge" id="b1"><i id="i1"></i><div><b id="n1">Koala</b><small id="s1"></small></div></div>
 <div class="badge" id="b2"><i id="i2"></i><div><b id="n2">George</b><small id="s2"></small></div></div>
 <div id="mission"><div class="tok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="k1"/></svg><span id="m1"></span></div><div class="tok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="k2"/></svg><span id="m2"></span></div><div class="tok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="k3"/></svg><span id="m3"></span></div></div>
+<div class="combo" id="c1" hidden><span></span><b></b><div class="bal"><i></i></div><div class="spc"><i></i></div></div><div class="combo" id="c2" hidden><span></span><b></b><div class="bal"><i></i></div><div class="spc"><i></i></div></div>
 <div class="toast" id="p1t"><b></b><span></span></div><div class="toast" id="p2t"><b></b><span></span></div>
 <div class="hint" id="h1"><div></div></div>
 <div class="hint" id="h2"><div></div></div>
@@ -1047,20 +1064,20 @@ const rbox = (w, h, d, r = 0.15, s = 2) => new RoundedBoxGeometry(w, h, d, s, Ma
 const bx = (w, h, d) => new THREE.BoxGeometry(w, h, d), cy = (a, b, h, s = 10) => new THREE.CylinderGeometry(a, b, h, s);
 
 // ======================= PELÚCIA DE VERDADE: pelinho em camadas, costuras e olhos brilhantes =======================
-// Cada parte do corpo vira uma forma só; por cima vão 9 camadas de pelo que balançam no contorno.
-const FURN = 9, HARDM = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 });
+// Cada parte do corpo vira uma forma só; por cima vão 4 camadas finas de pelinho, só para amaciar o contorno.
+const FURN = 4, HARDM = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 });
 function furMat(len) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = 'attribute float flen; varying vec3 vFP; varying float vSh;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-      vSh = (float(gl_InstanceID) + 1.0) / ${FURN.toFixed(1)}; vFP = position * 56.0; transformed += (normal * vSh + vec3(0.0, -0.35, 0.0) * vSh * vSh) * ${len.toFixed(4)} * flen;`);
+      vSh = (float(gl_InstanceID) + 1.0) / ${FURN.toFixed(1)}; vFP = position * 96.0; transformed += (normal * vSh + vec3(0.0, -0.35, 0.0) * vSh * vSh) * ${(len * 0.36).toFixed(4)} * flen;`);
     sh.fragmentShader = `varying vec3 vFP; varying float vSh; float fh(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }\n` + sh.fragmentShader.replace('void main() {', `void main() {
-      vec3 fc = floor(vFP), ff = fract(vFP) - 0.5; float fr = fh(fc); vec3 fj = (vec3(fr, fh(fc + 7.7), fh(fc + 3.1)) - 0.5) * 0.5; if (length(ff - fj) > (1.0 - vSh * 0.82) * (0.42 + 0.42 * fr)) discard;`)
-      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.70, 1.10, vSh) * (0.93 + 0.14 * fr);');
+      vec3 fc = floor(vFP), ff = fract(vFP) - 0.5; float fr = fh(fc); vec3 fj = (vec3(fr, fh(fc + 7.7), fh(fc + 3.1)) - 0.5) * 0.5; if (length(ff - fj) > (1.0 - vSh * 0.6) * (0.58 + 0.3 * fr)) discard;`)
+      .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.94, 1.05, vSh) * (0.98 + 0.04 * fr);');
   };
   m.customProgramCacheKey = () => 'fur' + len; return m;
 }
-const FURB = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.95, sheen: 0.5, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff) });
+const FURB = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 1, sheen: 0.7, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xffffff) });
 function bake(node, stop, fur, hard) { // recolhe as formas de um osso, sem entrar nos ossos filhos
   node.updateMatrixWorld(true); const inv = node.matrixWorld.clone().invert(), take = [];
   (function walk(o) { for (const c of o.children) { if (stop.has(c)) continue; if (c.isMesh) take.push(c); walk(c); } })(node);
@@ -1071,13 +1088,13 @@ function furify(kit, len = 0.045) {
   const bones = [kit.body, kit.head, ...kit.arms, ...kit.legs], stop = new Set(bones), fm = furMat(len), id = new THREE.Matrix4();
   for (const b of bones) { const fur = [], hard = []; const own = new Set(stop); own.delete(b); bake(b, own, fur, hard);
     if (fur.length) { const g = fuse(fur.map(q => [q[0], q[1]])), fl = []; for (const q of fur) for (let i = 0; i < q[0].attributes.position.count; i++) fl.push(q[2]); g.setAttribute('flen', new THREE.Float32BufferAttribute(fl, 1)); const base = mesh(g, FURB, 0, 0, 0, b), sh = new THREE.InstancedMesh(g, fm, FURN); for (let i = 0; i < FURN; i++) sh.setMatrixAt(i, id); g.boundingSphere.radius += len; sh.computeBoundingSphere(); sh.castShadow = false; sh.receiveShadow = true; b.add(sh); }
-    if (hard.length) mesh(fuse(hard), HARDM, 0, 0, 0, b); }
+    if (hard.length) mesh(fuse(hard), HARDM, 0, 0, b === kit.head ? 0.014 : 0, b); }
   return kit;
 }
 // detalhes de pelúcia: etiqueta de pano, solas, boquinha bordada, dobrinhas
 function toyTag(body, x, y, z, ry) { const t = grp(x, y, z, body); t.rotation.y = ry; mesh(rbox(0.012, 0.13, 0.1, 0.005, 1), matte(0xfffaf0), 0, 0, 0, t); mesh(rbox(0.014, 0.05, 0.05, 0.005, 1), matte(0xe0566f), 0, 0, 0, t); }
 const smile = (h, y, z, r, col, sx = 1) => { const m = mesh(new THREE.TorusGeometry(r, r * 0.16, 8, 20, Math.PI), matte(col, 0.6), 0, y, z, h); m.rotation.z = Math.PI; m.scale.x = sx; return m; };
-{ const K = makeKoala; makeKoala = () => { const k = K(), pad = matte(0xf0d9cf, 0.9), dk = matte(0x3a3335, 0.6); smile(k.head, -0.075, 0.42, 0.055, 0x3a3335, 1.2); mesh(cy(0.007, 0.007, 0.07, 6), dk, 0, -0.045, 0.445, k.head); toyTag(k.body, 0.53, 0.42, -0.12, 0.2);
+{ const K = makeKoala; makeKoala = () => { const k = K(), pad = matte(0xf0d9cf, 0.9), dk = matte(0x3a3335, 0.6); smile(k.head, -0.075, 0.44, 0.055, 0x3a3335, 1.2); mesh(cy(0.007, 0.007, 0.07, 6), dk, 0, -0.045, 0.445, k.head); toyTag(k.body, 0.53, 0.42, -0.12, 0.2);
   for (const l of k.legs) { const s = mesh(sph(0.085, 16), pad, 0, -0.1, 0.325, l); s.scale.set(1, 1, 0.25); for (const a of [-0.7, 0, 0.7]) mesh(sph(0.026, 10), pad, Math.sin(a) * 0.1, -0.1 + Math.cos(a) * 0.1, 0.31, l).scale.set(1, 1, 0.35); } for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const t = mesh(sph(0.075, 10), plush(0xf8f4ee), s * (0.44 + i * 0.075), 0.58 - i * 0.1, 0.02, k.head); t.scale.set(1.1, 0.8, 0.6); } return furify(k, 0.05); };
   const Ge = makeGeorge; makeGeorge = () => { const k = Ge(), or = plush(0xf7a24a); toyTag(k.body, -0.33, 0.7, -0.12, -0.2); for (const w of k.arms) for (let i = 0; i < 3; i++) mesh(sph(0.08, 12), plush(0xf2e27f), 0, -0.24 - i * 0.045, -0.09 + i * 0.075, w).scale.set(0.5, 1.15, 0.8); for (const l of k.legs) for (const a of [-0.45, 0, 0.45]) mesh(sph(0.06, 12), or, Math.sin(a) * 0.19, -0.455, 0.1 + Math.cos(a) * 0.17, l).scale.set(0.9, 0.6, 1.3); for (const s of [-1, 1]) mesh(sph(0.016, 8), matte(0xc96f22), s * 0.06, 0.115, 0.57, k.head); return furify(k, 0.04); };
   const Qu = makeQuaqua; makeQuaqua = () => { const k = Qu(); toyTag(k.body, 0.33, 0.25, -0.1, 0.2); for (const s of [-1, 1]) mesh(sph(0.055, 12), plush(0xf6a8b8), s * 0.27, 0.25, 0.33, k.head).scale.set(1, 0.65, 0.4); for (let i = 0; i < 3; i++) mesh(sph(0.05, 10), plush(0xbfe3f2), (i - 1) * 0.06, 0.75 + (i === 1 ? 0.04 : 0), -0.05, k.head).scale.set(0.7, 1.4, 0.7); return furify(k, 0.036); };
@@ -1247,13 +1264,13 @@ const pressed = (c) => !!hit[c];
 function readInput(p) {
   if (p.remote) return extInput(p.remote);
   const inp0 = readKeys(p, p.keys);
-  if (p === P1 && players.length === 1) { const b = readKeys(p, P2.keys); if (b.x || b.z) { inp0.x = b.x; inp0.z = b.z; } if (b.head) inp0.head = b.head; for (const f of ['jump', 'power', 'skate', 'swap']) inp0[f] = inp0[f] || b[f]; if (b.em >= 0) inp0.em = b.em; }
-  if (p.ext) { const e = extInput(p.ext); if (e.x || e.z) { inp0.x = e.x; inp0.z = e.z; } for (const f of ['jump', 'power', 'skate', 'swap']) inp0[f] = inp0[f] || e[f]; if (e.em >= 0) inp0.em = e.em; }
+  if (p === P1 && players.length === 1) { const b = readKeys(p, P2.keys); if (b.x || b.z) { inp0.x = b.x; inp0.z = b.z; } if (b.head) inp0.head = b.head; for (const f of ['jumpHold', 'powerHold', 'bl', 'br']) inp0[f] = inp0[f] || b[f]; for (const f of ['jump', 'power', 'skate', 'swap']) inp0[f] = inp0[f] || b[f]; if (b.em >= 0) inp0.em = b.em; }
+  if (p.ext) { const e = extInput(p.ext); if (e.x || e.z) { inp0.x = e.x; inp0.z = e.z; } for (const f of ['jump', 'power', 'skate', 'swap']) inp0[f] = inp0[f] || e[f]; if (e.em >= 0) inp0.em = e.em; for (const f of ['jumpHold', 'powerHold', 'bl', 'br']) inp0[f] = inp0[f] || e[f]; }
   return inp0;
 }
 function readKeys(p, k) {
   let x = (keys[k.right] ? 1 : 0) - (keys[k.left] ? 1 : 0), z = (keys[k.down] ? 1 : 0) - (keys[k.up] ? 1 : 0), head = (keys[k.hl] ? 1 : 0) - (keys[k.hr] ? 1 : 0);
-  const inp = { jump: pressed(k.jump), power: pressed(k.power), skate: pressed(k.skate), swap: pressed(k.swap), em: -1 };
+  const inp = { jump: pressed(k.jump), power: pressed(k.power), skate: pressed(k.skate), swap: pressed(k.swap), em: -1, jumpHold: !!keys[k.jump], powerHold: !!keys[k.power], bl: !!keys[k.hl], br: !!keys[k.hr] };
   k.em.forEach((c, i) => { if (pressed(c) || (k.em2 && pressed(k.em2[i]))) inp.em = i; });
   const gp = k === p.keys && navigator.getGamepads ? navigator.getGamepads()[p.gp] : null;
   if (gp) {
@@ -1261,7 +1278,7 @@ function readKeys(p, k) {
     if (dz(gp.axes[0]) || dz(gp.axes[1])) { x = dz(gp.axes[0]); z = dz(gp.axes[1]); }
     if (dz(gp.axes[2] || 0)) head = -gp.axes[2];
     const b = (i) => gp.buttons[i] && gp.buttons[i].pressed, e = (i) => b(i) && !p.gpPrev[i];
-    if (e(0)) inp.jump = true; if (e(2)) inp.power = true; if (e(3)) inp.skate = true; if (e(4) || e(5)) inp.swap = true; if (e(8)) tradeReq = true;
+    if (e(0)) inp.jump = true; if (e(2)) inp.power = true; if (e(3)) inp.skate = true; if (e(4) || e(5)) inp.swap = true; if (e(8)) tradeReq = true; if (b(0)) inp.jumpHold = true; if (b(2)) inp.powerHold = true; if (b(6) || (gp.axes[2] || 0) < -0.5) inp.bl = true; if (b(7) || (gp.axes[2] || 0) > 0.5) inp.br = true;
     [12, 1, 13, 14].forEach((bi, i) => { if (e(bi)) inp.em = i; });
     p.gpPrev = gp.buttons.map(bt => bt.pressed);
   }
@@ -1303,6 +1320,7 @@ function npcInput(c) {
 // ---------- Física simples ----------
 const G = 24, R = 0.45;
 function moveAndCollide(p, dt) {
+  if (p.sk && p.sk.grind) { grindMove(p, dt); return; }
   const prevY = p.pos.y, px0 = p.pos.x, pz0 = p.pos.z;
   p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt;
   if (MODE === 'city' && OCC.g && cityBlockedR(p.pos.x, p.pos.z)) { // paredes dos prédios, o mar e o fim do bairro
@@ -1331,6 +1349,7 @@ function moveAndCollide(p, dt) {
     if (b.maxY <= prevY + 0.31 && b.maxY > ground) { ground = b.maxY; bouncy = !!b.bounce; gcol = b; }
     if (p.vel.y > 0 && prevY + p.kit.h <= b.minY + 0.01 && p.pos.y + p.kit.h > b.minY) { p.pos.y = b.minY - p.kit.h; p.vel.y = 0; }
   }
+  if (MODE === 'city' && p.skating && p.onGround && p.vel.y <= 1 && p.pos.y - ground < 0.32) p.pos.y = ground; // rodinha colada no chão nas descidas
   if (p.pos.y <= ground) {
     const landing = !p.onGround, vy = p.vel.y;
     p.pos.y = ground;
@@ -1345,9 +1364,9 @@ function moveAndCollide(p, dt) {
 function updateChar(c, inp, dt) {
   c.suckCd = Math.max(0, (c.suckCd || 0) - dt);
   if (c.suck || c.rag || c.splash || c.slide || c.hop) { charSpecial(c, dt); return; }
-  const kit = c.kit, mate = partnerOf(c), human = !!c.controller;
+  const kit = c.kit, mate = partnerOf(c), human = !!c.controller; skatePre(c, inp, dt);
   c.powerCd -= dt; c.flapT -= dt;
-  if (inp.skate) { c.skating = !c.skating; c.board.visible = c.skating; if (human) { SFX.skate(); hint(c, c.skating ? ({ skate: 'Skate! Pule para fazer manobra', patins: 'Patins! Pule para fazer manobra', barriga: 'Deslizando de barriga, igual pinguim de verdade!' })[c.ride] : 'A pé', 1.6); } }
+  if (inp.skate) { c.skating = !c.skating; c.board.visible = c.skating; if (human) { SFX.skate(); hint(c, c.skating ? ({ skate: 'Skate! Segure e solte o pulo; no ar, o poder faz manobra', patins: 'Patins! Segure e solte o pulo; no ar, o poder faz manobra', barriga: 'Deslizando de barriga, igual pinguim de verdade!' })[c.ride] : 'A pé', 1.6); } }
   if (inp.power && c.powerCd <= 0) { c.powerCd = 0.7; c.sitting = false; c.power(c); }
   if (inp.em >= 0) emote(c, inp.em);
   let mx = inp.x, mz = inp.z; const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; }
@@ -1356,18 +1375,18 @@ function updateChar(c, inp, dt) {
   if (c.sitting || c.danceT > 0) mx = mz = 0;
   const town = MODE === 'city', vS = town ? 14.5 : 9.5; let maxS = c.skating ? vS : town ? 8.4 : 5.2; const air = c.onGround ? 1 : 0.55;
   if (MODE === 'city' && HM.data) { const e = 0.8, gx = (cityH(c.pos.x + e, c.pos.z) - cityH(c.pos.x - e, c.pos.z)) / (2 * e), gz = (cityH(c.pos.x, c.pos.z + e) - cityH(c.pos.x, c.pos.z - e)) / (2 * e);
-    if (c.skating && c.onGround) { c.vel.x -= gx * 30 * dt; c.vel.z -= gz * 30 * dt; const sp0 = Math.hypot(c.vel.x, c.vel.z); if (sp0 > vS && (mx * c.vel.x + mz * c.vel.z) > 0) maxS = Math.min(sp0, 29); if (sp0 > 31) { c.vel.x *= 31 / sp0; c.vel.z *= 31 / sp0; } }
+    if (c.onGround) c.grad = [gx, gz]; if (c.skating && c.onGround) { c.vel.x -= gx * 30 * dt; c.vel.z -= gz * 30 * dt; const sp0 = Math.hypot(c.vel.x, c.vel.z); if (sp0 > vS && (mx * c.vel.x + mz * c.vel.z) > 0) maxS = Math.min(sp0, 29); if (sp0 > 31) { c.vel.x *= 31 / sp0; c.vel.z *= 31 / sp0; } }
     else if (!c.skating && c.onGround) maxS *= clamp(1 - (mx * gx + mz * gz) * 0.6, 0.6, 1.15); } // a pé, subir cansa um pouquinho
   if (Math.hypot(mx, mz) > 0.1) { const k = (c.skating ? 2.4 : 12) * air; c.vel.x += (mx * maxS - c.vel.x) * Math.min(1, k * dt); c.vel.z += (mz * maxS - c.vel.z) * Math.min(1, k * dt); }
   else if (c.onGround) { const f = Math.exp(-(c.skating ? (MODE === 'city' ? 0.28 : 0.9) : 14) * dt); c.vel.x *= f; c.vel.z *= f; } // de skate no bairro, a ladeira embala
   if (inp.jump && c.hugT <= 0 && (c.onGround || c.jumps < 2)) {
     const first = c.onGround; c.sitting = false; c.danceT = 0;
-    c.vel.y = first ? 9.5 : 8; c.jumps = first ? 1 : 2; c.onGround = false;
+    c.vel.y = first ? 9.5 * (c.skating && c.sk ? c.sk.boost : 1) : 8; c.jumps = first ? 1 : 2; c.onGround = false;
     if (human) { SFX.jump(); if ((c === george || c === quaqua) && Math.random() < 0.3) SFX.quack(); }
     if (first && mate && mate.onGround) { c.vel.y = mate.vel.y = 12.5; mate.jumps = 1; mate.onGround = false; mate.sitting = false; burst('heart', mid(c, mate, 0.5), 6, 1, 1, 0.35, 0.5); hint(c, 'Super pulo de mãos dadas!', 1.5); hint(mate, 'Super pulo de mãos dadas!', 1.5); }
-    if (c.skating && first && c.ride !== 'barriga') c.flip = 0;
+    if (c.skating && first && c.sk && c.sk.boost === 1) c.sk.boost = 1.0001;
   }
-  moveAndCollide(c, dt);
+  moveAndCollide(c, dt); skatePost(c, dt);
   const sp = Math.hypot(c.vel.x, c.vel.z); let turn = 0;
   if (c.hugT <= 0 && sp > 0.4) { const ty = Math.atan2(c.vel.x, c.vel.z), d = angDiff(c.yaw, ty); turn = d; c.yaw += d * Math.min(1, (c.skating ? 6 : 12) * dt); }
   c.trailT -= dt; if (c.trailT <= 0) { c.trailT = 0.07; const last = c.trail[c.trail.length - 1]; if (!last || last.distanceTo(c.pos) > 0.12) { c.trail.push(c.pos.clone()); if (c.trail.length > 80) c.trail.shift(); } }
@@ -1393,7 +1412,7 @@ function updateChar(c, inp, dt) {
     A.forEach(a => { if (a.userData.s === s) { a.rotation.z = s * 1.15; a.rotation.x = 0; } });
   }
   if (c.flapT > 0) A.forEach(a => a.rotation.z = a.userData.s * (1 + Math.sin(t * 40) * 0.8));
-  bd.position.y = by; bd.rotation.set(rx, ry, rz);
+  bd.position.y = by; bd.rotation.set(rx, ry, rz); skateAnim(c, dt);
   // cabeça gira sem girar o corpo!
   let target = 0;
   const look = human ? nearestChar(c, 6) : nearestChar(c, 7, players.map(p => p.char));
@@ -2275,7 +2294,7 @@ function skateH(x, z) {
   if (Math.abs(u + 7.3) < 0.5 && Math.abs(v + 13.5) < 1.5) h = Math.max(h, 0.42);                                                                          // caixote
   return h * K;
 }
-function cityH(x, z) { return terrainH(x, z) + skateH(x, z); }
+function cityH(x, z) { return terrainH(x, z) + skateH(x, z) + kickH(x, z); }
 
 // ---------- onde dá para andar: uma casinha por unidade (prédios, carros, troncos, mar e o fim do bairro bloqueiam) ----------
 const OCC = { g: null, w: 0, h: 0, x0: 0, z0: 0 };
@@ -2484,7 +2503,7 @@ function buildCity(D) {
   const inst = (geo, mat, list, fill, C, r0, r1, sh = true) => { if (!list || !list.length) return null; const im = new THREE.InstancedMesh(geo, mat, list.length); let any = false; list.forEach((b, i) => { col.setRGB(1, 1, 1); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); fill(b, d, col); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, col); }); im.castShadow = sh; im.receiveShadow = true; im.computeBoundingSphere(); im.matrixAutoUpdate = false; cityG.add(im); CITY_tmp.near.push({ o: im, r: r1, r0, x: C.x, z: C.z, rad: 0 }); return im; };
   const leafM = (o = {}) => cityMat(new THREE.MeshStandardMaterial({ map: LEAFT, alphaTest: 0.42, side: THREE.DoubleSide, vertexColors: true, roughness: 0.82, alphaToCoverage: true, emissive: 0x2f4a12, emissiveIntensity: 0.22, ...o }), { wind: 0.008, leaf: true, key: 'leaf' }), crownM = leafM();
   const frondM = cityMat(new THREE.MeshStandardMaterial({ map: FRONDT, alphaTest: 0.35, side: THREE.DoubleSide, vertexColors: true, roughness: 0.75, alphaToCoverage: true, emissive: 0x2f4a12, emissiveIntensity: 0.2 }), { wind: 0.004, leaf: true, key: 'frond' });
-  const barkT = LTEX.bark.clone(); barkT.wrapS = barkT.wrapT = THREE.RepeatWrapping; barkT.repeat.set(2, 3); barkT.needsUpdate = true; const trunkM = cityMat(new THREE.MeshStandardMaterial({ map: barkT, color: 0xc4d2d6, roughness: 0.95 }), { key: 'std', low: true }), solid = cityMat(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }), { key: 'vc', low: true }), gloss = cityMat(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 }), { key: 'gl' });
+  const barkT = LTEX.bark.clone(); barkT.wrapS = barkT.wrapT = THREE.RepeatWrapping; barkT.repeat.set(2, 3); barkT.needsUpdate = true; const trunkM = cityMat(new THREE.MeshStandardMaterial({ map: barkT, color: 0xc4d2d6, roughness: 0.95 }), { key: 'std', low: true }); trunkM.userData.tree = true; const _t = 0, solid = cityMat(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }), { key: 'vc', low: true }), gloss = cityMat(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 }), { key: 'gl' });
   const trunkGeo = (top, bot, h, br, roots) => { const G = [], add = (g, ...a) => G.push([g, 0xffffff, ...a]); const tg = cy(top, bot, h, 10); add(tg, 0, h / 2, 0); for (const [a, l, t] of br) { const g = cy(top * 0.35, top * 0.62, l, 7); g.translate(0, l / 2, 0); add(g, 0, h * 0.93, 0, Math.sin(a) * t, 0, -Math.cos(a) * t); } for (let k = 0; k < 6; k++) { const a = k * 1.05, g = new THREE.ConeGeometry(bot * 0.42, bot * 2.2, 5); add(g, Math.cos(a) * bot * 0.85, bot * 0.6, Math.sin(a) * bot * 0.85, Math.sin(a) * -0.35, 0, Math.cos(a) * 0.35); } for (let k = 0; k < (roots || 0); k++) { const a = k * 2.4, q = 1.1 + (k % 4) * 0.55; add(cy(0.05, 0.09, h * 1.02, 4), Math.cos(a) * q, h * 0.51, Math.sin(a) * q); }
     const o = fuse(G), p = o.attributes.position, u = []; for (let i = 0; i < p.count; i++) u.push(Math.atan2(p.getZ(i), p.getX(i)) / 3.14, p.getY(i) / 6); o.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); return o; };
   const BR = [[0.4, 4, 0.6], [2.3, 3.6, 0.7], [4.2, 4.2, 0.62], [5.4, 3, 0.4]];
@@ -2511,7 +2530,7 @@ function buildCity(D) {
     inst(G0.paint, gloss, C.cars, cf, C, 0, 420); inst(G0.carD, gloss, C.cars, plain, C, 0, 420); inst(G0.stripe, gloss, C.cars.filter(b => Math.floor(Math.abs(b[0] * 3.7 + b[1])) % 12 < 2), plain, C, 0, 300);
     d.rotation.order = 'XYZ'; inst(G0.pole, solid, C.poles, (b, o) => { o.position.set(b[0], terrainH(b[0], b[1]), b[1]); o.rotation.y = b[2]; }, C, 0, 480);
     if (C.wires.length) { const W = []; for (const [ax, az, bx_, bz_] of C.wires) { const y0 = terrainH(ax, az), y1 = terrainH(bx_, bz_), l = Math.hypot(bx_ - ax, bz_ - az), px = -(bz_ - az) / l, pz = (bx_ - ax) / l; for (const [o, h, sg] of [[-1.05, 12, 0.7], [0, 12, 0.6], [1.05, 12, 0.8], [0.2, 10.4, 1.1], [0.2, 9.9, 1.4]]) for (let k = 0; k < 8; k++) for (const q of [k / 8, (k + 1) / 8]) W.push(ax + (bx_ - ax) * q + px * o, y0 + (y1 - y0) * q + h - sg * 4 * q * (1 - q), az + (bz_ - az) * q + pz * o); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(W, 3)); g.computeBoundingSphere(); const o = new THREE.LineSegments(g, wireM); cityG.add(o); CITY_tmp.near.push({ o, r: 260, x: C.x, z: C.z, rad: 0 }); } }
-  cityGround(D); cityBackdrop(); cityMarks(J, CH); buildLandmarks(D, SP, lakes); cityTufts();
+  cityGround(D); cityBackdrop(); cityMarks(J, CH); buildLandmarks(D, SP, lakes); cityTufts(); buildSkateSpots(J);
   colliders = keep; ROOT = keepRoot;
 }
 const OCCsoft = (x, z) => cityBlocked(x, z);
@@ -2635,7 +2654,7 @@ const put = (k, mk, x, y, z, p, rot = 0, m = VC()) => { const o = mesh(fused(k, 
 const WOOD = 0xa5683a, IRON = 0x2c3b36, STONE = 0xd9d2c4;
 function banco(x, z, q = 0) { // banco de praça; q = quantos quartos de volta
   const rot = q * Math.PI / 2, y = cityH(x, z), o = put('banco', () => [...[0, 1, 2, 3].map(i => [rbox(4.8, 0.13, 0.32, 0.05, 1), WOOD, 0, 1.05, -0.55 + i * 0.37]), ...[0, 1, 2].map(i => [rbox(4.8, 0.3, 0.12, 0.05, 1), WOOD, 0, 1.4 + i * 0.36, -0.86 - i * 0.07, -0.18]), ...[-1.9, 1.9].flatMap(s => [[rbox(0.16, 1, 1.5, 0.06, 1), IRON, s, 0.52, 0], [rbox(0.14, 1.5, 0.14, 0.05, 1), IRON, s, 1.55, -0.95, -0.18], [rbox(0.16, 0.14, 1.3, 0.06, 1), IRON, s, 1.62, -0.15]])], x, y, z, cityG, rot); nearCull(o, 260, x, z);
-  const w = q % 2 ? 0.75 : 2.4, d = q % 2 ? 2.4 : 0.75; addCol(x - w, x + w, y, y + 1.12, z - d, z + d); return o; }
+  const w = q % 2 ? 0.75 : 2.4, d = q % 2 ? 2.4 : 0.75; addCol(x - w, x + w, y, y + 1.12, z - d, z + d); { const a = 0.62 * Math.sin(rot), b = 0.62 * Math.cos(rot), ux = Math.cos(rot) * 2.4, uz = -Math.sin(rot) * 2.4; addRail([[x + a - ux, y + 1.16, z + b - uz], [x + a + ux, y + 1.16, z + b + uz]], 'banco'); } return o; }
 function placaRua(x, z, nome, rot = 0) { // placa azul de esquina
   const g = obj(x, z, rot, 170), t = canvasTex((c, w, h) => { c.fillStyle = '#1d4f9c'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.roundRect(9, 9, w - 18, h - 18, 14); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 54; do { c.font = `700 ${s}px "Nunito", sans-serif`; s -= 2; } while (c.measureText(nome).width > w - 60); c.fillText(nome, w / 2, h * 0.5 + 3); }, 512, 128);
   put('posteplaca', () => [[cy(0.09, 0.11, 6.2, 8), 0x8f979b, 0, 3.1, 0], [sph(0.13, 8), 0x8f979b, 0, 6.25, 0]], 0, 0, 0, g); mesh(rbox(4.6, 1.15, 0.12, 0.06, 1), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 }), 0, 5.4, 0.16, g); occCircle(x, z, 0.5, 1); return g; }
@@ -2706,7 +2725,7 @@ function buildLandmarks(D, SP, lakes) {
   { const tx = (k) => canvasTex((g, w, h) => { const c = { futebol: ['#4f9a45', '#5aa84e'], basquete: ['#b5583c', '#3f6f9a'], tenis: ['#3f7f9a', '#4d9a6a'] }[k]; g.fillStyle = c[1]; g.fillRect(0, 0, w, h); if (k === 'futebol') for (let i = 0; i < 10; i += 2) { g.fillStyle = c[0]; g.fillRect(i * w / 10, 0, w / 10, h); } else { g.fillStyle = c[0]; g.fillRect(w * 0.07, h * 0.08, w * 0.86, h * 0.84); } g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 5; g.strokeRect(w * 0.07, h * 0.08, w * 0.86, h * 0.84); g.beginPath(); g.moveTo(w / 2, h * 0.08); g.lineTo(w / 2, h * 0.92); g.stroke(); if (k !== 'tenis') { g.beginPath(); g.arc(w / 2, h / 2, h * 0.14, 0, 7); g.stroke(); g.strokeRect(w * 0.07, h * 0.28, w * 0.13, h * 0.44); g.strokeRect(w * 0.8, h * 0.28, w * 0.13, h * 0.44); } else { g.strokeRect(w * 0.07, h * 0.2, w * 0.86, h * 0.6); g.strokeRect(w * 0.25, h * 0.2, w * 0.5, h * 0.6); } grain(g, w, h, 8, 3); }, 512, 256); const mats = {}; const mt = (k) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ map: tx(k), roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
     for (const [sp, P] of J.quadras) { if (P.length < 4 || sp === 'skateboard') continue; let bl = 0, an = 0, cx = 0, cz = 0; P.forEach((a, i) => { const b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > bl) { bl = l; an = Math.atan2(b[0] - a[0], b[1] - a[1]); } cx += a[0] / P.length; cz += a[1] / P.length; }); let u0 = 0, v0 = 0; const s = Math.sin(an), c = Math.cos(an); for (const p of P) { v0 = Math.max(v0, Math.abs((p[0] - cx) * s + (p[1] - cz) * c)); u0 = Math.max(u0, Math.abs((p[0] - cx) * c - (p[1] - cz) * s)); } if (cityBlocked(cx, cz) || (Math.abs(cx - SK.x) < 30 && Math.abs(cz - SK.z) < 60)) continue; const kind = /tennis|padel/.test(sp) ? 'tenis' : /basket|volley|multi/.test(sp) ? 'basquete' : 'futebol', nx = Math.max(2, Math.ceil(v0 / 3)), nz = Math.max(2, Math.ceil(u0 / 3)), g = new THREE.PlaneGeometry(v0 * 2, u0 * 2, nx, nz); g.rotateX(-Math.PI / 2); g.rotateY(an - Math.PI / 2); g.translate(cx, 0, cz); const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, terrainH(q.getX(i), q.getZ(i)) + 0.06); g.computeVertexNormals(); const o = new THREE.Mesh(g, mt(kind)); o.receiveShadow = true; cityG.add(o); nearCull(o, 560, cx, cz);
       if (kind !== 'tenis') for (const e of [-1, 1]) { const px = cx + s * v0 * 0.88 * e, pz = cz + c * v0 * 0.88 * e; if (cityBlocked(px, pz)) continue; const gg = obj(px, pz, an + (e > 0 ? Math.PI : 0), 260); if (kind === 'futebol') put('gol', () => [[cy(0.12, 0.12, 4, 8), 0xffffff, -3.4, 2, 0], [cy(0.12, 0.12, 4, 8), 0xffffff, 3.4, 2, 0], [cy(0.12, 0.12, 7, 8), 0xffffff, 0, 4, 0, 0, 0, Math.PI / 2], ...Array.from({ length: 9 }, (_, i) => [cy(0.02, 0.02, 4.4, 4), 0xe8ebec, -3.2 + i * 0.8, 1.95, -0.9, 0.42])], 0, 0, 0, gg); else put('cesta', () => [[cy(0.16, 0.2, 6.4, 8), 0x3a4650, 0, 3.2, -1.2], [rbox(3, 2, 0.14, 0.05), 0xffffff, 0, 6.4, -0.3], [bx(0.16, 0.16, 1), 0x3a4650, 0, 6, -0.8], [new THREE.TorusGeometry(0.62, 0.06, 6, 20), 0xe0662c, 0, 5.7, 0.45, Math.PI / 2]], 0, 0, 0, gg); } } }
-  buildSkatepark();
+  buildSkatepark(); { const x = SK.x - 14.5 * SK.k, z = SK.z + 17 * SK.k; portalCity(x, z, 'Desafio da pista', 'Fiquem juntos no círculo: 2 minutos de manobras!', 'skate', 0xffc24a); CITY_tmp.skp = [x, z]; }
   // bocas dos túneis (Santa Bárbara e Rebouças)
   for (const t of J.tunel) for (const [a, b] of [[t[0], t[1]], [t[1], t[0]]]) { if (!CITY_tmp.inPoly(a[0], a[1])) continue; const an = Math.atan2(a[0] - b[0], a[1] - b[1]), g = obj(a[0], a[1], an, 700); const sh = new THREE.Shape(); sh.absarc(0, 0, 11, 0, Math.PI); sh.lineTo(-11, 0); const ho = new THREE.Path(); ho.absarc(0, 0, 8.4, 0, Math.PI); sh.holes.push(ho); mesh(fuse([[new THREE.ExtrudeGeometry(sh, { depth: 5, bevelEnabled: false }), 0xc9c2b4, 0, 0, -3], [new THREE.CircleGeometry(8.5, 28, 0, Math.PI), 0x17191c, 0, 0, -1]]), VC(), 0, 0, 0, g); occRect(a[0], a[1], 17, 3, an, 1); }
   // placas azuis nas esquinas
@@ -2795,6 +2814,117 @@ tree = function (x, z, kind = 'green', s = 1) {
 };
 car = function (x, z, color, rot = 0) { TG.cp = TG.cp || fuse(carParts(0)); TG.cd = TG.cd || fuse(carParts(1)); const g = grp(x, 0, z); g.rotation.y = rot; g.scale.setScalar(1.22); mesh(TG.cp, new THREE.MeshPhysicalMaterial({ vertexColors: true, color, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 }), 0, 0, 0, g); mesh(TG.cd, HARDM, 0, 0, 0, g); };
 
+// ======================= MODO SKATE: ollie carregado, flips, grabs, giros, corrimão, manual e combo =======================
+// Pular (segurar e soltar) = ollie. Poder no ar: toque = flip, segurar = grab. Cabeça (Q/E ou , .): gira no ar e equilibra no chão e no corrimão.
+const RAILS = [], KICKERS = [];
+let SKHELP = true; try { SKHELP = localStorage.getItem('koala-ajuda-skate') !== '0'; } catch (e) { /* tudo bem */ }
+const TRK = {
+  skate: { flip: ['Kickflip', 'Heelflip', 'Pop Shove-it', 'Impossible', 'Hardflip'], grab: ['Indy', 'Melon', 'Nosegrab', 'Tailgrab', 'Method'], grind: ['50-50', 'Boardslide', 'Nosegrind'] },
+  patins: { flip: ['Mortal', 'Mortal de Lado', 'Mortal de Costas', 'Parafuso', 'Rodopio'], grab: ['Mute', 'Safety', 'Toe Grab', 'Rocket', 'Japan'], grind: ['Soul Grind', 'Slide de Lado', 'Royale'] },
+  barriga: { flip: ['Rolinho', 'Cambalhota', 'Peixinho', 'Parafuso Gelado', 'Pirueta'], grab: ['Aviãozinho', 'Bico no Ar', 'Asa Aberta', 'Torpedo', 'Estrela'], grind: ['Tobogã', 'Tobogã de Lado', 'Escorregão'] },
+};
+const SPTR = { Koala: 'Chuva de Eucalipto', George: 'Pena Voadora 900', 'Quá-quá': 'Cobertura Dupla', Penguim: 'Nevasca Total', Lily: 'Jardim em Flor' };
+const newSk = () => ({ chg: 0, boost: 1, air: 0, spin: 0, flip: null, grab: null, pw: 0, grind: null, man: null, combo: [], land: 0, bail: 0, sp: 0, score: 0, msg: '', msgT: 0, cd: 0, vert: null, was: true, yaw: 0 });
+const dirName = (inp, L) => Math.abs(inp.x) < 0.3 && Math.abs(inp.z) < 0.3 ? L[0] : Math.abs(inp.x) > Math.abs(inp.z) ? L[inp.x > 0 ? 1 : 4] : L[inp.z > 0 ? 2 : 3];
+function skAdd(c, name, pts) { const S = c.sk, rep = S.combo.filter(q => q.n === name).length; S.combo.push({ n: name, p: Math.round(pts * [1, 0.75, 0.5, 0.25][Math.min(3, rep)]) }); SFX.trick(); burst('star', V(c.pos.x, c.pos.y + 0.8, c.pos.z), 5, 1.3, 0.6, 0.26, 1.4); }
+const skSum = (S) => S.combo.reduce((a, q) => a + q.p, 0) + (S.grind ? S.grind.pts : 0) + (S.man ? S.man.pts : 0) + (S.grab ? S.grab.pts : 0);
+const skMul = (S) => S.combo.length + (S.grind ? 1 : 0) + (S.man ? 1 : 0) + (S.grab ? 1 : 0);
+function skBank(c) { const S = c.sk; if (!S.combo.length) return; const n = S.combo.length, pts = skSum(S) * n; S.score += pts; c.tricks += n; S.sp = Math.min(1, S.sp + pts / 6000); S.last = { pts, n }; S.msg = `+${pts.toLocaleString('pt-BR')}`; S.msgT = 1.8; S.best = Math.max(S.best || 0, n); S.combo = []; if (n >= 3) { SFX.win(); burst('confetti', V(c.pos.x, c.pos.y + 1.4, c.pos.z), 10, 2, 1.1, 0.4, 2.4, 3); } else SFX.click(); if (SESS.on) { SESS.pts += pts; SESS.mult = Math.max(SESS.mult, n); } }
+function skBail(c) { const S = c.sk; S.combo = []; S.flip = S.grab = S.grind = S.man = null; S.bail = 1.05; S.sp *= 0.5; S.msg = ['Opa!', 'Capotou, mas é pelúcia!', 'Tombo macio!'][Math.floor(Math.random() * 3)]; S.msgT = 1.5; c.vel.x *= 0.45; c.vel.z *= 0.45; SFX.boing(); burst('puff', c.pos.clone(), 8, 1.6, 0.7, 0.5, 1); }
+function addRail(pts, name = '') { const P = pts.map(p => V(...p)), L = [0]; let x = 0, z = 0; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1])); for (const p of P) { x += p.x / P.length; z += p.z / P.length; } const r = { P, L, len: L[L.length - 1], x, z, r: Math.max(...P.map(p => Math.hypot(p.x - x, p.z - z))) + 2, name }; RAILS.push(r); return r; }
+function railAt(r, s) { let i = 1; while (i < r.P.length - 1 && r.L[i] < s) i++; const a = r.P[i - 1], b = r.P[i], l = r.L[i] - r.L[i - 1] || 1, t = clamp((s - r.L[i - 1]) / l, 0, 1); return { p: a.clone().lerp(b, t), d: b.clone().sub(a).normalize() }; }
+function findRail(c) { let best = null, bd = SKHELP ? 1.35 : 0.85; for (const r of RAILS) { if (Math.hypot(c.pos.x - r.x, c.pos.z - r.z) > r.r) continue; for (let i = 1; i < r.P.length; i++) { const a = r.P[i - 1], b = r.P[i], dx = b.x - a.x, dz = b.z - a.z, t = clamp(((c.pos.x - a.x) * dx + (c.pos.z - a.z) * dz) / (dx * dx + dz * dz || 1), 0, 1), h = Math.hypot(c.pos.x - a.x - dx * t, c.pos.z - a.z - dz * t), dy = c.pos.y - (a.y + (b.y - a.y) * t); if (h < bd && dy > -0.45 && dy < 0.75) { bd = h; best = { r, s: r.L[i - 1] + (r.L[i] - r.L[i - 1]) * t }; } } } return best; }
+
+function skatePre(c, inp, dt) {
+  const S = c.sk || (c.sk = newSk()); S.msgT -= dt; S.cd -= dt; S.sp = Math.max(0, S.sp - dt * 0.012);
+  if (!c.skating || c.splash) { if (S.combo.length) skBank(c); S.grind = S.man = S.flip = S.grab = null; S.chg = 0; S.boost = 1; S.was = c.onGround; return; }
+  if (!c.controller) return;
+  const L = TRK[c.ride] || TRK.skate, bl = (inp.bl ? 1 : 0) - (inp.br ? 1 : 0); inp.head = 0; inp.em = -1;
+  if (S.bail > 0) { S.bail -= dt; Object.assign(inp, { x: 0, z: 0, jump: false, power: false }); c.vel.x *= Math.exp(-1.6 * dt); c.vel.z *= Math.exp(-1.6 * dt); return; }
+  const land = c.onGround || S.grind || (S.air < 0.16 && c.jumps === 0);
+  // ollie: segura para carregar, solta para pular (segurar já no ar vale para a próxima)
+  if (inp.jump) S.chg = 0.001; if (S.chg > 0) { if (inp.jumpHold) { S.chg += dt; inp.jump = false; } else if (land) { S.boost = 1 + 0.42 * clamp(S.chg / 0.65, 0, 1); inp.jump = true; S.chg = 0; if (!S.grind) c.onGround = true; } else { inp.jump = false; S.chg = 0; } }
+  if (S.grind) { skBalance(c, S.grind, bl, dt); if (S.grind && inp.jump) { const g = S.grind; skAdd(c, g.name, g.pts); S.grind = null; S.cd = 0.3; c.onGround = true; } else inp.jump = false; inp.x = inp.z = 0; inp.power = false; return; }
+  if (c.onGround) {
+    if (S.man) { skBalance(c, S.man, bl, dt); const sp = Math.hypot(c.vel.x, c.vel.z), m = S.man; if (m) { m.idle = bl ? 0 : m.idle + dt; if (m.idle > 0.85 || sp < 1.6) { skAdd(c, m.name, m.pts); S.man = null; S.land = 0.12; } else if (inp.jump) { skAdd(c, m.name, m.pts); S.man = null; } } }
+    else if (bl && Math.hypot(c.vel.x, c.vel.z) > 2.2) S.man = { name: bl > 0 ? 'Manual' : 'Nose Manual', pts: 50, bal: -bl * 0.15, v: 0, t: 0, idle: 0 };
+    else if (S.combo.length) { S.land -= dt; if (S.land <= 0) skBank(c); }
+    return;
+  }
+  // no ar
+  if (S.vert) { const k = inp.x * S.vert[0] + inp.z * S.vert[1]; if (k > 0) { inp.x -= k * S.vert[0]; inp.z -= k * S.vert[1]; } }
+  if (inp.power) S.pw = 0.001; inp.power = false;
+  if (S.pw > 0) { if (inp.powerHold) { S.pw += dt; if (S.pw > 0.2 && !S.flip) { S.pw = 0; S.grab = { name: dirName(inp, L.grab), pts: 80, t: 0 }; } } else { S.pw = 0; if (!S.flip) { const sp = S.sp >= 1; S.flip = { name: sp ? SPTR[c.name] || 'Especial' : dirName(inp, L.flip), pts: sp ? 900 : 120 + Math.floor(Math.random() * 3) * 20, t: 0, k: sp ? 2 : 1, ax: Math.abs(inp.z) > Math.abs(inp.x) ? 'y' : 'z', sg: inp.x > 0.3 ? -1 : 1 }; if (sp) { S.sp = 0; burst('star', V(c.pos.x, c.pos.y + 1, c.pos.z), 22, 2.6, 1, 0.4, 2); SFX.win(); } } } }
+  if (S.flip) { S.flip.t += dt / (0.4 * (0.6 + 0.4 * S.flip.k)); if (S.flip.t >= 1) { skAdd(c, S.flip.name, S.flip.pts); S.flip = null; } }
+  if (S.grab) { S.grab.t += dt; S.grab.pts += dt * 320; if (!inp.powerHold) { skAdd(c, S.grab.name, Math.round(S.grab.pts)); S.grab = null; } }
+  if (bl) S.spin += bl * dt * 7.4;
+}
+function skBalance(c, g, bl, dt) { const S = c.sk; g.t += dt; g.pts += dt * (S.grind ? 260 : 170); g.v += (g.bal * (1.6 + g.t * 0.35) + Math.sin(g.t * 2.3 + c.ci) * 0.6) * dt * (SKHELP ? 0.55 : 1.25) - bl * dt * 4.2; g.v *= Math.exp(-1.2 * dt); if (SKHELP && !bl) g.v -= g.bal * dt * 1.4; g.bal += g.v * dt; if (Math.abs(g.bal) > 1) { if (SKHELP) { skAdd(c, g.name, g.pts); if (S.grind) { S.cd = 0.4; c.vel.y = 3; } S.grind = S.man = null; S.land = 0.2; } else skBail(c); } }
+
+// chamado dentro da física, no lugar do movimento normal, enquanto desliza no corrimão
+function grindMove(c, dt) {
+  const S = c.sk, g = S.grind, q0 = railAt(g.r, g.s); g.spd = clamp(g.spd - q0.d.y * g.dir * 20 * dt - g.spd * 0.05 * dt, 4.5, 26); g.s += g.spd * g.dir * dt; const q = railAt(g.r, clamp(g.s, 0, g.r.len)); c.pos.copy(q.p); c.vel.copy(q.d).multiplyScalar(g.spd * g.dir); c.yaw = Math.atan2(c.vel.x, c.vel.z); c.onGround = false; c.lastG = null; c.jumps = 0;
+  if (Math.random() < dt * 26) spawn('star', V(c.pos.x + rnd(0.3), c.pos.y + 0.1, c.pos.z + rnd(0.3)), V(rnd(2), 1.4, rnd(2)), 0.4, 0.17, 6); g.snd = (g.snd || 0) - dt; if (g.snd <= 0) { g.snd = 0.11; noise(0.12, 2600 + Math.random() * 900, 0.035); }
+  if (g.s <= 0 || g.s >= g.r.len) { skAdd(c, g.name, g.pts); S.grind = null; S.cd = 0.35; c.vel.y = 3.4; }
+}
+// depois da física: percebe decolagem, pouso e corrimão por perto
+function skatePost(c, dt) {
+  const S = c.sk; if (!S || !c.skating || !c.controller || S.bail > 0) { if (S) S.was = c.onGround; return; }
+  if (S.grind) { S.air = 0; S.was = false; return; }
+  if (!c.onGround) {
+    if (S.was) { S.air = 0; S.spin = 0; S.vert = null; const g = c.grad || [0, 0], m = Math.hypot(g[0], g[1]); if (m > 0.75 && S.boost === 1 && MODE === 'city') { const nx = g[0] / m, nz = g[1] / m, k = c.vel.x * nx + c.vel.z * nz; if (k > 0) { c.vel.x -= nx * (k + 0.9); c.vel.z -= nz * (k + 0.9); c.vel.y = Math.max(c.vel.y, k * 0.95); S.vert = [nx, nz]; } } }
+    S.air += dt; S.was = false;
+    if (S.cd <= 0 && c.vel.y < 2.5 && !S.flip) { const f = findRail(c); if (f) { const q = railAt(f.r, f.s), k = c.vel.x * q.d.x + c.vel.z * q.d.z, sp = Math.hypot(c.vel.x, c.vel.z); if (sp > 1.5) { const side = Math.abs(k) < sp * 0.72, N = (TRK[c.ride] || TRK.skate).grind; if (S.grab) { skAdd(c, S.grab.name, Math.round(S.grab.pts)); S.grab = null; } skSpin(c); S.grind = { r: f.r, s: f.s, dir: k >= 0 ? 1 : -1, v: 0, spd: clamp(sp, 7, 24), name: side ? N[1] : Math.random() < 0.3 ? N[2] : N[0], side, pts: 100, bal: (Math.random() - 0.5) * 0.3, t: 0 }; SFX.cp(); } } }
+    return;
+  }
+  if (!S.was) { // pousou
+    S.was = true; S.boost = 1; S.vert = null;
+    if (S.flip) { if (S.flip.t > (SKHELP ? 0.35 : 0.72)) skAdd(c, S.flip.name, S.flip.pts); else { skBail(c); return; } S.flip = null; }
+    if (S.grab) { if (SKHELP) { skAdd(c, S.grab.name, Math.round(S.grab.pts)); S.grab = null; } else { skBail(c); return; } }
+    const off = Math.abs(S.spin) % Math.PI, mis = Math.min(off, Math.PI - off); if (!SKHELP && Math.abs(S.spin) > 1 && mis > 0.95) { skBail(c); return; } skSpin(c); if (S.air > 1.15) skAdd(c, 'Voo Alto', 200); S.air = 0; S.land = 0.45;
+  }
+}
+function skSpin(c) { const S = c.sk, n = Math.round(Math.abs(S.spin) / Math.PI) * 180; if (n > 0) skAdd(c, `${n}`, n * 1.1); S.spin = 0; }
+function skateAnim(c, dt) {
+  const S = c.sk, bd = c.kit.body, B = c.board; if (!S || !c.skating) { if (B && S && S.dirty) { B.rotation.set(0, 0, 0); B.position.set(0, 0, 0); S.dirty = false; } return; } S.dirty = true; const A = c.kit.arms, L = c.kit.legs, roll = c.ride === 'skate';
+  c.kit.root.rotation.y = c.yaw + S.spin + (S.grind && S.grind.side ? Math.PI / 2 : 0); B.rotation.set(0, 0, 0); B.position.set(0, 0, 0);
+  if (S.bail > 0) { const t = 1.05 - S.bail; bd.rotation.x += Math.sin(Math.min(1, t / 0.8) * Math.PI) * 0.4 + t * 9 * (t < 0.7 ? 1 : 0); bd.position.y += Math.abs(Math.sin(t * 6)) * 0.5; A.forEach(a => { a.rotation.z = a.userData.s * 2.2; }); return; }
+  if (S.chg > 0 && c.onGround) { const k = clamp(S.chg / 0.65, 0, 1); bd.position.y -= 0.16 * k; bd.scale.set(1 + 0.08 * k, 1 - 0.14 * k, 1 + 0.08 * k); } else bd.scale.lerp(V(1, 1, 1), Math.min(1, dt * 14));
+  if (S.flip) { const a = S.flip.t * Math.PI * 2 * S.flip.k; if (roll) { if (S.flip.ax === 'y') B.rotation.y = a; else B.rotation.z = a * S.flip.sg; B.position.y = Math.sin(Math.min(1, S.flip.t) * Math.PI) * 0.12; bd.position.y += Math.sin(S.flip.t * Math.PI) * 0.35; L.forEach(l => { l.rotation.x = -0.9; }); } else { const h = c.kit.h * 0.5; bd.rotation.x += S.flip.ax === 'y' ? -a : 0; bd.rotation.z += S.flip.ax === 'y' ? 0 : a * S.flip.sg; bd.position.y += h * (1 - Math.cos(a)); if (S.flip.ax !== 'y') bd.position.x = Math.sin(a) * h * S.flip.sg; else bd.position.z = Math.sin(a) * h; } } else bd.position.x = bd.position.z = 0;
+  if (S.grab) { bd.rotation.x += 0.45; bd.position.y -= 0.1; B.rotation.x = -0.35; B.position.y = 0.18; L.forEach(l => { l.rotation.x = -1.1; }); A.forEach((a, i) => { a.rotation.z = a.userData.s * (i ? 0.2 : 2.3); a.rotation.x = i ? -0.7 : 0; }); }
+  if (S.grind) { bd.rotation.z += S.grind.bal * 0.6; bd.position.y -= 0.05; A.forEach(a => { a.rotation.z = a.userData.s * (1.5 - S.grind.bal * a.userData.s * 0.7); }); }
+  if (S.man) { const k = S.man.name === 'Manual' ? -1 : 1; bd.rotation.x += k * 0.2 + S.man.bal * 0.28; B.rotation.x = k * 0.3 + S.man.bal * 0.2; B.position.y = 0.1; A.forEach(a => { a.rotation.z = a.userData.s * (1.5 + Math.sin(performance.now() / 90) * 0.12); }); }
+  if (S.sp >= 1 && Math.random() < dt * 14) spawn('star', V(c.pos.x + rnd(0.5), c.pos.y + 0.3 + Math.random(), c.pos.z + rnd(0.5)), V(0, 0.6, 0), 0.6, 0.2);
+}
+function skateHUD() {
+  players.forEach((pl) => { const c = pl.char, S = c.sk, n = pl === P1 ? 1 : 2, e = $('c' + n); if (!S || !c.skating) { if (!e.hidden) e.hidden = true; return; } const m = skMul(S), g = S.grind || S.man, live = m > 0; e.hidden = !(live || S.msgT > 0 || S.sp > 0.02); const names = S.combo.map(q => q.n).concat(S.grab ? [S.grab.name] : [], S.grind ? [S.grind.name] : [], S.man ? [S.man.name] : []);
+    setText(e.children[0], live ? names.slice(-5).join(' + ') : ''); setText(e.children[1], live ? `${Math.round(skSum(S)).toLocaleString('pt-BR')} × ${m}` : S.msgT > 0 ? S.msg : ''); e.classList.toggle('won', !live && S.msgT > 0); e.children[2].hidden = !g; if (g) e.children[2].firstElementChild.style.left = 50 + clamp(g.bal, -1, 1) * 46 + '%'; e.children[3].firstElementChild.style.width = Math.round(S.sp * 100) + '%'; e.children[3].classList.toggle('full', S.sp >= 1); });
+}
+
+// ---------- Desafio da pista: 2 minutos para fazer pontos e juntar as letras K O A L A ----------
+const SESS = { on: false, t: 0, pts: 0, mult: 0, got: 0, L: [] };
+function sessStart() { if (SESS.on || !SK.on) return; Object.assign(SESS, { on: true, t: 120, pts: 0, mult: 0, got: 0 }); players.forEach((pl, i) => { const c = pl.char; c.sk = newSk(); c.pos.set(SK.x + (i ? 6 : -2), 0, SK.z + 15); c.pos.y = cityH(c.pos.x, c.pos.z) + 0.1; c.vel.set(0, 0, 0); c.yaw = Math.PI; if (!c.skating) { c.skating = true; c.board.visible = true; } hint(c, 'Valendo! Dois minutos de manobras. Juntem as letras K O A L A!', 4); }); SFX.win();
+  if (!SESS.L.length) [['K', 0, -20.6, 2.6], ['O', -0.6, -12, 2.2], ['A', 7, 14.2, 2.3], ['L', -6.4, 20.6, 2.5], ['A', 6.4, -21.6, 3.2]].forEach(([l, u, v, h], i) => { const x = SK.x + u * SK.k, z = SK.z + v * SK.k, y = cityH(x, z) + h, t = canvasTex((g, w, q) => { g.fillStyle = '#e9ab35'; g.beginPath(); g.arc(w / 2, q / 2, w * 0.47, 0, 7); g.fill(); g.strokeStyle = '#fff3cf'; g.lineWidth = 9; g.beginPath(); g.arc(w / 2, q / 2, w * 0.4, 0, 7); g.stroke(); g.fillStyle = '#fffaf0'; g.font = '700 118px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, w / 2, q / 2 + 8); }, 192), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t })); s.scale.setScalar(1.9); s.position.set(x, y, z); cityG.add(s); SESS.L.push({ s, x, y, z, l }); });
+  SESS.L.forEach(o => { o.on = true; o.s.visible = true; }); }
+function sessUpdate(dt) { if (!SESS.on) return; SESS.t -= dt; const t = performance.now() / 1000; for (const o of SESS.L) { if (!o.on) continue; o.s.position.y = o.y + Math.sin(t * 2.4 + o.x) * 0.15; for (const pl of players) { const p = pl.char.pos; if (Math.hypot(p.x - o.x, p.z - o.z) < 1.9 && Math.abs(p.y + 0.8 - o.y) < 2.1) { o.on = false; o.s.visible = false; SESS.got++; SFX.cp(); burst('star', V(o.x, o.y, o.z), 16, 2.2, 0.9, 0.34, 1.5); hint(pl.char, SESS.got === 5 ? 'KOALA completo!' : `Letra ${o.l}! Faltam ${5 - SESS.got}.`, 2); break; } } }
+  if (players.every(pl => Math.hypot(pl.char.pos.x - SK.x, pl.char.pos.z - SK.z) > 130)) { SESS.on = false; SESS.L.forEach(o => { o.s.visible = false; }); return; }
+  if (SESS.t <= 0 && players.every(pl => { const S = pl.char.sk; return !S || !skMul(S) || SESS.t < -8; })) sessEnd(); }
+function sessEnd() { players.forEach(pl => { if (pl.char.sk) skBank(pl.char); }); SESS.on = false; SESS.L.forEach(o => { o.s.visible = false; }); let rec = 0; try { rec = +localStorage.getItem('koala-skate-recorde') || 0; if (SESS.pts > rec) localStorage.setItem('koala-skate-recorde', SESS.pts); } catch (e) { /* tudo bem */ }
+  const G = [['2.000 pontos', SESS.pts >= 2000], ['8.000 pontos', SESS.pts >= 8000], ['20.000 pontos', SESS.pts >= 20000], ['Letras K O A L A', SESS.got === 5], ['Combo de 4 manobras', SESS.mult >= 4]], ul = $('swStats'); ul.textContent = ''; for (const [n, ok] of G) { const li = document.createElement('li'), b = document.createElement('b'); li.textContent = n; b.textContent = ok ? '★' : '☆'; li.append(b); ul.append(li); } setText($('swPts'), SESS.pts.toLocaleString('pt-BR')); setText($('swSub'), SESS.pts > rec ? 'Recorde novo!' : `Recorde: ${rec.toLocaleString('pt-BR')} pontos`); $('skwin').hidden = false; SFX.win(); }
+
+// ---------- rampas de madeira, corrimãos e bordas espalhados pelo bairro ----------
+function kickH(x, z) { let h = 0; for (const k of KICKERS) { const dx = x - k.x, dz = z - k.z; if (dx * dx + dz * dz > 30) continue; const u = dx * k.c - dz * k.s, v = dx * k.s + dz * k.c; if (Math.abs(u) < 1.9 && v > -2.6 && v < 2.6) { const t = (v + 2.6) / 5.2; h = Math.max(h, k.h * t * t * (0.55 + 0.45 * t)); } } return h; }
+function addKicker(x, z, rot, h = 1.5) { const y = terrainH(x, z); KICKERS.push({ x, z, s: Math.sin(rot), c: Math.cos(rot), h }); const g = grp(x, y, z, cityG); g.rotation.y = rot; nearCull(g, 320, x, z); const sh = new THREE.Shape(); sh.moveTo(-2.6, 0); for (let i = 0; i <= 12; i++) { const t = i / 12; sh.lineTo(-2.6 + 5.2 * t, h * t * t * (0.55 + 0.45 * t)); } sh.lineTo(2.6, 0); const e = new THREE.ExtrudeGeometry(sh, { depth: 3.8, bevelEnabled: false }); e.translate(0, 0, -1.9); e.rotateY(-Math.PI / 2); mesh(fuse([[e, 0xc98f55], [bx(3.84, 0.1, 0.14), 0xb9c0c4, 0, h, 2.56], ...[-1.7, 1.7].map(s => [bx(0.16, 0.06, 4.6), 0xe2633f, s, 0.02, 0])]), VC(), 0, 0.02, 0, g); }
+function addPipe(pts, name, cor = 0xe2633f) { addRail(pts, name); const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'catmullrom', 0.1), m = new THREE.MeshStandardMaterial({ color: cor, metalness: 0.3, roughness: 0.35 }), mx = pts[Math.floor(pts.length / 2)]; const o = mesh(new THREE.TubeGeometry(c, pts.length * 4, 0.1, 8), m, 0, 0, 0, cityG); nearCull(o, 300, mx[0], mx[2]); const G = []; for (let i = 0; i < pts.length; i++) { const [x, y, z] = pts[i], h = y - terrainH(x, z); G.push([cy(0.07, 0.07, h, 6), 0x8f979b, x, y - h / 2, z]); } nearCull(mesh(fuse(G), VC(), 0, 0, 0, cityG), 240, mx[0], mx[2]); }
+function buildSkateSpots(J) {
+  const K = SK.k; for (const q of SKP.q) addRail(q.p.map(([u, v]) => [SK.x + u * K, SK.y + q.h * K + 0.12, SK.z + v * K]), 'coping');
+  { const y = SK.y + 0.42 * K + 0.12, x = SK.x - 7.3 * K, z = SK.z - 13.5 * K; for (const s of [-1, 1]) addRail([[x + s * 0.5 * K, y, z - 1.5 * K], [x + s * 0.5 * K, y, z + 1.5 * K]]); } addRail([[SK.x - 2 * K - 4.5, SK.y + 1.26, SK.z + 4 * K], [SK.x - 2 * K + 4.5, SK.y + 1.26, SK.z + 4 * K]]);
+  const free = (x, z, r) => { for (let a = -r; a <= r; a += 1.5) for (let b = -2; b <= 2; b += 2) if (cityBlocked(x + a, z + b) || skateH(x + a, z + b) > 0) return false; return Math.abs(terrainH(x - r, z) - terrainH(x + r, z)) < 2.4; };
+  for (const [k, ox, oz] of [['largo', -6, 24], ['saoSalvador', 0, 12], ['aterro', -6, 22], ['aterro', 30, -70], ['aterro', 10, 130], ['alice', 0, 12], ['guinle', 40, 14], ['praia', -60, 20], ['praia', -70, -160], ['fluminense', 20, 30], ['glicerio', 0, 26], ['skate', 58, 20], ['skate', 50, -60]]) { const [px, pz] = J.lugares[k]; let ok = null; for (let r = 0; r < 60 && !ok; r += 3) for (let a = 0; a < 12 && !ok; a++) { const x = px + ox + Math.cos(a * 0.524) * r, z = pz + oz + Math.sin(a * 0.524) * r; if (free(x, z, 13)) ok = [x, z]; } if (!ok) continue; const [x, z] = ok; addKicker(x - 9, z, Math.PI / 2); const P = []; for (let q = -3; q <= 9; q += 3) P.push([x + q, terrainH(x + q, z) + 1.05, z]); addPipe(P, 'corrimão'); }
+  // corrimãos descendo as ladeiras
+  for (const n of ['Rua Alice', 'Rua Pereira da Silva', 'Rua General Glicério', 'Rua Cosme Velho', 'Rua Mário Portela', 'Rua Cardoso Júnior']) for (const r of J.ruas) { if (r.n !== n || (r.k !== 0 && r.k !== 4)) continue; const c = []; for (let i = 0; i < r.p.length - 1; i++) { const [ax, az] = r.p[i], [b0, b1] = r.p[i + 1], l = Math.hypot(b0 - ax, b1 - az); for (let t = 0; t < l; t += 3) c.push([ax + (b0 - ax) * t / l, az + (b1 - az) * t / l, (b0 - ax) / l, (b1 - az) / l]); } for (let i = 8; i + 9 < c.length; i += 30) { const P = []; for (let q = i; q < i + 9; q++) { const [x, z, dx, dz] = c[q], o = r.w / 2 - 0.55, px = x + dz * o, pz = z - dx * o; if (cityBlocked(px, pz) || !CITY_tmp.inPoly(px, pz)) break; P.push([px, terrainH(px, pz) + 0.95, pz]); } if (P.length > 6) addPipe(P, 'corrimão da ladeira', 0x3f86bd); } }
+}
+
 // ---------- entrar e sair do bairro ----------
 function cityPrepare() { return loadCityData().then(D => { if (!CITY) { CITY_AREA = D.j.area; buildCity(D); CITY = { D, fog: new THREE.Fog(0xb4d3e8, 120, 4700) }; MINI.img = D.mapa; } return CITY; }); }
 function outdoorLight(on) { // luz de rua: sol quente, sombra azulada e reflexo do céu
@@ -2832,21 +2962,22 @@ function updateCity(dt) {
   for (const P of CITY_PORTALS) { P.ring.material.emissiveIntensity = 1 + Math.sin(t * 3) * 0.35; P.disk.material.opacity = 0.3 + Math.sin(t * 3) * 0.12; P.cool = Math.max(0, P.cool - dt); const near = players.some(pl => Math.hypot(pl.char.pos.x - P.x, pl.char.pos.z - P.z) < 90);
     if (near && Math.random() < dt * 7) spawn('star', V(P.x + rnd(3.4), P.y + 0.3, P.z + rnd(3.4)), V(0, 2, 0), 1.1, 0.24);
     const inP = players.filter(pl => Math.hypot(pl.char.pos.x - P.x, pl.char.pos.z - P.z) < 2.4);
-    if (inP.length === players.length && P.cool <= 0 && !transitioning) { P.t += dt; const n = Math.ceil(2 - P.t); players.forEach(pl => hint(pl.char, n > 0 ? `${P.label} em ${n}...` : 'Lá vamos nós!', 0.2)); if (P.t > 2) { P.t = 0; P.cool = 4; if (P.action === 'home') exitCity(); else enterLevel(); } }
+    if (inP.length === players.length && P.cool <= 0 && !transitioning) { P.t += dt; const n = Math.ceil(2 - P.t); players.forEach(pl => hint(pl.char, n > 0 ? `${P.label} em ${n}...` : 'Lá vamos nós!', 0.2)); if (P.t > 2) { P.t = 0; P.cool = 4; if (P.action === 'home') exitCity(); else if (P.action === 'skate') sessStart(); else enterLevel(); } }
     else { P.t = 0; if (inP.length === 1 && players.length === 2 && P.cool <= 0) hint(inP[0].char, `${P.label}! Chame o outro jogador para entrar junto.`, 0.2); } }
-  CITY_tmp.tk = (CITY_tmp.tk || 0) + 1; if (CITY_tmp.tk % 3 === 0) miniDraw();
+  sessUpdate(dt); CITY_tmp.tk = (CITY_tmp.tk || 0) + 1; if (CITY_tmp.tk % 3 === 0) miniDraw();
   if (CITY_tmp.tk % 20 === 0) players.forEach(pl => { const p = pl.char.pos, s = CSPOTS.filter(q => Math.hypot(p.x - q.x, p.z - q.z) < q.r).sort((a, b) => Math.hypot(p.x - a.x, p.z - a.z) / a.r - Math.hypot(p.x - b.x, p.z - b.z) / b.r)[0]; pl.street = s ? s.name : streetAt(p.x, p.z) || REGION(p.x, p.z); if (s && pl.place !== s.name) { pl.place = s.name; placeToast(pl, s.name, s.sub || REGION(p.x, p.z)); } else if (!s) pl.place = ''; });
 }
 function cityHint(pl) {
   const c = pl.char;
   for (const P of CITY_PORTALS) if (Math.hypot(c.pos.x - P.x, c.pos.z - P.z) < 7) return `${P.label}. ${players.length === 1 ? 'Fique no círculo brilhante.' : P.sub}`;
   if (!c.skating) { const g = Math.hypot(terrainH(c.pos.x + 2, c.pos.z) - terrainH(c.pos.x - 2, c.pos.z), terrainH(c.pos.x, c.pos.z + 2) - terrainH(c.pos.x, c.pos.z - 2)) / 4; if (g > 0.13 && roadD(c.pos.x, c.pos.z) < 0) return `Que ladeira! Aperte ${pl.label.skate} e desça de skate.`; if (Math.abs(c.pos.x - SK.x) < 24 && Math.abs(c.pos.z - SK.z) < 52) return `Pista de skate! Aperte ${pl.label.skate} para andar.`; }
+  if (c.skating && c.sk && (c.skTip = (c.skTip || 0) + 1) < 1500) { const L = pl.label, sg = L.skate === 'R' ? ['Espaço', 'Q', 'E'] : ['Enter', ',', '.']; return isTouch ? 'Segure Pular e solte. No ar: Poder = flip, segurar Poder = grab, Giro = 360.' : [`Segure ${sg[0]} e solte para pular alto.`, `No ar: toque ${L.power} para flip, segure ${L.power} para grab.`, `${sg[1]} e ${sg[2]} giram no ar e dão equilíbrio no corrimão.`][Math.floor(c.skTip / 500)]; }
   const o = nearestChar(c, 2.4); return o && Math.hypot(c.vel.x, c.vel.z) < 0.4 ? `Pertinho de ${o.name}! ${pl.label.em}: mãos · abraço · dança · sentar` : '';
 }
 
 const $ = (id) => document.getElementById(id);
 const introEl = $('intro'), winEl = $('win');
-const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden;
+const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden || !$('skwin').hidden;
 function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
 const ICO = { pin: 'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z', star: 'M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z', leaf: 'M20 3C9 3 4 8 4 14c0 1.700.5 3.200 1.300 4.300L3 21l1.400 1L7 19.300c1 .5 2.200.7 3.500.7C17 20 20 14 20 3zM8 16c1.500-3.500 4-6 8-8-3 3-5 5.500-6.300 9z', puff: 'M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 8.600 4.700 4.700 0 0 1 17.500 18z', duck: 'M15 3a4 4 0 0 0-4 4c0 1 .3 1.700.8 2.500C10 11 6 11 3 9c0 6 3 11 9 11s9-3 9-7c0-2-1-3.200-2.200-4.200L22 7.500 19 6a4 4 0 0 0-4-3zm.5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z', gem: 'M6 3h12l4 6-10 12L2 9z', heart: 'M12 21S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6a4.700 4.700 0 0 1 9 2.500C21 14.500 12 21 12 21z', rain: 'M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z' };
 function icons(...n) { n.forEach((k, i) => { const p = $('k' + (i + 1)); if (p.dataset.k !== k) { p.dataset.k = k; p.setAttribute('d', ICO[k]); } }); }
@@ -2873,9 +3004,10 @@ function contextHint(pl) {
 }
 const RIDE = { skate: 'skate', patins: 'patins', barriga: 'de barriga' };
 function updateHUD() {
+  skateHUD();
   if (MODE === 'city') {
     const tr = players.reduce((a, pl) => a + (pl.char.tricks || 0), 0);
-    icons('pin', 'star', 'star'); setText($('m1'), REGION(P1.char.pos.x, P1.char.pos.z)); setText($('m2'), `${tr} manobra${tr === 1 ? '' : 's'}`); setText($('m3'), ''); for (const k of ['m1', 'm2', 'm3']) $(k).classList.remove('ok', 'rain');
+    icons('pin', 'star', 'star'); setText($('m1'), REGION(P1.char.pos.x, P1.char.pos.z)); setText($('m2'), `${tr} manobra${tr === 1 ? '' : 's'}`); setText($('m3'), ''); if (SESS.on) { icons('puff', 'star', 'gem'); $('k1').setAttribute('d', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.200l4 2.300-1 1.700-5-3V7z'); $('k1').dataset.k = 'clk'; const q = Math.max(0, Math.ceil(SESS.t)); setText($('m1'), `${Math.floor(q / 60)}:${String(q % 60).padStart(2, '0')}`); setText($('m2'), SESS.pts.toLocaleString('pt-BR')); setText($('m3'), `Letras ${SESS.got}/5`); } for (const k of ['m1', 'm2', 'm3']) $(k).classList.remove('ok', 'rain');
   } else if (MODE === 'level' && LV) {
     icons('gem', 'heart', 'rain'); const L = LV, mm = Math.floor(L.rainT / 60), ss = String(Math.floor(L.rainT % 60)).padStart(2, '0');
     setText($('m1'), `Peças ${L.studsN}`); $('m1').classList.remove('ok'); setText($('m2'), `Ajudas ${L.helpN}/4`); $('m2').classList.toggle('ok', L.helpN === 4);
@@ -2885,7 +3017,7 @@ function updateHUD() {
   [['m1', `Plantinhas ${s.p}/${TOT.p}`, s.p === TOT.p], ['m2', `Poeira ${s.d}/${TOT.d}`, s.d === TOT.d], ['m3', `Patinhos ${s.k}/${TOT.k}`, s.k === TOT.k]].forEach(([id, txt, ok]) => { setText($(id), txt); $(id).classList.toggle('ok', ok); $(id).classList.remove('rain'); });
   }
   if (P2.remote && players.includes(P2)) { setText($('n2'), P2.char.name); }
-  players.forEach((pl, i) => { const c = pl.char, n = pl === P1 ? 1 : 2; pl.hintT -= 1 / 60; setText($('n' + n), c.name); { const ic = $('i' + n); if (ic.dataset.c !== c.name) { ic.dataset.c = c.name; ic.style.background = c.face ? `url(${c.face})` : c.css; } } setText($('s' + n), (MODE === 'apt' ? roomAt(c.pos.x, c.pos.z) : MODE === 'city' ? (pl.street || 'Laranjeiras') : sectionAt(c.pos.z)) + ' · ' + (c.skating ? RIDE[c.ride] : 'a pé') + (c.tricks ? ` · ${c.tricks} manobras` : '')); setHint($('h' + n).firstElementChild, contextHint(pl), pl.label); });
+  players.forEach((pl, i) => { const c = pl.char, n = pl === P1 ? 1 : 2; pl.hintT -= 1 / 60; setText($('n' + n), c.name); { const ic = $('i' + n); if (ic.dataset.c !== c.name) { ic.dataset.c = c.name; ic.style.background = c.face ? `url(${c.face})` : c.css; } } setText($('s' + n), (MODE === 'apt' ? roomAt(c.pos.x, c.pos.z) : MODE === 'city' ? (pl.street || 'Laranjeiras') : sectionAt(c.pos.z)) + ' · ' + (c.skating ? RIDE[c.ride] : 'a pé') + (c.tricks ? ` · ${c.tricks} ${c.tricks === 1 ? 'manobra' : 'manobras'}` : '')); setHint($('h' + n).firstElementChild, contextHint(pl), pl.label); });
 }
 
 // ---------- Câmeras e tela dividida ----------
@@ -2903,6 +3035,8 @@ function quality(raw) { if (raw > 0.25 || !started) return; QL.acc += raw; if (+
 let started = false;
 function start() { started = true; if (location.protocol !== 'file:') loadCityData().catch(e => console.warn('bairro', e)); introEl.hidden = true; document.body.classList.remove('menu'); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { actx = null; } renderer.domElement.focus(); layout(); players.forEach(pl => { pl.hintMsg = players.length === 1 ? 'Bem-vindo! Para sair para o bairro, vá até o portal brilhante na porta de entrada. Os amigos vão junto!' : 'Bem-vindos! Para sair para o bairro, os dois vão até o portal brilhante na porta de entrada.'; pl.hintT = 7; }); }
 $('start').addEventListener('click', () => { $('modeSel').hidden = false; });
+$('swClose').addEventListener('click', () => { $('skwin').hidden = true; }); $('swAgain').addEventListener('click', () => { $('skwin').hidden = true; sessStart(); });
+{ const b = $('helpSk'), t = () => { b.textContent = SKHELP ? 'Ajuda nas manobras: ligada' : 'Ajuda nas manobras: desligada'; b.classList.toggle('sel', SKHELP); }; t(); b.addEventListener('click', () => { SKHELP = !SKHELP; t(); try { localStorage.setItem('koala-ajuda-skate', SKHELP ? '1' : '0'); } catch (e) { /* tudo bem */ } }); }
 $('again').addEventListener('click', () => { winEl.hidden = true; });
 $('howBtn').addEventListener('click', () => { $('howto').hidden = false; }); $('optBtn').addEventListener('click', () => { $('opts').hidden = false; });
 $('howClose').addEventListener('click', () => { $('howto').hidden = true; }); $('optClose').addEventListener('click', () => { $('opts').hidden = true; });
@@ -2916,7 +3050,7 @@ function makeTouchPad(host, onMove, onBtn) {
   host.innerHTML = '<div class="tZone"></div><div class="tStick"><div class="tKnob"></div></div>' +
     '<div class="tBtns"><button data-b="power" class="tb p">Poder</button><button data-b="skate" class="tb s">Skate</button>' +
     '<button data-b="swap" class="tb w">Trocar</button><button data-b="jump" class="tb j">Pular</button></div>' +
-    '<div class="tEm"><button data-b="em0">Mãos</button><button data-b="em1">Abraço</button><button data-b="em2">Dança</button><button data-b="em3">Sentar</button></div>';
+    '<div class="tEm"><button data-b="em0" data-sk="◀ Giro">Mãos</button><button data-b="em1" data-sk="Giro ▶">Abraço</button><button data-b="em2">Dança</button><button data-b="em3">Sentar</button></div>';
   const zone = host.querySelector('.tZone'), stick = host.querySelector('.tStick'), knob = host.querySelector('.tKnob'), R = 58;
   let sid = null, ox = 0, oy = 0;
   const move = (e) => {
@@ -2931,7 +3065,7 @@ function makeTouchPad(host, onMove, onBtn) {
   zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
   host.querySelectorAll('button[data-b]').forEach((b) => {
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); onBtn(b.dataset.b); if (navigator.vibrate) navigator.vibrate(12); });
-    const up = () => b.classList.remove('on'); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+    const up = () => { if (b.classList.contains('on') && /^(jump|power|em[01])$/.test(b.dataset.b)) onBtn(b.dataset.b + '_up'); b.classList.remove('on'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
     b.addEventListener('contextmenu', (e) => e.preventDefault());
   });
 }
@@ -2967,12 +3101,12 @@ function setMode(m) {
 }
 // toque na tela para quem joga sozinho no celular ou tablet
 P1.ext = { x: 0, z: 0, head: 0, hits: {} };
-makeTouchPad($('touchPad'), (x, z) => { P1.ext.x = x; P1.ext.z = z; }, (b) => { P1.ext.hits[b] = true; });
+makeTouchPad($('touchPad'), (x, z) => { P1.ext.x = x; P1.ext.z = z; }, (b) => { const d = P1.ext.held = P1.ext.held || {}; if (b.endsWith('_up')) d[b.slice(0, -3)] = false; else { P1.ext.hits[b] = true; d[b] = true; } });
 $('touchMenu').addEventListener('click', () => { $('opts').hidden = false; });
 function extInput(e) {
   const h = e.hits, inp = { x: e.x, z: e.z, head: e.head || 0, jump: !!h.jump, power: !!h.power, skate: !!h.skate, swap: !!h.swap, em: -1 };
   for (let i = 0; i < 4; i++) if (h['em' + i]) inp.em = i;
-  e.hits = {}; return inp;
+  const d = e.held || {}; Object.assign(inp, { jumpHold: !!d.jump, powerHold: !!d.power, bl: !!d.em0 || (e.head || 0) > 0.4, br: !!d.em1 || (e.head || 0) < -0.4 }); e.hits = {}; return inp;
 }
 
 // ---------- Rede: o outro aparelho entra pelo código da sala ----------
@@ -3043,7 +3177,7 @@ function onGuestMsg(R, m) {
     $('net').hidden = true; $('modeSel').hidden = true; setNet('Jogador 2 conectado!'); layout();
     hint(P1.char, 'O Jogador 2 entrou na brincadeira!', 3); hint(P2.char, `Oi! Você é ${P2.char.name}. O botão Trocar escolhe outra pelúcia.`, 5); SFX.cp();
   } else if (m.t === 'in') { R.x = clamp(+m.x || 0, -1, 1); R.z = clamp(+m.z || 0, -1, 1); R.head = clamp(+m.head || 0, -1, 1); }
-  else if (m.t === 'b') { if (/^(jump|power|skate|swap|em[0-3])$/.test(m.b)) R.hits[m.b] = true; }
+  else if (m.t === 'b') { if (/^(jump|power|skate|swap|em[0-3])$/.test(m.b)) { R.hits[m.b] = true; (R.held = R.held || {})[m.b] = true; } else if (/^(jump|power|em[01])_up$/.test(m.b) && R.held) R.held[m.b.slice(0, -3)] = false; }
   else if (m.t === 'size') { R.w = +m.w || R.w; R.h = +m.h || R.h; if (R.rend) sizeRemote(R); }
 }
 function guestLeft(R) {
@@ -3096,7 +3230,7 @@ $('netGo').addEventListener('click', () => { $('net').hidden = true; if (!starte
 $('netBack').addEventListener('click', () => { $('net').hidden = true; if (!started) { setMode('two'); $('modeSel').hidden = false; } });
 $('netTag').addEventListener('click', () => { $('net').hidden = false; showCode(); });
 document.querySelectorAll('[data-pmode]').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.pmode); if (b.dataset.pmode !== 'net') $('opts').hidden = true; else $('opts').hidden = true; }));
-MINI.c = $('minimap'); MINI.g = MINI.c.getContext('2d');
+MINI.c = $('minimap'); setInterval(() => { document.querySelectorAll('#touch [data-sk]').forEach(b => { b.dataset.nm = b.dataset.nm || b.textContent; const t = P1.char.skating ? b.dataset.sk : b.dataset.nm; if (b.textContent !== t) b.textContent = t; }); }, 400); MINI.g = MINI.c.getContext('2d');
 { const lg = $('logo'); let i = 0; const wrap = (node) => { for (const ch of [...node.childNodes]) { if (ch.nodeType === 3) { const frag = document.createDocumentFragment(); for (const l of ch.textContent) { if (l === ' ') { frag.append(' '); continue; } const sp = document.createElement('span'); sp.className = 'l'; sp.style.setProperty('--i', i++); sp.textContent = l; frag.append(sp); } ch.replaceWith(frag); } else if (ch.nodeType === 1 && ch.tagName !== 'BR') wrap(ch); } }; wrap(lg); }
 // planta do apartamento: mostra qual está em uso e deixa abrir outra feita no editor
 $('planInfo').textContent = `Planta: ${Object.keys(AREA).length} cômodos, ${Math.round(Object.values(AREA).reduce((a, b) => a + b, 0))} m²${customPlan ? ' (aberta por você)' : ''}.`;

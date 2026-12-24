@@ -242,7 +242,7 @@ for r in street:
         s=10
         while s<L-10:
             for sd in((-1,1) if r['w']>9 else (1,)):
-                if random.random()<.42:
+                if random.random()<(.008 if r['n'] in('Rua Alice','Rua Pereira da Silva','Rua General Glicério') else .034):
                     p=r['ls'].interpolate(s); q=r['ls'].interpolate(s+.5); dx,dy=q.x-p.x,q.y-p.y; l=math.hypot(dx,dy) or 1; o=(r['w']/2-1.75)*sd; x,z=p.x-dy/l*o,p.y+dx/l*o
                     if pP.contains(Point(x,z)) and not nearx(x,z,13) and free(x,z,2.5) and not any(Point(x,z).distance(q_)<8 for q_ in res): cars.append((x,z,math.atan2(dx,dy)+(math.pi if sd<0 else 0)))
             s+=9.4

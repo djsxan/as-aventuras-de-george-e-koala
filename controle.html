@@ -137,7 +137,7 @@ function makeTouchPad(host, onMove, onBtn) {
   zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
   host.querySelectorAll('button[data-b]').forEach((b) => {
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); onBtn(b.dataset.b); if (navigator.vibrate) navigator.vibrate(12); });
-    const up = () => b.classList.remove('on'); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+    const up = () => { if (b.classList.contains('on') && /^(jump|power|em[01])$/.test(b.dataset.b)) onBtn(b.dataset.b + '_up'); b.classList.remove('on'); }; b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
     b.addEventListener('contextmenu', (e) => e.preventDefault());
   });
 }
@@ -214,7 +214,7 @@ const press = (b) => send({ t: 'b', b });
 if (isTouch) makeTouchPad($('touch'), (x, z) => { T.x = x; T.z = z; }, press);
 const BTN = { Space: 'jump', Enter: 'jump', KeyF: 'power', KeyL: 'power', KeyR: 'skate', KeyK: 'skate', KeyC: 'swap', KeyM: 'swap', Digit1: 'em0', Digit2: 'em1', Digit3: 'em2', Digit4: 'em3', Digit7: 'em0', Digit8: 'em1', Digit9: 'em2', Digit0: 'em3' };
 addEventListener('keydown', (e) => { if (!inGame) return; if (BTN[e.code] || /^Arrow/.test(e.code)) e.preventDefault(); K[e.code] = true; if (!e.repeat && BTN[e.code]) press(BTN[e.code]); });
-addEventListener('keyup', (e) => { K[e.code] = false; });
+addEventListener('keyup', (e) => { K[e.code] = false; if (inGame && /^(jump|power|em[01])$/.test(BTN[e.code] || '')) press(BTN[e.code] + '_up'); });
 addEventListener('blur', () => { for (const k in K) K[k] = false; });
 let gpPrev = [];
 function loop(now) {
@@ -229,7 +229,7 @@ function loop(now) {
     if (dz(gp.axes[0]) || dz(gp.axes[1])) { x = dz(gp.axes[0]); z = dz(gp.axes[1]); }
     if (dz(gp.axes[2] || 0)) head = -gp.axes[2];
     const b = (i) => gp.buttons[i] && gp.buttons[i].pressed, e = (i) => b(i) && !gpPrev[i];
-    if (e(0)) press('jump'); if (e(2)) press('power'); if (e(3)) press('skate'); if (e(4) || e(5)) press('swap');
+    for (const [i, n] of [[0, 'jump'], [2, 'power']]) if (!b(i) && gpPrev[i]) press(n + '_up'); if (e(0)) press('jump'); if (e(2)) press('power'); if (e(3)) press('skate'); if (e(4) || e(5)) press('swap');
     [12, 1, 13, 14].forEach((bi, i) => { if (e(bi)) press('em' + i); });
     gpPrev = gp.buttons.map((bt) => bt.pressed);
   }
