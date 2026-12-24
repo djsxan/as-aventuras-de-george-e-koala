@@ -59,6 +59,10 @@ As ruas, os contornos dos prédios, as praças e boa parte das árvores são os 
 
 `ferramentas/gerar_bairro.py` monta tudo a partir de `ferramentas/dados`: `bairro.json` (ruas, prédios, árvores, lugares), `bairro-chao.png` (grama, praças e areia), `bairro-relevo.png` (altura) e `bairro-mapa.png` (mapinha). O bairro só abre pelo site (ou um servidor local), não com o arquivo aberto direto no computador.
 
+## Ajudas do bairro
+
+Dez pessoas espalhadas pelos lugares reais do bairro pedem ajuda (têm um **!** em cima da cabeça): limpar a praia, regar a horta, juntar os patinhos do Guinle, soltar pipas no Pereirão, atravessar a rua com uma senhora, levar frutas para a vó, achar um cachorrinho, descer a Rua Alice de skate, plantar árvores no Aterro e dançar no chorinho. **V** abre o álbum de figurinhas; ao escolher uma ajuda, setas douradas no chão mostram o caminho pelas ruas. O álbum fica guardado no navegador.
+
 ## Skate
 
 Com o skate, os patins ou a barriga ligados (R / K):
