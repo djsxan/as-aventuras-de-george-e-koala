@@ -48,7 +48,7 @@ O modo também pode ser trocado durante o jogo em **Opções**.
 
 O portal da sala agora leva para **Laranjeiras**, montada a partir do mapa do bairro: do Cosme Velho até o Largo do Machado e o Flamengo, com o Aterro e a praia. A pé, atravessar de ponta a ponta leva uns 6 minutos.
 
-- **Lugares:** a casa (Pereira da Silva, ao lado do Liceu Molière), o Liceu, a casa antiga, a casa da vó (Rua Dois de Dezembro), o Largo do Machado com a igreja e o metrô, o Parque Guinle com o lago, a Praça São Salvador com o coreto e os bombeiros, a feira da General Glicério com chorinho, a pracinha em frente à Rua Alice (onde começa a Aventura 1), o Rio Carioca, a estação do trem do Corcovado no Cosme Velho, o Palácio Guanabara, o Aterro com a pista de skate e a Praia do Flamengo.
+- **Lugares:** a casa (Pereira da Silva, ao lado do Liceu Molière), o Liceu, o Pereirão (a comunidade no alto da Pereira da Silva, com o morrinho de tijolinhos), a casa antiga, a casa da vó (Rua Dois de Dezembro), o Largo do Machado com a igreja e o metrô, o Parque Guinle com o lago, a Praça São Salvador com o coreto e os bombeiros, a feira da General Glicério com chorinho, a pracinha em frente à Rua Alice (onde começa a Aventura 1), o Rio Carioca, a estação do trem do Corcovado no Cosme Velho, o Palácio Guanabara, o Aterro com a pista de skate e a Praia do Flamengo.
 - **Relevo:** o vale da Rua das Laranjeiras sobe até o Cosme Velho; Rua Alice, Pereira da Silva, Parque Guinle e General Glicério são ladeiras. De skate, a descida embala. Na pista do Aterro, o bowl e as rampas funcionam de verdade.
 - **Mapinha:** no canto da tela, mostra onde cada jogador está.
 - Os prédios na frente da câmera se abrem para não tampar as pelúcias.
