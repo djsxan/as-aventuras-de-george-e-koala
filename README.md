@@ -44,9 +44,20 @@ Ao apertar **Jogar**, o jogo pergunta como vocês vão brincar:
 
 O modo também pode ser trocado durante o jogo em **Opções**.
 
+## O bairro (mundo aberto)
+
+O portal da sala agora leva para **Laranjeiras**, montada a partir do mapa do bairro: do Cosme Velho até o Largo do Machado e o Flamengo, com o Aterro e a praia. A pé, atravessar de ponta a ponta leva uns 6 minutos.
+
+- **Lugares:** a casa (Pereira da Silva, ao lado do Liceu Molière), o Liceu, a casa antiga, a casa da vó (Rua Dois de Dezembro), o Largo do Machado com a igreja e o metrô, o Parque Guinle com o lago, a Praça São Salvador com o coreto e os bombeiros, a feira da General Glicério com chorinho, a pracinha em frente à Rua Alice (onde começa a Aventura 1), o Rio Carioca, a estação do trem do Corcovado no Cosme Velho, o Palácio Guanabara, o Aterro com a pista de skate e a Praia do Flamengo.
+- **Relevo:** o vale da Rua das Laranjeiras sobe até o Cosme Velho; Rua Alice, Pereira da Silva, Parque Guinle e General Glicério são ladeiras. De skate, a descida embala. Na pista do Aterro, o bowl e as rampas funcionam de verdade.
+- **Mapinha:** no canto da tela, mostra onde cada jogador está.
+- Os prédios na frente da câmera se abrem para não tampar as pelúcias.
+
+O bairro é gerado por `ferramentas/gerar_bairro.py` a partir de um print do mapa (o print não fica no repositório). O gerador produz `bairro.json` (prédios, casas, árvores, lugares e limites), `bairro-chao.png` (ruas, calçadas e gramados), `bairro-praia.png` (areia e mar), `bairro-relevo.png` (altura do terreno) e `bairro-mapa.png` (mapinha). O bairro só abre pelo site (ou um servidor local), não com o arquivo aberto direto no computador.
+
 ## Aventura 1: A Corrida da Chuva
 
-O apartamento agora é o lobby. Na sala tem um portal brilhante: quando os dois jogadores ficam juntos dentro dele, a turma parte para a **Pracinha do Bairro**.
+A aventura começa na pracinha em frente à Rua Alice: quando os dois jogadores ficam juntos no círculo brilhante, a turma parte para a **Pracinha do Bairro**.
 
 A chuva está chegando e o coreto da praça está sem telhado. A turma atravessa a pracinha até o coreto:
 
