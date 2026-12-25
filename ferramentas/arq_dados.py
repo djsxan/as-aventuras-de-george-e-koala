@@ -84,6 +84,28 @@ FICHAS+=[
  dict(n='GG prédio do painel de madeira',rua=GG,m=[(-671,641),(-672,641)],ret=1,cor='e4e0d3',ter=[['vao',1],['madeira',1.4,'c98a4a'],['vao',1]],**{'and':[J_(t='jan',j=16,b=4,w=.62,ac=1,toldo='eceae2')]},lat=J_(t='jan',j=16,b=3)),
  dict(n='GG escola colorida',rua=GG,m=[(-673,759)],ret=1,cor='c1564a',emb='f0ede6',sobe=1.4,ter=[['jan',1,20],['porta',.9,'2f5fb5'],['porta',.9,'2f5fb5'],['jan',1,20]],viga=['f4f2ec',.7],**{'and':[J_(t='corrida',j=16,peit='c1564a',b=4,h=.5,fins=['f4f2ec',.45,4])]},lat=J_(t='jan',j=16,b=3,fx='f4f2ec'),topo='beiral',mur=J_(h=2.3,cor='cdb9a0',seg=[['m',2.4],['por',1.6,'2f5fb5'],['m',2.4]])),
 ]
+# ---- Praça São Salvador, fotos de maio de 2026 ----
+SS='Praça São Salvador'; RS='Rua São Salvador'; EJ='Rua Esteves Júnior'
+FICHAS+=[
+ dict(n='SS bombeiros',l=2,al=66,rua=SS,m=[(762,-81),(749,-86)],ret=1,cor='bb4a50',ter=[['garagem',1],['garagem',1]],**{'and':[J_(t='jan',j=16,b=3,w=.34,mold='f4f1ea')]},lat=J_(t='jan',j=16,b=2,w=.4),topo='plat'),
+ dict(n='SS torre dos bombeiros',l=4,al=118,rua=SS,m=[(770,-70),(764,-77)],ret=1,cor='bb4a50',base2=['f1eee6',.5],ter=[['jan',1,20],['jan',1,20]],**{'and':[J_(ate=2,t='jan',j=16,b=3,w=.5,mold='f4f1ea'),J_(ate=3,t='cols',cols=['.','o','.']),J_(t='jan',j=20,b=3,w=.5,mold='f4f1ea')]},lat=J_(t='jan',j=16,b=2,w=.4),topo='plat'),
+ dict(n='SS 59 prédio bege',rua=RS,m=[(734,-8),(732,-11)],ret=1,cor='ece8dc',ter=[['vao',1.4],['liso2',1.6,'d8cfa8'],['porta',.8,'4a4038'],['ripa',1.2,'e9e6da']],**{'and':[J_(t='jan',j=16,b=4,w=.62,h=.46,ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.8,h=.2,cor='cfc6b4',grade=2.5,gc='6f5638')),
+ dict(n='SS casa de pastilhas azuis',rua=RS,m=[(724,3)],ret=1,cor='c0d0dc',ter=[['jan',1,20],['jan',1,20]],**{'and':[J_(t='jan',j=16,b=2,w=.55,bico=1)]},lat=J_(t='jan',j=16,b=1),mur=J_(o=1.8,h=.7,cor='c0d0dc',grade=2.6,gc='2b2c30')),
+ dict(n='SS 71 prédio creme de quinas',rua=RS,m=[(715,8),(709,2)],ret=1,cor='f3ecda',ter=[['jan',1,20],['porta',.8,'3a3a3c'],['jan',1,20]],base2=['d9b8a6',4.6],**{'and':[J_(t='jan',j=16,b=3,w=.72,bico=1,ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.8,h=.3,cor='d9b8a6',grade=2.5,gc='2b2c30')),
+ dict(n='SS bar da esquina',rua=RS,m=[(705,14),(703,16),(702,15)],ret=1,cor='e6edd8',ter=[['loja',1,'a8322c','c0392b'],['loja',1,'a8322c','c0392b']],**{'and':[J_(t='jan',j=16,b=3,w=.74,bico=1,ac=1)]},lat=J_(t='jan',j=16,b=3,w=.5)),
+ dict(n='SS prédio bege e rosado',rua=RS,m=[(678,24),(678,22),(679,27)],ret=1,cor='e8dccb',ter=[['loja',1.3,'f2c230','f2c230'],['loja',1,'c0453c']],**{'and':[J_(t='corrida',j=16,peit='e8dccb',b=5,alt='d8696a',ac=1,fins=['e8dccb',.4,5])]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='SS prédio de painéis verdes',rua=RS,m=[(665,28)],ret=1,cor='f0f0ea',ter=[['vao',1],['porta',.7,'4a4a4c'],['vao',1]],**{'and':[J_(t='corrida',j=16,peit='f0f0ea',b=4,alt='7fae9a',ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.6,h=1,cor='5b8a4c',grade=2.3,gc='2b2c30')),
+ dict(n='SS 5 casa dos arcos',l=3,al=92,rua=SS,m=[(630,-7),(631,-8),(632,-8)],ret=1,cor='d9c5b8',ter=[['arco',1.2],['arco',1.4],['jan',.6,18,'7d8f84']],**{'and':[J_(t='jan',j=18,cor='7d8f84',b=3,w=.42)]},lat=J_(t='jan',j=18,cor='7d8f84',b=2),topo='telha',mur=J_(h=.6,cor='b9b1a2',grade=2.9,gc='2b2c30')),
+ dict(n='SS casa azul das molduras de pedra',l=2,al=70,rua=SS,m=[(626,-17)],ret=1,cor='b7d2e8',emb='c9c6bc',sobe=.7,ter=[['jan',1,20,'pedra'],['jan',1,20,'pedra'],['jan',1,20,'pedra']],viga=['f1f3f2',.35],**{'and':[J_(t='jan',j=16,b=3,w=.34,h=.62,mold='a39a8c')]},lat=J_(t='jan',j=16,b=2),topo='telha'),
+ dict(n='SS casa amarela',l=2,al=74,rua=SS,m=[(640,0)],ret=1,cor='ecdc96',ter=[['jan',1,18,'5b7a68'],['porta',1,'5b7a68'],['jan',1,18,'5b7a68']],**{'and':[J_(t='jan',j=19,cor='5b7a68',b=3,w=.34,h=.66,mold='f7f2e0')]},lat=J_(t='jan',j=18,cor='5b7a68',b=2),topo='cornija'),
+ dict(n='SS 36 mercado',rua=EJ,m=[(663,-86),(668,-83)],ret=1,cor='e4e4e0',ter=[['loja',1,'2b2526'],['loja',1.2,'2b2526'],['loja',1,'2b2526']],viga=['cfcfca',.5],**{'and':[J_(t='jan',j=16,b=5,w=.72,ac=1)]},lat=J_(t='jan',j=16,b=5,w=.5)),
+ dict(n='SS prédio das faixas azuis',rua=EJ,m=[(676,-85),(674,-88),(682,-94),(685,-87)],ret=1,cor='f3f2ee',ter=[['ripa',1,'4a4542'],['vao',1.2],['ripa',1,'4a4542']],viga=['2f57b5',.9],**{'and':[J_(t='corrida',j=16,peit='2f57b5',b=4,ac=1,fins=['f3f2ee',.4,4])]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='SS 30 predinho cinza-claro',rua=EJ,m=[(693,-99),(694,-95)],ret=1,cor='e0ddd4',ter=[['jan',1.1,16],['jan',1,16],['porta',.9,'4a3f38']],**{'and':[J_(t='jan',j=16,b=3,w=.66,bico=1)]},lat=J_(t='jan',j=16,b=2)),
+ dict(n='SS sobrado amarelo',l=2,al=66,rua=EJ,m=[(701,-104)],ret=1,cor='f3d592',ter=[['vao',1.6,'f7efd6'],['porta',.7,'8f8a80']],viga=['f7efd6',.5],**{'and':[J_(t='jan',j=18,cor='b9b6ac',b=2,w=.36,mold='f7efd6')]},lat=J_(t='liso'),topo='pediment'),
+ dict(n='SS sobrado verde',rua=EJ,m=[(707,-106)],ret=1,cor='a5d6b8',ter=[['jan',1,16,'pedra'],['porta',.9,'f1efe8'],['jan',1,16,'pedra']],viga=['f1f3ee',.4],**{'and':[J_(t='jan',j=16,b=3,w=.4,h=.58,mold='f4f3ee')]},lat=J_(t='jan',j=16,b=2),topo='cornija'),
+ dict(n='SS prédio dos cobogós',rua=EJ,m=[(717,-109),(718,-108)],ret=1,cor='ebe7dc',ter=[['vao',1],['vao',1]],**{'and':[J_(t='cobogo',cor='b9a78c',viga='d9d3c4',j=16)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.6,h=.3,cor='a9a294',grade=2.6,gc='2b2c30')),
+ dict(n='SS 24 prédio das portas de madeira',rua=EJ,m=[(739,-118),(738,-117),(738,-118)],ret=1,cor='ece7db',ter=[['madeira',1,'7d4029'],['past',.25,'7a6658'],['madeira',.8,'7d4029'],['past',.25,'7a6658'],['madeira',.8,'7d4029'],['past',.25,'7a6658'],['madeira',.8,'7d4029']],**{'and':[J_(t='jan',j=16,b=4,w=.74,ac=1,toldo='eceae4')]},lat=J_(t='jan',j=16,b=3)),
+]
 # blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
 for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
@@ -126,6 +148,7 @@ def aplicar(J,e):
         fic={k:v for k,v in f.items() if k not in('m','ret')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
         n=[b[0] if b[0] in(5,6) else 0,max(1,round(h/10/3.05)),e(pts),h,1 if f.get('topo') in('telha','beiral') else 0,b[5],int(f['cor'],16),len(fichas)]
         if f.get('l'): n[1]=f['l']
+        if f.get('al'): n[3]=f['al']
         if f.get('topo') in('telha','beiral'): n[0]=5
         novos.append(n); fichas.append(fic); fora|=set(ids)
     # contornos pequenos que sobram dentro dos novos retângulos (casa de máquinas, puxadinhos) saem
@@ -170,6 +193,12 @@ def aplicar(J,e):
         for c in ([(F0[0]-T[0]*6+N[0]*2.2,F0[1]-T[1]*6+N[1]*2.2),(F0[0]+T[0]*25+N[0]*2.2,F0[1]+T[1]*25+N[1]*2.2)],[(-430,-441.5),(-422.5,-444.5),(-424,-452)]): J['ruas'].append([1,8.0 if len(c)==2 else 6.5,-1,'footway',0,0,e(c)])
         J['liceu']=[round(F0[0]+T[0]*11.4,2),round(F0[1]+T[1]*11.4,2),N[0],N[1]]
     J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1003,-854,25,'g']]
+    # ---- Praça São Salvador: as copas ficam nas beiradas; o chafariz, o parquinho e o caramanchão ficam livres ----
+    def loc(x,z): dx,dz=x-695,z+43.5; return dx*.8767-dz*.481, dx*.481+dz*.8767
+    def livre(x,z):
+        u,v=loc(x,z); return not((math.hypot(u,v)<11.5) or (11<u<37 and abs(v)<9.8) or (-39<u<-12 and abs(v)<8.6) or (abs(u)<47 and abs(v)<2.6))
+    J['arv']=[a for a in J['arv'] if livre(a[0]/2,a[1]/2)]
+    for u,v,t,k in((-34,-13.5,26,'f'),(-22,13.6,25,'g'),(-12,-14.2,24,'g'),(-30,14,22,'g'),(17,-13.8,23,'g'),(27,-14,25,'g'),(22,13.8,22,'g'),(33,13.6,21,'g'),(14,14.4,20,'y')): J['arv'].append([round((695+.8767*u+.481*v)*2),round((-43.5-.481*u+.8767*v)*2),t,k])
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
