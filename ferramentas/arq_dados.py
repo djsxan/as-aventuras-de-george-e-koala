@@ -141,7 +141,7 @@ def aplicar(J,e):
             if g.area>30: novos.append([3,4,e(list(g.simplify(.6).exterior.coords)[:-1]),126,0,P[ORIG[0]][5],0xf1ecdf])
         for c in ([(F0[0]-T[0]*6+N[0]*2.2,F0[1]-T[1]*6+N[1]*2.2),(F0[0]+T[0]*25+N[0]*2.2,F0[1]+T[1]*25+N[1]*2.2)],[(-430,-441.5),(-422.5,-444.5),(-424,-452)]): J['ruas'].append([1,8.0 if len(c)==2 else 6.5,-1,'footway',0,0,e(c)])
         J['liceu']=[round(F0[0]+T[0]*11.4,2),round(F0[1]+T[1]*11.4,2),N[0],N[1]]
-    J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1013,-848,27,'g'],[-1049,-862,15,'g']]
+    J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1003,-854,25,'g']]
     # ---- em frente ao Liceu: a mata do outro lado da rua, três carros no meio-fio e o pátio atrás do portão verde ----
     dR=(.989,-.1465); sR=(.1465,.989); R0=(-514.6,-418.0); pr=lambda x,o:(R0[0]+(x-R0[0])+sR[0]*o,R0[1]+(x-R0[0])*dR[1]/dR[0]+sR[1]*o)
     J['arv']=[a for a in J['arv'] if not(-590<a[0]/2<-490 and a[3]=='g' and 4<(a[1]/2-pr(a[0]/2,0)[1])<9)]
@@ -149,6 +149,11 @@ def aplicar(J,e):
         x=-586+k*3.2; o=10.2+((k*7)%5)*1.7; p=pr(x,o); J['arv'].append([round(p[0]*2),round(p[1]*2),11+(k*5)%6,'g'])
     for x,o,t in((-548,10,30),(-527,9.6,31),(-501,9.8,29)): p=pr(x,o); J['arv'].append([round(p[0]*2),round(p[1]*2),t,'g'])
     for x in(-560,-534.5,-497): p=pr(x,3.55); J['carros'].append([round(p[0]*10),round(p[1]*10),172])
+    # nada de árvore na passagem do Liceu; o poste do casarão sai da frente da sacada e vai para o meio-fio
+    J['arv']=[a for a in J['arv'] if not(-537<a[0]/2<-519 and -470<a[1]/2<-424)]
+    for k,l in enumerate(J['postes']):
+        q=und(l)
+        if any(math.hypot(x+538.8,z+419.8)<1 for x,z in q): J['postes'][k]=e([pr(x,-5.75) if math.hypot(x+538.8,z+419.8)<1 else (x,z) for x,z in q])
     J['ruas'].append([1,6.0,-1,'footway',0,0,e([(-524.6,-428),(-528,-440),(-533,-456)])])
     J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos; J['arq']=fichas
     # árvores que cairiam dentro dos prédios redesenhados
