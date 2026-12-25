@@ -127,7 +127,7 @@ def cut(pg):
         gs=[g for g in getattr(pg,'geoms',[]) if g.geom_type=='Polygon']; pg=max(gs,key=lambda g:g.area) if gs else Polygon()
     return pg
 stree=STRtree([r['ls'] for r in street]); mainl=[r['ls'] for r in street if r['t'] in('secondary','primary','trunk','tertiary') or r['n'] in('Rua General Glicério','Rua do Catete','Rua Marquês de Abrantes','Rua Senador Vergueiro','Praia do Flamengo','Rua Conde de Baependi','Rua Gago Coutinho','Rua Bento Lisboa')]; MT=STRtree(mainl)
-LMK={'casa':(-408,-398,0),'liceu':(-458,-388,0),'casaAntiga':(-818,112,0),'vo':(842,-497,0),'largo':(804,-380,0),'saoSalvador':(613,-39,0),'glicerio':(-558,706,0),'alice':(-372,256,12),'guinle':(344,-392,0),'cosmeVelho':(-1262,716,18),'aterro':(1370,-180,0),'praia':(1480,-60,0),'guanabara':(231,363,0),'pereirao':(-647,-463,0),'skate':(1605.5,-1056.5,0),'rioCarioca':(-1420,650,0),'igreja':(657,-344,0),'fluminense':(178,238,0),'catete':(1028,-933,0),'laranjeirasPal':(286,-310,0),'morrinho':(-640,-430,7)}
+LMK={'casa':(-408,-398,0),'liceu':(-462,-364,0),'casaAntiga':(-818,112,0),'vo':(842,-497,0),'largo':(804,-380,0),'saoSalvador':(613,-39,0),'glicerio':(-558,706,0),'alice':(-372,256,12),'guinle':(344,-392,0),'cosmeVelho':(-1262,716,18),'aterro':(1370,-180,0),'praia':(1480,-60,0),'guanabara':(231,363,0),'pereirao':(-647,-463,0),'skate':(1605.5,-1056.5,0),'rioCarioca':(-1420,650,0),'igreja':(657,-344,0),'fluminense':(178,238,0),'catete':(1028,-933,0),'laranjeirasPal':(286,-310,0),'morrinho':(-640,-430,7)}
 res=[Point(u((x,z))).buffer(r*K) for x,z,r in LMK.values() if r]
 out=[]; placed=[]; church=[Polygon([u(p) for p in b['p']]).buffer(3) for b in B if b['n'].startswith('Igreja Matriz')]; pal=[Point(u(LMK[k][:2])) for k in('guanabara','catete','laranjeirasPal')]
 VAL=set('A101 A102F A103 A103F A104 A104F A105 A105F A106 A106F A107 A108 A109 A110 A121 A113 A113F A119 A122 A116'.split()); nB=0
@@ -239,11 +239,13 @@ def e(c):
     return o
 names=sorted({r['n'] for r in roads if r['n']}); ni={n:i for i,n in enumerate(names)}
 # cor da parede vista da rua, prédio por prédio (x, z do centro no jogo, cor). Observada a olho; vai crescendo.
-FACH=[(-490,-446,0xc8b494),(-446,-456,0x86b392),(-444,-410,0xe58a3c),(-437,-408,0xcfc9bb),(-452,-403,0xd8c9a8),(-535,-487,0xe9a04e),(-382,-455,0xb5452f),(-383,-454,0xb5452f),(-374,-412,0x5aa7a0),(-360,-421,0xe8dcc0),(-346,-471,0xe6e4de),(-345,-471,0xe6e4de),(-332,-427,0xe9dfc4),(-318,-424,0xd9cdb0)]
+FACH=[(-490,-446,0xc8b494),(-446,-456,0x86b392),(-444,-410,0xe58a3c),(-437,-408,0xcfc9bb),(-452,-403,0xd8c9a8),(-535,-487,0xe9a04e),(-546,-452,0xe9a04e,5),(-382,-455,0xb5452f),(-383,-454,0xb5452f),(-374,-412,0x5aa7a0),(-360,-421,0xe8dcc0),(-346,-471,0xe6e4de),(-345,-471,0xe6e4de),(-332,-427,0xe9dfc4),(-318,-424,0xd9cdb0)]
 VISTO={}
-for fx,fz,fc in FACH:
+for fx,fz,fc,*fs in FACH:
     d,i=min((math.hypot(o[0].centroid.x-fx,o[0].centroid.y-fz),i) for i,o in enumerate(out))
-    if d<4: VISTO[i]=fc
+    if d<4:
+        VISTO[i]=fc
+        if fs: o=out[i]; out[i]=(o[0],o[1],fs[0])+tuple(o[3:])
     else: print('fachada sem prédio',fx,fz,round(d))
 print('fachadas vistas',len(VISTO))
 J={'v':2,'k':K,'fonte':'Ruas © colaboradores do OpenStreetMap (ODbL); prédios, relevo e foto aérea: Prefeitura do Rio / IPP (DATA.RIO)','area':[X0,Z0,X1,Z1],'relevo':{'x0':X0,'z0':Z0,'passo':STEP,'w':len(hx),'h':len(hz)},
