@@ -142,6 +142,16 @@ FICHAS+=[
  dict(n='CV casa amarela ao lado',rua='Rua Smith de Vasconcelos',m=[(-1481,787)],ret=1,cor='e9cf7c',ter=[['jan',1,18,'6a4a2a'],['porta',.7,'6a4a2a'],['jan',1,18,'6a4a2a']],**{'and':[J_(t='jan',j=18,cor='6a4a2a',b=3,w=.42,mold='f4eedd')]},lat=J_(t='jan',j=18,cor='6a4a2a',b=2,w=.4),topo='telha',mur=J_(o=1.4,h=2.4,cor='b9b2a2',grade=1.5,gc='f1efe8')),
  dict(n='CV prédio branco de varandas',rua=CV,m=[(-1372,836),(-1375,835)],ret=1,cor='f1eee6',ter=[['loja',1,'d0322c','e0a33e'],['vidro',1],['loja',1,'2f5fb5']],**{'and':[J_(t='varanda',b=4,pad=[1,0,0,1],par='e4e0d6',j=16,cor='c9c4b4')]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
 ]
+# ---- Largo do Boticário e o beco, fotos de 2012 e 2026 ----
+LB='Largo do Boticário'; BB='Beco do Boticário'
+FICHAS+=[
+ dict(n='LB casa branca de azul',rua=LB,m=[(-1822.8,638)],ret=1,l=2,al=80,cor='f4f2ec',ter=[['garagem',.8,'2b2c30'],['porta',.6,'2f5fa8'],['jan',1,18,'2f5fa8']],**{'and':[J_(t='jan',j=19,cor='dfe6f0',b=3,w=.46,h=.7,mold='2f5fa8')]},lat=J_(t='jan',j=18,cor='2f5fa8',b=2,w=.4),topo='curvo'),
+ dict(n='LB casa verde-água',rua=LB,m=[(-1813,640),(-1804,644),(-1804,646)],ret=1,l=2,al=80,cor='9fd8c0',viga=['e6efe6',.5],ter=[['jan',1,20],['arco',1.2],['jan',1,20]],**{'and':[J_(t='jan',j=19,cor='eef3ee',b=3,w=.46,h=.72,mold='e6efe6')]},lat=J_(t='jan',j=18,cor='e6efe6',b=2,w=.4),topo='curvo'),
+ dict(n='LB sobrado amarelo de azul',rua=LB,m=[(-1796,638)],ret=1,l=3,al=125,cor='f0d264',viga=['f7ecc0',.5],ter=[['jan',1,18,'2f5fa8'],['porta',.7,'2f5fa8'],['jan',1,18,'2f5fa8']],**{'and':[J_(ate=1,t='jan',j=18,cor='2f5fa8',b=2,w=.6,h=.66,mold='8fa8c8'),J_(t='jan',j=19,cor='dfe6f0',b=2,w=.44,h=.6,mold='2f5fa8')]},lat=J_(t='jan',j=18,cor='2f5fa8',b=2,w=.4),topo='curvo'),
+ dict(n='LB casa branca dos arcos',rua=LB,m=[(-1777.2,626.1),(-1777.4,625.1)],ret=1,l=2,al=80,cor='f1eee6',ter=[['jan',1,20],['arco',1.4],['jan',1,20],['jan',1,20]],**{'and':[J_(t='jan',j=19,cor='e9e4d6',b=4,w=.42,h=.6,mold='d9d2c0')]},lat=J_(t='jan',j=18,cor='8a6238',b=2,w=.4),topo='telha'),
+ dict(n='BB casa rosa do beco',rua=BB,m=[(-1793.1,697.3)],ret=1,l=2,al=78,cor='eba98e',ter=[['jan',1,20],['porta',.7,'2b3a33'],['jan',1,20]],**{'and':[J_(t='jan',j=16,cor='2b3a33',b=3,w=.42,h=.6,mold='e2ddd0')]},lat=J_(t='jan',j=20,b=5,w=.3,h=.4),topo='telha'),
+ dict(n='BB casa branca de venezianas azuis',rua=BB,m=[(-1775,692),(-1772,699)],ret=1,l=2,al=78,cor='f4f2ec',ter=[['jan',1,20],['jan',1,18,'2f5fa8'],['porta',.6,'2f5fa8'],['jan',1,18,'2f5fa8']],**{'and':[J_(t='jan',j=18,cor='2f5fa8',b=4,w=.46,h=.6,mold='cfcabd')]},lat=J_(t='jan',j=18,cor='2f5fa8',b=2,w=.4),topo='telha'),
+]
 # blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
 for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
@@ -292,6 +302,13 @@ def aplicar(J,e):
     for x,z,t,k in((-1426,788,27,'f'),(-1414,792,28,'f'),(-1411,806,26,'f'),(-1424,810,25,'g'),(-1430,800,24,'g')):
         p=Point(x,z)
         if not(any(s_.distance(p)<6.5 for s_,n_ in ruas) or any(g is not None and g.contains(p) for g in C)): J['arv'].append([round(x*2),round(z*2),t,k])
+    # ---- Largo do Boticário: é um largo de pedra, não uma rua asfaltada em volta de um canteiro ----
+    for r in J['ruas']:
+        if r[2]>=0 and J['nomes'][r[2]]=='Largo do Boticário': r[0]=4
+    LBQ=Polygon([(-1827,658),(-1798,649.5),(-1765,641),(-1757,645),(-1757,668),(-1788,670.5),(-1827,668.5)]); BEC=LineString([(-1782.5,716.5),(-1784.2,679.6),(-1794.6,679.1),(-1798.4,667)]).buffer(4.5)
+    J['arv']=[a for a in J['arv'] if not(LBQ.contains(Point(a[0]/2,a[1]/2)) or BEC.contains(Point(a[0]/2,a[1]/2)))]
+    J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-1795.3,652.6,20,'c'),(-1815.5,664.5,26,'f'),(-1768,660.5,27,'f'),(-1806,682,25,'g'),(-1776,684.5,24,'g'),(-1822,676,25,'g'),(-1752,658,26,'f'))]
+    J['lugares']['rioCarioca']=[-1812.0,672.5]
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
