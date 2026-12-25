@@ -273,6 +273,11 @@ def aplicar(J,e):
         p=Point(x,z)
         if not(LKP.contains(p) or RU.contains(p) or cam.contains(p) or PQ.contains(p) or any(g is not None and g.contains(p) for g in C)): J['arv'].append([round(x*2),round(z*2),t,k]); n+=1
     print('guinle: árvores postas',n)
+    np_=[]
+    for l in J['postes']:
+        q=[p for p in und(l) if math.hypot(p[0]-437,p[1]+346.5)>16]
+        if len(q)>1: np_.append(e(q))
+    J['postes']=np_
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
