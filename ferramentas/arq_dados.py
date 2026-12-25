@@ -122,6 +122,7 @@ FICHAS+=[
 AL='Rua Sebastião de Lacerda'
 FICHAS+=[
  dict(n='AL prédio creme das lojas',rua='Rua das Laranjeiras',m=[(-401,248),(-402,247)],ret=1,cor='efe6d0',ter=[['loja',1,'2f7a4a','2f7a4a'],['loja',1,'c0392b'],['porta',.7,'4a4038'],['loja',1,'e9e4d6']],**{'and':[J_(t='jan',j=16,b=6,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
+ dict(n='DD 132 prédio rosa das varandas (casa da vó)',rua='Rua Dois de Dezembro',m=[(868.9,-661.5),(867.2,-656.9)],ret=1,cor='ecc6cd',ter=[['jan',1,16,'e9e6df'],['jan',1,16,'e9e6df'],['porta',.9,'4a3f3c'],['jan',1,16,'e9e6df'],['jan',1,16,'e9e6df']],**{'and':[J_(t='varanda',b=4,pad=[0,1,1,1],par='e3b3c0',j=16,peit='f1ece4')]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1),mur=J_(h=.5,cor='d6d3cc',grade=2.9)),
  dict(n='AL prédio bege atrás do muro',rua=AL,m=[(-408,272)],cor='e9dfc6',ter=[['liso',1]],**{'and':[J_(t='jan',j=16,b=5,w=.5,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
  dict(n='AL prédio bege da esquina',rua=AL,m=[(-392,292),(-393,293)],ret=1,cor='efe8d8',ter=[['garagem',1],['porta',.8,'5a4632'],['liso',1]],**{'and':[J_(t='jan',j=16,b=5,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
  dict(n='AL farmácia da esquina',rua=AL,m=[(-451,317)],ret=1,cor='efe6d2',ter=[['madeira',.7,'2f55a4'],['loja',1.6,'f4f2ee','c8322c']],**{'and':[J_(t='jan',j=20,b=4,w=.5,ac=1)]},lat=J_(t='jan',j=20,b=3,w=.5),topo='telha'),
