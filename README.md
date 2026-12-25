@@ -58,7 +58,9 @@ De onde vêm os dados:
 - **Ruas e praças:** © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença ODbL.
 - **Prédios, relevo e foto aérea:** Prefeitura do Rio / Instituto Pereira Passos, [DATA.RIO](https://www.data.rio). São o contorno e a altura medidos de cada construção (2019), o terreno medido a laser (2019) e a foto aérea de 2024 (CC BY 4.0), de onde saem a cor dos telhados, o verde e as árvores.
 
-Nenhum prédio é inventado. As fachadas (cor da parede, janelas, varandas, lojas) ainda são genéricas, porque esses dados só mostram o prédio de cima.
+Nenhum prédio é inventado. As fachadas (janelas, varandas, lojas) ainda são genéricas, porque esses dados só mostram o prédio de cima. A cor da parede vai sendo anotada prédio por prédio, olhando a rua (lista `FACH` em `ferramentas/gerar_bairro.py`); por enquanto, só um trecho da Rua Pereira da Silva.
+
+Em aparelhos lentos o jogo baixa sozinho a nitidez e, se preciso, a distância em que desenha os detalhes.
 
 **Escalas:** 1 metro vale 1,15 unidade nas distâncias e uns 1,8 nas coisas (andares, carros, pessoas). Uma pelúcia tem 1,5.
 

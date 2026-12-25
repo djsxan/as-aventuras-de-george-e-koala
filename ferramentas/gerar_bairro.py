@@ -238,10 +238,18 @@ def e(c):
     for x,z in c: a,b_=round(x*10),round(z*10); o+= [a-px,b_-py]; px,py=a,b_
     return o
 names=sorted({r['n'] for r in roads if r['n']}); ni={n:i for i,n in enumerate(names)}
+# cor da parede vista da rua, prédio por prédio (x, z do centro no jogo, cor). Observada a olho; vai crescendo.
+FACH=[(-490,-446,0xc8b494),(-446,-456,0x86b392),(-444,-410,0xe58a3c),(-437,-408,0xcfc9bb),(-452,-403,0xd8c9a8),(-535,-487,0xe9a04e),(-382,-455,0xb5452f),(-383,-454,0xb5452f),(-374,-412,0x5aa7a0),(-360,-421,0xe8dcc0),(-346,-471,0xe6e4de),(-345,-471,0xe6e4de),(-332,-427,0xe9dfc4),(-318,-424,0xd9cdb0)]
+VISTO={}
+for fx,fz,fc in FACH:
+    d,i=min((math.hypot(o[0].centroid.x-fx,o[0].centroid.y-fz),i) for i,o in enumerate(out))
+    if d<4: VISTO[i]=fc
+    else: print('fachada sem prédio',fx,fz,round(d))
+print('fachadas vistas',len(VISTO))
 J={'v':2,'k':K,'fonte':'Ruas © colaboradores do OpenStreetMap (ODbL); prédios, relevo e foto aérea: Prefeitura do Rio / IPP (DATA.RIO)','area':[X0,Z0,X1,Z1],'relevo':{'x0':X0,'z0':Z0,'passo':STEP,'w':len(hx),'h':len(hz)},
  'limite':e(POLY.exterior.coords[:-1]),'nomes':names,
  'ruas':[[r['k'],round(r['w'],1),ni.get(r['n'],-1),r['t'],int(r['ow']),int(r['lanes']),e(r['ls'].coords)] for r in roads],
- 'predios':[[s,int(l),e(p.exterior.coords[:-1]),round(al*10),int(red),rgb[0]*256+rgb[1]*16+rgb[2]] for p,l,s,al,red,rgb in out],
+ 'predios':[[s,int(l),e(p.exterior.coords[:-1]),round(al*10),int(red),rgb[0]*256+rgb[1]*16+rgb[2]]+([VISTO[i]] if i in VISTO else []) for i,(p,l,s,al,red,rgb) in enumerate(out)],
  'arv':[[round(x*2),round(z*2),round(s*20),k] for x,z,s,k in trees],'carros':[[round(x*10),round(z*10),round(a*100)] for x,z,a in cars],'postes':[e(l) for l in poles],
  'quadras':[[sp,e(p.exterior.coords[:-1])] for sp,p in pitch if pP.intersects(p)],'cruz':[[round(x),round(z)] for x,z in cross if pP.contains(Point(x,z))],
  'lugares':{k:[round(v[0]*K,1),round(v[1]*K,1)] for k,v in LMK.items()},

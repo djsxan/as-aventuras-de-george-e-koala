@@ -2275,7 +2275,7 @@ function loadCityData() {
   if (!cityLoading) cityLoading = (async () => {
     const [j, chao, relevo, mapa] = await Promise.all([fetch('bairro.json').then(r => { if (!r.ok) throw new Error('bairro.json'); return r.json(); }), cityImg('bairro-chao.png'), cityImg('bairro-relevo.png'), cityImg('bairro-mapa.png')]);
     j.limite = undelta(j.limite); j.ruas = j.ruas.map(r => ({ k: r[0], w: r[1], n: r[2] < 0 ? '' : j.nomes[r[2]], t: r[3], ow: r[4], lanes: r[5], p: undelta(r[6]) }));
-    j.predios = j.predios.map(b => ({ s: b[0], l: b[1], p: undelta(b[2]), al: b[3] / 10, red: b[4], rgb: b[5] })); j.arv = j.arv.map(a => [a[0] / 2, a[1] / 2, a[2] / 20, a[3]]); j.carros = j.carros.map(c => [c[0] / 10, c[1] / 10, c[2] / 100]);
+    j.predios = j.predios.map(b => ({ s: b[0], l: b[1], p: undelta(b[2]), al: b[3] / 10, red: b[4], rgb: b[5], c: b[6] ? new THREE.Color(b[6]) : undefined })); j.arv = j.arv.map(a => [a[0] / 2, a[1] / 2, a[2] / 20, a[3]]); j.carros = j.carros.map(c => [c[0] / 10, c[1] / 10, c[2] / 100]);
     for (const k of ['postes', 'lago', 'rio', 'tunel']) j[k] = j[k].map(undelta); j.igreja = undelta(j.igreja); j.quadras = j.quadras.map(q => [q[0], undelta(q[1])]); for (const k in j.praca) j.praca[k] = undelta(j.praca[k]);
     return { j, chao: bmpPixels(chao), relevo: bmpPixels(relevo), mapa };
   })();
@@ -2475,7 +2475,7 @@ function buildCity(D) {
   // ---- prédios dos lugares de memória entram junto com os outros ----
   const SP = CITY_tmp.SP = {}, used = new Set(), bcen = (P) => { let a = 0, q = 0; for (const p of P) { a += p[0] / P.length; q += p[1] / P.length; } return [a, q]; }, barea = (P) => Math.abs(THREE.ShapeUtils.area(P.map(p => new THREE.Vector2(...p))));
   const special = (k, minA, minH, c) => { const [x, z] = L[k]; let best = null, bs = 1e9; for (const b of J.predios) { if (used.has(b) || Math.abs(b.p[0][0] - x) > 90 || Math.abs(b.p[0][1] - z) > 90 || b.al < minH || b.s > 6 || barea(b.p) < minA) continue; const n = b.p.length; for (let i = 0; i < n; i++) { const p = b.p[i], q = b.p[(i + 1) % n], len = Math.hypot(q[0] - p[0], q[1] - p[1]); if (len < 7) continue; const mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2; let nx = (q[1] - p[1]) / len, nz = -(q[0] - p[0]) / len; if (inP(b.p, mx + nx * 0.6, mz + nz * 0.6)) { nx = -nx; nz = -nz; } const rd = roadD(mx + nx * 2, mz + nz * 2); if (rd > 14) continue; let hit = false; for (let t = 1; t < 5; t++) if (J.predios.some(o => o !== b && Math.abs(o.p[0][0] - mx) < 50 && Math.abs(o.p[0][1] - mz) < 50 && inP(o.p, mx + nx * t, mz + nz * t))) hit = true; if (hit) continue; const sc = Math.hypot(mx - x, mz - z) + rd * 1.6 - Math.min(len, 16) * 0.5; if (sc < bs) { bs = sc; best = { b, x: mx, z: mz, sx: nx, sz: nz, rot: Math.atan2(nx, nz), w: len }; } } }
-    if (!best) best = { b: null, x, z, sx: 0, sz: 1, rot: 0, w: 12 }; if (best.b) { best.b.c = c; used.add(best.b); } SP[k] = best; };
+    if (!best) best = { b: null, x, z, sx: 0, sz: 1, rot: 0, w: 12 }; if (best.b) { best.b.c = best.b.c || c; used.add(best.b); } SP[k] = best; };
   special('liceu', 150, 6, new THREE.Color(0xf6e2a8)); special('casa', 110, 9, new THREE.Color(0xf3dfb8)); special('casaAntiga', 60, 5, new THREE.Color(0xf3b9c6)); special('vo', 110, 9, new THREE.Color(0xcfe3cd));
 
   // ---- prédios ----
@@ -2660,7 +2660,7 @@ function tuftsAround(T, x, z) {
 // antes de desenhar a tela de cada jogador: escolhe o que aparece e com quanto detalhe
 function cityView(pl) {
   const c = pl.cam.position; if (CITY_tmp.sky) CITY_tmp.sky.position.copy(c);
-  for (const e of CITY_tmp.near) { const d = Math.hypot(e.x - c.x, e.z - c.z) - (e.rad || 0) * 0; const in0 = !e.r0 || d >= e.r0; e.o.visible = in0 && d < e.r; }
+  for (const e of CITY_tmp.near) { const d = Math.hypot(e.x - c.x, e.z - c.z) - (e.rad || 0) * 0; const q = QL.d, in0 = !e.r0 || d >= e.r0 * q; e.o.visible = in0 && d < (e.r >= 1500 ? e.r : e.r * q); }
   for (const g of CITY_tmp.groups) { const d = Math.hypot(g.x - c.x, g.z - c.z); g.o.geometry = d < 480 ? g.g1 : g.g2; }
   if (MI.trail) MI.trail.forEach((T, i) => { T.visible = players[i] === pl; });
   CITY_tmp.tufts.forEach((T, i) => { const on = players[i] === pl; T.a.visible = T.b.visible = on; if (on) tuftsAround(T, pl.char.pos.x, pl.char.pos.z); });
@@ -3133,8 +3133,8 @@ function onResize() { renderer.setSize(innerWidth, innerHeight); players.forEach
 addEventListener('resize', onResize); onResize();
 
 // se o computador estiver suando, baixa um pouco a nitidez em vez de travar
-const QL = { r: Math.min(devicePixelRatio, 2), acc: 0, n: 0 }; const qMax = QL.r;
-function quality(raw) { if (raw > 0.25 || !started) return; QL.acc += raw; if (++QL.n < 90) return; const a = QL.acc / QL.n; QL.acc = QL.n = 0; let r = QL.r; if (a > 0.027) r = Math.max(Math.min(1, qMax) * 0.66, r * 0.85); else if (a < 0.0175 && r < qMax) r = Math.min(qMax, r * 1.08); if (Math.abs(r - QL.r) > 0.01) { QL.r = r; renderer.setPixelRatio(r); } }
+const QL = { r: Math.min(devicePixelRatio, 2), acc: 0, n: 0, d: 1 }; const qMax = QL.r;
+function quality(raw) { if (raw > 0.25 || !started) return; QL.acc += raw; if (++QL.n < 90) return; const a = QL.acc / QL.n; QL.acc = QL.n = 0; let r = QL.r; const rMin = Math.min(1, qMax) * 0.66; if (a > 0.027) { if (r <= rMin + 0.01) QL.d = Math.max(0.5, QL.d * 0.88); r = Math.max(rMin, r * 0.85); } else if (a < 0.0175) { if (QL.d < 1) QL.d = Math.min(1, QL.d * 1.06); else if (r < qMax) r = Math.min(qMax, r * 1.08); } if (Math.abs(r - QL.r) > 0.01) { QL.r = r; renderer.setPixelRatio(r); } }
 let started = false;
 function start() { started = true; if (location.protocol !== 'file:') loadCityData().catch(e => console.warn('bairro', e)); introEl.hidden = true; document.body.classList.remove('menu'); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { actx = null; } renderer.domElement.focus(); layout(); players.forEach(pl => { pl.hintMsg = players.length === 1 ? 'Bem-vindo! Para sair para o bairro, vá até o portal brilhante na porta de entrada. Os amigos vão junto!' : 'Bem-vindos! Para sair para o bairro, os dois vão até o portal brilhante na porta de entrada.'; pl.hintT = 7; }); }
 $('start').addEventListener('click', () => { $('modeSel').hidden = false; });
