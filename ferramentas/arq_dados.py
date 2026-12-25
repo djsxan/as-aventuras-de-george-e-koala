@@ -106,6 +106,18 @@ FICHAS+=[
  dict(n='SS prédio dos cobogós',rua=EJ,m=[(717,-109),(718,-108)],ret=1,cor='ebe7dc',ter=[['vao',1],['vao',1]],**{'and':[J_(t='cobogo',cor='b9a78c',viga='d9d3c4',j=16)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.6,h=.3,cor='a9a294',grade=2.6,gc='2b2c30')),
  dict(n='SS 24 prédio das portas de madeira',rua=EJ,m=[(739,-118),(738,-117),(738,-118)],ret=1,cor='ece7db',ter=[['madeira',1,'7d4029'],['past',.25,'7a6658'],['madeira',.8,'7d4029'],['past',.25,'7a6658'],['madeira',.8,'7d4029'],['past',.25,'7a6658'],['madeira',.8,'7d4029']],**{'and':[J_(t='jan',j=16,b=4,w=.74,ac=1,toldo='eceae4')]},lat=J_(t='jan',j=16,b=3)),
 ]
+# ---- Largo do Machado, fotos de 2016 a 2026 ----
+LM='Largo do Machado'
+FICHAS+=[
+ dict(n='LM 21 centro comercial',rua=LM,m=[(876,-361),(878,-360)],ret=1,cor='eadcbc',ter=[['loja',1,'23252b'],['vidro',1.2],['loja',1,'5a2348'],['loja',1,'d0322c'],['loja',.8,'2f5fb5']],viga=['efe3c8',1.2],**{'and':[J_(ate=2,t='corrida',j=17,peit='4a3a44',b=6),J_(t='corrida',j=16,peit='eadcbc',b=10,ac=1,fins=['efe3c8',.4,8])]},lat=J_(t='jan',j=16,b=5,w=.6)),
+ dict(n='LM prédio creme antigo',rua=LM,m=[(914,-372)],ret=1,cor='ebe2cd',ter=[['past',.3,'d6c9ae'],['arco',1.3],['past',.3,'d6c9ae'],['loja',1.2,'3a6aa8'],['past',.3,'d6c9ae'],['arco',1.3],['past',.3,'d6c9ae']],viga=['f4eedf',.8],**{'and':[J_(ate=3,t='varanda',b=5,pad=[1,0,1,0,1],par='ded2b8',j=18,cor='c9c4b4',rasa=1),J_(t='jan',j=18,cor='c9c4b4',b=6,w=.5,ac=1)]},lat=J_(t='jan',j=16,b=5,w=.5),topo='cornija'),
+ dict(n='LM prédio vermelho e branco',rua=LM,m=[(938,-383)],ret=1,cor='efe9dc',ter=[['loja',1,'2f5fa8'],['loja',1,'8a7a52'],['loja',1,'c0392b']],**{'and':[J_(t='corrida',j=16,peit='c25a42',b=5,ac=1,fins=['c25a42',.5,5])]},lat=J_(t='jan',j=16,b=5,w=.5,ac=1)),
+ dict(n='LM loja baixa vermelha',rua=LM,m=[(962,-389)],ret=1,l=1,cor='d2333a',ter=[['loja',1,'e0444a'],['loja',1.2,'e0444a'],['loja',1,'e0444a']],**{'and':[]},lat=J_(t='liso')),
+ dict(n='LM 20 prédio creme',rua=LM,m=[(832,-502),(832,-503)],ret=1,cor='efe7d6',ter=[['loja',1,'8a5a34'],['loja',1,'3f6fb5'],['madeira',1,'3a5a78'],['loja',1,'3f8f6f']],**{'and':[J_(t='jan',j=16,b=6,w=.62,ac=1,bico=1)]},lat=J_(t='jan',j=16,b=4,w=.55,ac=1)),
+ dict(n='LM prédio das linhas de barro',rua=LM,m=[(850,-508),(852,-505)],ret=1,cor='efe4d0',ter=[['loja',1,'2f6f62','2f7f72'],['loja',1.3,'2f6f62','2f7f72']],**{'and':[J_(t='jan',j=18,cor='b9b6ae',b=5,w=.72,ac=1,fx='c9875a')]},lat=J_(t='jan',j=16,b=4,w=.6,fx='c9875a')),
+ dict(n='LM prédio da esquina verde-oliva',rua='Rua Bento Lisboa',m=[(792,-489),(793,-485)],ret=1,cor='d3c8b0',ter=[['loja',1,'b5342e'],['past',.2,'6f7a4a'],['loja',1,'3f6b3a'],['past',.2,'6f7a4a'],['loja',1,'b5342e'],['past',.2,'6f7a4a'],['loja',1,'2b2826']],viga=['7b8656',.7],**{'and':[J_(t='corrida',j=16,peit='d3c8b0',b=8,ac=1,fins=['7b8656',.35,8])]},lat=J_(t='corrida',j=16,peit='d3c8b0',b=4,ac=1)),
+ dict(n='LM torre de vidro do Catete',rua='Rua do Catete',m=[(1042,-440),(1039,-441),(1040,-441)],ret=1,cor='c4c0b4',ter=[['loja',1,'c0392b'],['loja',1,'e0a33e'],['vidro',1.4],['loja',1,'2f5fb5'],['loja',1,'3f8f6f']],viga=['8f8b80',1.4],**{'and':[J_(t='corrida',j=17,peit='cfcabd',b=9,h=.56,ac=1)]},lat=J_(t='corrida',j=17,peit='cfcabd',b=4)),
+]
 # blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
 for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
@@ -199,6 +211,20 @@ def aplicar(J,e):
         u,v=loc(x,z); return not((math.hypot(u,v)<11.5) or (11<u<37 and abs(v)<9.8) or (-39<u<-12 and abs(v)<8.6) or (abs(u)<47 and abs(v)<2.6))
     J['arv']=[a for a in J['arv'] if livre(a[0]/2,a[1]/2)]
     for u,v,t,k in((-34,-13.5,26,'f'),(-22,13.6,25,'g'),(-12,-14.2,24,'g'),(-30,14,22,'g'),(17,-13.8,23,'g'),(27,-14,25,'g'),(22,13.8,22,'g'),(33,13.6,21,'g'),(14,14.4,20,'y')): J['arv'].append([round((695+.8767*u+.481*v)*2),round((-43.5-.481*u+.8767*v)*2),t,k])
+    # ---- Largo do Machado: colégio de granito e tijolo em três corpos, praça aberta no meio e as palmeiras imperiais ----
+    E0=(871,-488); ET=(.928,-.371); EN=(.371,.928); eq=lambda u0,u1,d0,d1:[(E0[0]+ET[0]*u-EN[0]*d,E0[1]+ET[1]*u-EN[1]*d) for u,d in((u0,d0),(u1,d0),(u1,d1),(u0,d1))]
+    esc=[i for i,g in enumerate(C) if g is not None and P[i][3]>0 and i not in fora and any(math.hypot(g.centroid.x-a,g.centroid.y-b)<2 for a,b in((881,-528),(888,-512)))]
+    if esc:
+        rest=unary_union([C[i].buffer(.3) for i in esc]).buffer(-.3); fora|=set(esc)
+        for nm,q,nb in(('LM escola ala oeste',eq(0,11,0,20),2),('LM escola centro',eq(11,37.5,8.5,20),7),('LM escola ala leste',eq(37.5,48.5,-.5,20),2)):
+            G.append(Polygon(q)); rest=rest.difference(Polygon(q).buffer(.5))
+            fc=dict(n=nm,cor='c4625c',base2=['b7ad9c',12.6],viga=['cfc5b2',.5],ter=[['jan',1,20]]*nb,topo='cornija',lat=J_(t='jan',j=19,cor='f4eedd',b=4,w=.36,h=.6),fx=round((q[0][0]+q[1][0])/2,1),fz=round((q[0][1]+q[1][1])/2,1),nx=EN[0],nz=EN[1],g=.5); fc['and']=[J_(t='jan',j=19,cor='f4eedd',b=nb,w=.4,h=.62,mold='c9bfae')]
+            novos.append([0,2,e(q),120,0,P[esc[0]][5],0xc4625c,len(fichas)]); fichas.append(fc)
+        for g in getattr(rest.buffer(-.8,join_style=2).buffer(.8,join_style=2),'geoms',[rest]):
+            if g.area>30 and g.geom_type=='Polygon': novos.append([10,3,e(list(g.simplify(.8).exterior.coords)[:-1]),118,0,P[esc[0]][5],0xc4625c])
+    J['arv']=[a for a in J['arv'] if not((a[0]/2-887)**2+(a[1]/2+436.5)**2<13.5**2 or (895<a[0]/2<950 and -464<a[1]/2<-417) or (782<a[0]/2<806 and -412<a[1]/2<-383) or (880<a[0]/2<912 and -510<a[1]/2<-487) or (948<a[0]/2<960 and -448<a[1]/2<-426) or (a[3]=='m' and 806<a[0]/2<1000 and -505<a[1]/2<-395))]
+    J['arv']+=[[round(x*2),round(z*2),t,'c'] for x,z,t in((838,-447.5,44),(845.5,-450.5,46),(853,-453.5,45),(860.5,-456.5,47),(868,-459.5,45),(875.5,-462.5,46),(883,-465.5,44),(858,-404,43),(866,-401,44))]
+    J['arv']+=[[round(x*2),round(z*2),t,'g'] for x,z,t in((846,-436,22),(838,-428,23),(852,-414,22),(905,-481,23),(925,-484,24),(945,-489,23),(965,-470,24),(975,-455,22),(965,-487,23),(985,-480,22),(934,-470,21),(958,-458,20))]
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
