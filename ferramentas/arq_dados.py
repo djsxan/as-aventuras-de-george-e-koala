@@ -95,6 +95,8 @@ def aplicar(J,e):
             cs=((q.x-mx)*nx+(q.y-mz)*nz)/max(d,.1)
             sc=d-cs*14-min(L,16)*.3
             if best is None or sc<best[0]: best=(sc,mx,mz,d,nx,nz)
+        if f['n'].startswith('Liceu 740'):   # o muro de pedra termina antes, deixando o recuo do canteiro ao lado do portão
+            vq=list(g.exterior.coords)[:-1]; g=Polygon([(q[0]-.9*.9604,q[1]+.9*.2788) if (q[0]+528)*.9572-(q[1]+423.5)*.2895>-2 else q for q in vq]); pts=list(g.exterior.coords)[:-1]; 
         fic={k:v for k,v in f.items() if k not in('m','ret')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
         n=[b[0] if b[0] in(5,6) else 0,max(1,round(h/10/3.05)),e(pts),h,1 if f.get('topo') in('telha','beiral') else 0,b[5],int(f['cor'],16),len(fichas)]
         if f.get('l'): n[1]=f['l']
