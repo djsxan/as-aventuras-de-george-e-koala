@@ -1,0 +1,14 @@
+# cores vistas no Street View, rodada por rodada: x,z do centro no jogo, cor, estilo opcional (5 casa, 10 palacete)
+# rodada 2: Alfredo Modrach, Tavares Bastos / Campo Belo, General Mariante
+-389,-266,e89a4e
+-389,-264,e89a4e
+-406,-268,e89a4e
+-445,-632,d9cfb4
+-438,-644,dcdcdc
+-349,-342,e8e6e0
+-318,-300,eeeeea
+-261,-309,f0eeea
+-262,-309,f0eeea
+-367,-655,eceae6
+-356,-665,d9d0bc
+-346,-619,e2e2de

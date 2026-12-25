@@ -250,6 +250,12 @@ FACH=[(-490,-446,0xc8b494),(-446,-456,0x86b392),(-444,-410,0xe58a3c),(-437,-408,
  (111,-92,0xe6e6e2),(81,-172,0xe2dccb),(410,-189,0xa8d6c6),(425,-198,0xe6d9bc),(397,-253,0xe4d8bc,10),(548,-248,0xe8e4d6),(504,-284,0x2f55a8,5),(511,-291,0xb9b9b6),(663,-226,0xe4e2dc),(633,-335,0xe6d8cc),(642,-355,0xe8e8e4),(649,-337,0xe8e8e4),
  # casas em volta de casa (Pereira da Silva, João Coqueiro, Alfredo Modrach, Tavares Bastos)
  (-476,-395,0xe2b84e,5),(-416,-482,0xd9a83c),(-420,-391,0xb8b2a6),(-424,-410,0xe6e4de),(-391,-411,0xe6dcc0),(-423,-562,0xd9705c),(-301,-477,0xe08a78,5)]
+import os
+_fx=AQUI+'dados/fach.txt'   # mais cores vistas na rua: uma por linha, "x,z,cor[,estilo]"
+if os.path.exists(_fx):
+    for l in open(_fx):
+        l=l.split('#')[0].strip()
+        if l: p=l.split(','); FACH.append((float(p[0]),float(p[1]),int(p[2],16))+((int(p[3]),) if len(p)>3 else ()))
 VISTO={}
 for fx,fz,fc,*fs in FACH:
     hit=[i for i,o in enumerate(out) if math.hypot(o[0].centroid.x-fx,o[0].centroid.y-fz)<4]
