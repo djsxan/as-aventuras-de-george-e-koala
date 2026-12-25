@@ -258,7 +258,7 @@ rdm=np.zeros_like(green)
 for r in street: cv2.polylines(rdm,[pt(list(r['ls'].coords))],False,1,max(1,int(round((r['w']+7.4)/R))))
 green=(green&(1-(rdm&(1-osmg)))).astype(np.uint8); g2=cv2.GaussianBlur(cv2.medianBlur(green,3).astype(np.float32),(0,0),.9); p2=cv2.GaussianBlur(plaza.astype(np.float32),(0,0),1.0); s2=cv2.GaussianBlur(np.maximum(sand,water).astype(np.float32),(0,0),1.4)
 cv2.imwrite(OUT+'bairro-chao.png',(np.round(np.dstack([s2,p2,g2])*8)*31.875).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,9])   # BGR -> R=verde G=praça B=areia
-cv2.imwrite(OUT+'mar.png',water*255)
+
 # mapinha
 S=.42; mm=np.full((int((Z1-Z0)*S),int((X1-X0)*S),3),(226,236,240),np.uint8); q=lambda c: np.array([[(x-X0)*S*8,(z-Z0)*S*8] for x,z in c]).round().astype(np.int32)
 rs=lambda a: cv2.resize(a,(mm.shape[1],mm.shape[0]),interpolation=cv2.INTER_AREA)>0
