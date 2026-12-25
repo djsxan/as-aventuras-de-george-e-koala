@@ -214,3 +214,35 @@
 -535,313,4a525a
 651,806,6fa8bc
 676,781,d9c8a8
+# rodada 15: Rua Pereira da Silva, os que faltavam (sem imagem segura: -173,-499; -68,-345; -69,-345; -129,-508; -607,-484)
+65,-211,d8cfc0
+-92,-379,cfccc4
+-165,-523,dfe0d8
+-167,-498,e6e4dc,5
+42,-251,d9cdb8
+46,-253,d9cdb8
+-264,-440,e4e6dc,5
+-276,-432,c77a62,5
+-276,-430,c77a62,5
+22,-291,d4c3a0
+-91,-402,e0d2ae,10
+-139,-502,d9cfba,5
+-463,-409,e9e9e4,5
+-464,-404,e9e9e4,5
+-33,-384,e4e8e8,5
+-437,-415,d4d6d0
+-119,-509,6b6058
+# rodada 16: Marquês de Abrantes, Coelho Neto, Praia de Botafogo, Gago Coutinho, Senador Corrêa, Pinheiro Machado, Marquês de Pinedo, Ferreira Viana, Rui Barbosa
+1052,410,d6dade
+472,180,e8e8e4
+808,834,b9bfc2
+657,-458,e8e6e2
+650,-434,e4dece
+723,143,dcdcd2
+296,122,d9aaa0
+274,94,e6e4dc
+1023,-20,d6dcd8
+1017,-2,d9a890
+413,481,d8c8a4
+1412,-823,dcdad2
+1705,754,b9ad98
