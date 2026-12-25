@@ -75,7 +75,7 @@ for a in A:
 for nm in('Praça São Salvador','Largo do Machado','Praça do Choro','Praça José de Alencar'):
     for a in A:
         if a['n']==nm and 'park' in a['k']: cv2.fillPoly(plaza,[pt([u(p) for p in a['p']])],1)
-cv2.fillPoly(plaza,[pt([(-452,256),(-424,257),(-417,284),(-409,300),(-428,309),(-446,302),(-456,290)])],1)   # pracinha da Rua Alice, pela foto aérea
+cv2.fillPoly(plaza,[pt([(-449,260),(-441,264),(-414,299.5),(-411,309),(-428,306.5),(-446,302),(-456,292),(-454,268)])],1)   # pracinha da Rua Alice, pela foto aérea
 gx,gz=np.meshgrid(np.arange(rw)*R+X0,np.arange(rh)*R+Z0)
 dsea=ndi.distance_transform_edt(1-water)*R
 sand=((dsea>0)&(dsea<105)&(gx>1500)&(gz>-1480)&(gz<150)&(green==0)&(gx>1560-0.32*(gz+300).clip(-900,0))).astype(np.uint8)

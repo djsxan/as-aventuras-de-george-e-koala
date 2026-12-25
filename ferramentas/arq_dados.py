@@ -122,7 +122,7 @@ FICHAS+=[
 AL='Rua Sebastião de Lacerda'
 FICHAS+=[
  dict(n='AL prédio creme das lojas',rua='Rua das Laranjeiras',m=[(-401,248),(-402,247)],ret=1,cor='efe6d0',ter=[['loja',1,'2f7a4a','2f7a4a'],['loja',1,'c0392b'],['porta',.7,'4a4038'],['loja',1,'e9e4d6']],**{'and':[J_(t='jan',j=16,b=6,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
- dict(n='AL prédio bege atrás do muro',rua=AL,m=[(-408,272)],ret=1,cor='e9dfc6',ter=[['liso',1]],**{'and':[J_(t='jan',j=16,b=5,w=.5,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
+ dict(n='AL prédio bege atrás do muro',rua=AL,m=[(-408,272)],cor='e9dfc6',ter=[['liso',1]],**{'and':[J_(t='jan',j=16,b=5,w=.5,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
  dict(n='AL prédio bege da esquina',rua=AL,m=[(-392,292),(-393,293)],ret=1,cor='efe8d8',ter=[['garagem',1],['porta',.8,'5a4632'],['liso',1]],**{'and':[J_(t='jan',j=16,b=5,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
  dict(n='AL farmácia da esquina',rua=AL,m=[(-451,317)],ret=1,cor='efe6d2',ter=[['madeira',.7,'2f55a4'],['loja',1.6,'f4f2ee','c8322c']],**{'and':[J_(t='jan',j=20,b=4,w=.5,ac=1)]},lat=J_(t='jan',j=20,b=3,w=.5),topo='telha'),
  dict(n='AL sobrado creme de sacadas',rua=AL,l=2,m=[(-435,321),(-434,321)],ret=1,cor='ece4d0',ter=[['jan',1,20],['porta',.7,'5a4632'],['jan',1,20]],**{'and':[J_(t='jan',j=19,cor='e9e4d6',b=3,w=.5,h=.7)]},lat=J_(t='jan',j=16,b=2,w=.4),topo='cornija',mur=J_(o=1.8,h=1.7,cor='8f8a80')),
@@ -245,9 +245,14 @@ def aplicar(J,e):
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((821.5,-444,27,'f'),(833,-445,26,'g'),(842,-441,25,'g'),(827,-434,25,'g'),(838,-433,24,'g'),(852,-452,25,'g'),(876,-459,28,'f'),(892,-460,26,'g'),(899,-470,27,'g'),(899,-478,25,'g'),(885,-468,25,'g'),(920,-479,28,'f'),(919,-463,26,'g'),(932,-471,26,'g'),(934,-484,25,'g'),(946,-474,28,'f'),(947,-462,25,'g'),(961,-482,27,'g'),(961,-467,28,'f'),(966,-453,28,'f'),(971,-439,25,'g'),(980,-476,27,'g'),(992,-469,26,'g'),(990,-456,25,'g'),(991,-439,24,'g'),(974,-489,26,'g'),(991,-485,26,'g'),(951,-491,25,'g'),
       (829,-394,25,'g'),(839,-397,27,'f'),(851,-399,26,'g'),(863,-403,28,'f'),(862,-413,25,'g'),(884,-413,27,'g'),(880,-402,26,'g'),(894,-411,26,'g'),(917,-421,30,'f'), (797,-383,30,'f'),(783,-428,29,'f'),(772,-432,25,'g'),(776,-376,24,'g'))]
     for x,z,g_ in((808.5,-419.5,192),(810.5,-414,192),(812.5,-408.5,192),(792.5,-414.5,35),(797.5,-400.5,35)): J['carros'].append([round(x*10),round(z*10),g_])
-    # ---- pracinha da Rua Alice: árvores do cercadinho e palmeiras ----
-    J['arv']=[a for a in J['arv'] if not(-452<a[0]/2<-408 and 256<a[1]/2<303)]
-    J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-440,275,22,'g'),(-433.5,277,25,'f'),(-430.5,285.5,22,'g'),(-438,292.5,23,'g'),(-443,284,21,'g'),(-436,285,30,'c'),(-441.5,268,28,'c'),(-420.5,293,19,'g'))]
+    # ---- pracinha da Rua Alice (Largo Maria Portugal): o prédio da lanchonete vai até a linha do muro grafitado, medida pelas fotos de dentro da praça ----
+    q=[(-441,265),(-414,300),(-407,297),(-411,285),(-416.5,279),(-420.5,264),(-422,247.5),(-427,247)]; viz=[i for i,g in enumerate(C) if g is not None and P[i][3]>0 and math.hypot(g.centroid.x+401,g.centroid.y-248)<3]
+    fc=dict(n='AL prédio da lanchonete, empena do mural',cor='efe6d0',ter=[['loja',1,'2f7a4a','2f7a4a'],['porta',.6,'4a4038'],['loja',1,'2f7a4a','2f7a4a']],lat=J_(t='liso'),fx=-434,fz=256,nx=-.789,nz=-.614,g=.5); fc['and']=[J_(t='jan',j=16,b=4,w=.55,ac=1)]
+    novos.append([0,9,e(q),270,0,P[viz[0]][5] if viz else 0,0xefe6d0,len(fichas)]); fichas.append(fc)
+    AW=lambda a,b:(-441+.611*a-.792*b,265+.792*a+.611*b)
+    J['arv']=[a for a in J['arv'] if not(-456<a[0]/2<-406 and 256<a[1]/2<306 and a[1]/2<311+(a[0]/2+414)*.3)]
+    J['arv']+=[[round(AW(a,b)[0]*2),round(AW(a,b)[1]*2),t,k] for a,b,t,k in((18.1,3.2,22,'g'),(22.6,5.6,21,'g'),(37.5,5.2,22,'g'),(30,7,20,'g'),(9.5,16.2,21,'g'),(13,14.6,24,'f'),(15.8,16.2,30,'c'),(18.6,15.2,27,'c'),(23.2,15.4,26,'f'),(26.5,14.6,22,'g'),(31,13.2,21,'g'))]
+    J['lugares']['alice']=[round(AW(4.5,9)[0],1),round(AW(4.5,9)[1],1)]
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
