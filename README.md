@@ -53,7 +53,12 @@ O portal da sala agora leva para **Laranjeiras**, montada com o mapa de verdade 
 - **Mapinha:** no canto da tela, mostra onde cada jogador está.
 - Os prédios na frente da câmera se abrem para não tampar as pelúcias.
 
-As ruas, os contornos dos prédios, as praças e boa parte das árvores são os de verdade: **© colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright)**, dados sob a licença ODbL (o `bairro.json` e os arquivos em `ferramentas/dados` seguem a mesma licença). O relevo vem do SRTM (NASA). Onde o mapa não tem o prédio desenhado, o jogo inventa um. As alturas que o mapa não informa também são estimadas.
+De onde vêm os dados:
+
+- **Ruas e praças:** © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença ODbL.
+- **Prédios, relevo e foto aérea:** Prefeitura do Rio / Instituto Pereira Passos, [DATA.RIO](https://www.data.rio). São o contorno e a altura medidos de cada construção (2019), o terreno medido a laser (2019) e a foto aérea de 2024 (CC BY 4.0), de onde saem a cor dos telhados, o verde e as árvores.
+
+Nenhum prédio é inventado. As fachadas (cor da parede, janelas, varandas, lojas) ainda são genéricas, porque esses dados só mostram o prédio de cima.
 
 **Escalas:** 1 metro vale 1,15 unidade nas distâncias e uns 1,8 nas coisas (andares, carros, pessoas). Uma pelúcia tem 1,5.
 
