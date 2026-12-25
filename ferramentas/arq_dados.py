@@ -326,6 +326,22 @@ def aplicar(J,e):
         q=und(l)
         if any(math.hypot(x+538.8,z+419.8)<1 for x,z in q): J['postes'][k]=e([pr(x,-5.75) if math.hypot(x+538.8,z+419.8)<1 else (x,z) for x,z in q])
     J['ruas'].append([1,6.0,-1,'footway',0,0,e([(-524.6,-428),(-528,-440),(-533,-456)])])
+    # ---- Aterro e Praia do Flamengo: saem as casinhas genéricas da areia, o teatro e a estação (viram modelos próprios); palmeiral no gramado ----
+    for i,g in enumerate(C):
+        if g is None: continue
+        cx,cz=g.centroid.x,g.centroid.y
+        if (1640<cx<1760 and -300<cz<160 and g.area<35) or math.hypot(cx-1598.5,cz-119.9)<3 or math.hypot(cx-1655.6,cz+67.2)<3 or math.hypot(cx-1659.4,cz+24.5)<3: fora.add(i)
+    AT_l=[LineString(und(r[6])) for r in J['ruas'] if r[3] in('footway','cycleway') and len(und(r[6]))>1]
+    AT_l=[l for l in AT_l if l.distance(Point(1650,-150))<420]
+    AT_cal=[l for l in AT_l if l.length>1500]
+    AT_x=[Polygon([(1611,134.2),(1600.5,101),(1586,105.6),(1596.5,138.8)]).buffer(4),Polygon([(1528.4,-146.6),(1532.4,-95.6),(1578.6,-98.6),(1574.6,-149.4)]).buffer(1.5),LineString([(1450,-219.8),(1574,-192.6)]).buffer(5.5),Polygon([(1629.5,-100),(1667,-98),(1681,-4),(1647.5,-1)]).exterior.buffer(1.6),LineString([(1637.2,-97),(1652,-9)]).buffer(5.5),Polygon([(1646,-82),(1666,-82),(1666,-49),(1650,-49)]).buffer(1),Polygon([(1680,-93),(1724,-93),(1724,-70),(1680,-70)])]+[l.buffer(6 if l.length>1500 else 3.2) for l in AT_cal]
+    J['arv']=[a for a in J['arv'] if not(1420<a[0]/2<1760 and any(k.contains(Point(a[0]/2,a[1]/2)) for k in AT_x))]
+    import random as _rd
+    _r=_rd.Random(65); n=0
+    while n<34:
+        x=1606+_r.random()*50; z=-330+_r.random()*250; p=Point(x,z)
+        if any(l.distance(p)<4.5 for l in AT_l) or any(k.distance(p)<3 for k in AT_x) or any(math.hypot(a[0]/2-x,a[1]/2-z)<6 for a in J['arv']): continue
+        J['arv'].append([round(x*2),round(z*2),18+int(_r.random()*9),'c']); n+=1
     J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos; J['arq']=fichas
     # árvores que cairiam dentro dos prédios redesenhados
     J['arv']=[a for a in J['arv'] if not any(k.buffer(.8).contains(Point(a[0]/2,a[1]/2)) for k in G)]
