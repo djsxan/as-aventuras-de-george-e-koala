@@ -12,3 +12,16 @@
 -367,-655,eceae6
 -356,-665,d9d0bc
 -346,-619,e2e2de
+# rodada 3: General Mariante, Pereira da Silva (trecho baixo)
+-289,-614,d9b24e
+-199,-502,e8e4d8
+-211,-651,e9d9b0
+-168,-598,e8e2d0
+-87,-509,e6e2d8
+-6,-601,dfe3e6
+# rodada 4: Umari, Pereira da Silva (trecho baixo), General Mariante
+-4,-350,cfc7b6,5
+15,-303,e9c46a
+60,-562,e6dcc0
+35,-274,e2e0dc
+-12,-219,e8e6e2
