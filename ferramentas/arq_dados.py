@@ -11,11 +11,9 @@ FICHAS=[
    ter=[['ripa',3,'e9e6dc'],['past',1,'f4f2ec'],['ripa',1.5,'d9d6cc'],['past',1.4,'f4f2ec'],['vao',4.6],['past',1.2,'f4f2ec'],['jan',1.6,23,'8d8d88'],['past',1.2,'f4f2ec']],
    **{'and':[dict(ate=2,t='terraco',cor='3f8a5c'),dict(t='corrida',j=17,peit='3f8a5c',b=8,ac=1)]},lat=dict(t='jan',j=16,b=3,fx='3f8a5c'),v660=1),
  dict(n='698 torre de faixas marrons',m=[(-492,-445),(-489,-446)],ret=1,cor='f0eee8',
-   pod=dict(d=6,h=6.6,cor='b08a55',ter=[['madeira',3,'7a3a26'],['madeira',3,'7a3a26'],['liso',1],['vao',2.2],['porta',1,'6b2f22'],['jan',2,20]],past=1),
+   pod=dict(d=2.6,h=6.6,cor='b08a55',ter=[['madeira',3,'7a3a26'],['madeira',3,'7a3a26'],['liso',1],['vao',2.2],['porta',1,'6b2f22'],['jan',2,20]],past=1),
    ter=[['vao',1],['vao',1]],**{'and':[dict(t='corrida',j=17,peit='f4f2ee',b=5,fins=['8d7568',1.5,5],ac=1)]},lat=dict(t='jan',j=16,b=2)),
- dict(n='Liceu 740 casarão',m=[(-546,-452)],cor='eda55c',ret=1,emb='pedra',sobe=2.2,
-   ter=[['fran',1,'1f7a5c'],['fran',1,'1f7a5c'],['fran',1,'1f7a5c'],['gradil',1.2,'2c7a62'],['fran',1,'1f7a5c'],['fran',1,'1f7a5c']],
-   **{'and':[dict(t='jan',j=18,cor='3f8f86',b=6,w=.42)]},lat=dict(t='jan',j=18,cor='3f8f86',b=4),topo='beiral',molde='b8ab95'),
+ dict(n='Liceu 740 casarão',m=[(-546,-452)],cor='eda55c',ret=1,emb='pedra',sobe=2.3,c740=1,l=2,ter=[['liso',1]],**{'and':[dict(t='liso')]},lat=dict(t='jan',j=18,cor='4a8799',b=5,w=.42),topo='beiral',molde='b3aba0'),
  dict(n='655 casa mostarda',m=[(-476,-395)],ret=1,cor='e3b653',ter=[['jan',1.4,'azul'],['jan',1.4,'azul'],['liso',.3],['ripa',1.2,'8a5a34']],
    **{'and':[dict(t='jan',j=20,cor='2f5b8c',b=3,w=.36,mold='2f5b8c')]},lat=dict(t='jan',j=20,b=2),topo='frontao',emb='d9aa48'),
  dict(n='643 casa branca e verde',m=[(-463,-409),(-464,-404)],ret=1,cor='f2f1ec',base2=['3f7350',1.7],
@@ -99,6 +97,7 @@ def aplicar(J,e):
             if best is None or sc<best[0]: best=(sc,mx,mz,d,nx,nz)
         fic={k:v for k,v in f.items() if k not in('m','ret')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
         n=[b[0] if b[0] in(5,6) else 0,max(1,round(h/10/3.05)),e(pts),h,1 if f.get('topo') in('telha','beiral') else 0,b[5],int(f['cor'],16),len(fichas)]
+        if f.get('l'): n[1]=f['l']
         if f.get('topo') in('telha','beiral'): n[0]=5
         novos.append(n); fichas.append(fic); fora|=set(ids)
     # contornos pequenos que sobram dentro dos novos retângulos (casa de máquinas, puxadinhos) saem
@@ -143,6 +142,14 @@ def aplicar(J,e):
         for c in ([(F0[0]-T[0]*6+N[0]*2.2,F0[1]-T[1]*6+N[1]*2.2),(F0[0]+T[0]*25+N[0]*2.2,F0[1]+T[1]*25+N[1]*2.2)],[(-430,-441.5),(-422.5,-444.5),(-424,-452)]): J['ruas'].append([1,8.0 if len(c)==2 else 6.5,-1,'footway',0,0,e(c)])
         J['liceu']=[round(F0[0]+T[0]*11.4,2),round(F0[1]+T[1]*11.4,2),N[0],N[1]]
     J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1013,-848,27,'g'],[-1049,-862,15,'g']]
+    # ---- em frente ao Liceu: a mata do outro lado da rua, três carros no meio-fio e o pátio atrás do portão verde ----
+    dR=(.989,-.1465); sR=(.1465,.989); R0=(-514.6,-418.0); pr=lambda x,o:(R0[0]+(x-R0[0])+sR[0]*o,R0[1]+(x-R0[0])*dR[1]/dR[0]+sR[1]*o)
+    J['arv']=[a for a in J['arv'] if not(-590<a[0]/2<-490 and a[3]=='g' and 4<(a[1]/2-pr(a[0]/2,0)[1])<9)]
+    for k in range(30):
+        x=-586+k*3.2; o=10.2+((k*7)%5)*1.7; p=pr(x,o); J['arv'].append([round(p[0]*2),round(p[1]*2),11+(k*5)%6,'g'])
+    for x,o,t in((-548,10,30),(-527,9.6,31),(-501,9.8,29)): p=pr(x,o); J['arv'].append([round(p[0]*2),round(p[1]*2),t,'g'])
+    for x in(-560,-534.5,-497): p=pr(x,3.55); J['carros'].append([round(p[0]*10),round(p[1]*10),172])
+    J['ruas'].append([1,6.0,-1,'footway',0,0,e([(-524.6,-428),(-528,-440),(-533,-456)])])
     J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos; J['arq']=fichas
     # árvores que cairiam dentro dos prédios redesenhados
     J['arv']=[a for a in J['arv'] if not any(k.buffer(.8).contains(Point(a[0]/2,a[1]/2)) for k in G)]
