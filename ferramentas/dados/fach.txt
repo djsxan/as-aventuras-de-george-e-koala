@@ -150,3 +150,33 @@
 1427,479,e2dccb
 1330,-312,e2d8c0
 345,405,e2dac4
+# rodada 11: Marquês de Abrantes, Rua do Pinheiro, Praia do Flamengo, Dois de Dezembro, Ferreira Viana, Catete, Russel
+1086,-197,9fb4c4
+1160,-506,dfe1e1
+1361,-699,e6dcc6
+1405,-714,e2e4e2
+1271,-504,eeeeea
+1350,-853,e6b8a8,10
+1351,-855,e6b8a8,10
+945,462,e8e8e6
+947,451,e2cfa0
+969,652,e6c8c0
+974,665,cfe0c8
+964,679,a9bfe0
+1431,-863,6e6a66,10
+1042,-440,b4b0a6
+1540,-1286,3f4a55
+1549,-1337,d9c9a4,10
+# rodada 12: Cosme Velho, Luiz Cantanhede, São Salvador, General Glicério, Praia do Flamengo, Travessa dos Tamoios, Ortiz Monteiro, Senador Vergueiro
+-1231,793,dfe1df
+-1264,813,e8e6e0,5
+-555,912,e6e4dc
+-554,914,e6e4dc
+563,65,eeeeea
+-610,878,e8e8e6
+1453,-980,dcdedc
+1130,17,e9e2cf
+-686,1086,eeeeec
+-687,1085,eeeeec
+1072,628,bfe0cc
+1189,-130,b9b9b4
