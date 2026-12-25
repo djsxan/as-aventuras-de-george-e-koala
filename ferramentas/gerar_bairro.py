@@ -295,5 +295,6 @@ rs=lambda a: cv2.resize(a,(mm.shape[1],mm.shape[0]),interpolation=cv2.INTER_AREA
 mm[rs(green)]=(166,222,178); mm[rs(veg)]=(166,222,178); mm[rs(((dens>.6)&(can>0)).astype(np.uint8))]=(140,200,150); mm[rs(sand)]=(170,226,246); mm[rs(water)]=(226,190,120); mm[rs(plaza)]=(190,215,235)
 for p,l,s,*_ in out: cv2.fillPoly(mm,[q(p.exterior.coords)],(206,214,222) if s not in(8,9) else (150,180,225),cv2.LINE_AA,3)
 for r in sorted(car,key=lambda r:r['w']): cv2.polylines(mm,[q(r['ls'].coords)],False,(255,255,255) if r['w']<13 else (130,205,255),max(1,int(r['w']*S)),cv2.LINE_AA,3)
+[cv2.polylines(mm,[q(c_)],False,(130,205,255),int(w_*S),cv2.LINE_AA,3) for w_,c_ in((25,[(792.5,-446),(797,-433),(803.5,-416),(810,-398)]),(17,[(810,-398),(816,-386),(816,-373)]))]   # avenida entre o Largo e a igreja
 o_=np.ones(mm.shape[:2],np.uint8); cv2.fillPoly(o_,[q(POLY.exterior.coords)],0,shift=3); f=(o_>0); mm[f]=(mm[f]*.45+np.array([216,214,206])*.55).astype(np.uint8)
 cv2.polylines(mm,[q(POLY.exterior.coords)],True,(96,120,150),4,cv2.LINE_AA,3); cv2.imwrite(OUT+'bairro-mapa.png',mm); print(mm.shape)
