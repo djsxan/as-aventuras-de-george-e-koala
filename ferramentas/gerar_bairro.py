@@ -241,7 +241,11 @@ names=sorted({r['n'] for r in roads if r['n']}); ni={n:i for i,n in enumerate(na
 # cor da parede vista da rua, prédio por prédio (x, z do centro no jogo, cor). Observada a olho; vai crescendo.
 FACH=[(-490,-446,0xc8b494),(-446,-456,0x86b392),(-444,-410,0xe58a3c),(-437,-408,0xcfc9bb),(-452,-403,0xd8c9a8),(-535,-487,0xe9a04e),(-546,-452,0xe9a04e,5),(-382,-455,0xb5452f),(-383,-454,0xb5452f),(-374,-412,0x5aa7a0),(-360,-421,0xe8dcc0),(-346,-471,0xe6e4de),(-345,-471,0xe6e4de),(-332,-427,0xe9dfc4),(-318,-424,0xd9cdb0),(-237,-435,0xe2d8c4),(-236,-433,0xe2d8c4),(-251,-438,0xe6e3dc),(-154,-439,0xece8dc),(-108,-366,0xcfcdc6),(-69,-366,0xdcdad2),(-67,-367,0xdcdad2),(-67,-327,0xd0cdc6),(-66,-327,0xd0cdc6),(1,-338,0xd9cdb8),(7,-325,0xd9cdb8),(12,-316,0xe8e4da),
  # Rua General Glicério
- (-606,619,0xe9e5da),(-606,636,0xeeebe2),(-613,636,0xeeebe2),(-611,649,0xd9cdb6),(-614,707,0xe2907c),(-612,707,0xe2907c),(-612,724,0xddd3bf),(-615,741,0xe8e2d4),(-613,738,0xe8e2d4),(-619,762,0xe8e2d2),(-612,804,0xeeeef0),(-670,813,0xdcdcd8),(-670,817,0xdcdcd8),(-612,826,0xd8d0c0),(-592,831,0xe4e6e2),(-591,829,0xe4e6e2)]
+ (-606,619,0xe9e5da),(-606,636,0xeeebe2),(-613,636,0xeeebe2),(-611,649,0xd9cdb6),(-614,707,0xe2907c),(-612,707,0xe2907c),(-612,724,0xddd3bf),(-615,741,0xe8e2d4),(-613,738,0xe8e2d4),(-619,762,0xe8e2d2),(-612,804,0xeeeef0),(-670,813,0xdcdcd8),(-670,817,0xdcdcd8),(-612,826,0xd8d0c0),(-592,831,0xe4e6e2),(-591,829,0xe4e6e2),
+ # Largo do Machado
+ (876,-361,0xe0d6c0),(878,-360,0xe0d6c0),(914,-372,0xe0d6c0),(938,-383,0xe8e2d2),(881,-528,0xdba59c,10),(888,-512,0xdba59c,10),(850,-508,0xe6dcc8),(832,-502,0xe4dccc),(792,-489,0xe9e4d8),
+ # Praça São Salvador
+ (678,22,0xeadad6),(678,24,0xeadad6),(665,28,0xe8e6e0),(640,0,0xe9d98a,5),(626,-17,0xe6c4bc,5),(763,-96,0xb5433c),(782,-94,0xb5433c),(762,-81,0xb5433c),(770,-70,0xb5433c),(774,3,0xe6dfcf),(774,4,0xe6dfcf),(707,-106,0xa9d3b8,5),(717,-109,0xe6e2d6),(718,-108,0xe6e2d6)]
 VISTO={}
 for fx,fz,fc,*fs in FACH:
     hit=[i for i,o in enumerate(out) if math.hypot(o[0].centroid.x-fx,o[0].centroid.y-fz)<4]
