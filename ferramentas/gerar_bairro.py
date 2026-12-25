@@ -247,7 +247,9 @@ FACH=[(-490,-446,0xc8b494),(-446,-456,0x86b392),(-444,-410,0xe58a3c),(-437,-408,
  # Praça São Salvador
  (678,22,0xeadad6),(678,24,0xeadad6),(665,28,0xe8e6e0),(640,0,0xe9d98a,5),(626,-17,0xe6c4bc,5),(763,-96,0xb5433c),(782,-94,0xb5433c),(762,-81,0xb5433c),(770,-70,0xb5433c),(774,3,0xe6dfcf),(774,4,0xe6dfcf),(707,-106,0xa9d3b8,5),(717,-109,0xe6e2d6),(718,-108,0xe6e2d6),
  # Rua das Laranjeiras, do Largo do Machado até a Pereira da Silva
- (111,-92,0xe6e6e2),(81,-172,0xe2dccb),(410,-189,0xa8d6c6),(425,-198,0xe6d9bc),(397,-253,0xe4d8bc,10),(548,-248,0xe8e4d6),(504,-284,0x2f55a8,5),(511,-291,0xb9b9b6),(663,-226,0xe4e2dc),(633,-335,0xe6d8cc),(642,-355,0xe8e8e4),(649,-337,0xe8e8e4)]
+ (111,-92,0xe6e6e2),(81,-172,0xe2dccb),(410,-189,0xa8d6c6),(425,-198,0xe6d9bc),(397,-253,0xe4d8bc,10),(548,-248,0xe8e4d6),(504,-284,0x2f55a8,5),(511,-291,0xb9b9b6),(663,-226,0xe4e2dc),(633,-335,0xe6d8cc),(642,-355,0xe8e8e4),(649,-337,0xe8e8e4),
+ # casas em volta de casa (Pereira da Silva, João Coqueiro, Alfredo Modrach, Tavares Bastos)
+ (-476,-395,0xe2b84e,5),(-416,-482,0xd9a83c),(-420,-391,0xb8b2a6),(-424,-410,0xe6e4de),(-391,-411,0xe6dcc0),(-423,-562,0xd9705c),(-301,-477,0xe08a78,5)]
 VISTO={}
 for fx,fz,fc,*fs in FACH:
     hit=[i for i,o in enumerate(out) if math.hypot(o[0].centroid.x-fx,o[0].centroid.y-fz)<4]
