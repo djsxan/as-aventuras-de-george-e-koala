@@ -2452,7 +2452,7 @@ const SKYM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
     }` });
 
 const CSPOTS = [], CITY_PORTALS = [], CITY_tmp = { near: [], groups: [], tufts: [] };
-const WALLC = [0xeed6a4, 0xf0c98a, 0xdfe6e6, 0xb9d0dc, 0xe9bfa2, 0xd9c6a2, 0xf4eddd, 0xc7d6b8, 0xe4b48c, 0xd9b9b2, 0xaec4d4, 0xe2cd92].map(c => new THREE.Color(c));
+const WALLC = [0xe9e4d6, 0xeed6a4, 0xdfe6e6, 0xb9d0dc, 0xece8dc, 0xd9c6a2, 0xf4eddd, 0xc7d6b8, 0xe4b48c, 0xd6cfc0, 0xe2d8c4, 0xe8d9a8].map(c => new THREE.Color(c));
 const HOUSEC = [0xf6cf7a, 0xf2a98e, 0x9fcbe0, 0xb8dcae, 0xfaf1e0, 0xe9b27a, 0xd9c2e6, 0xf5c3cf, 0x8fcfc2, 0xf3e08a, 0xe48f7c].map(c => new THREE.Color(c));
 const CARC = [0xf4f4f2, 0xc9ccd0, 0x8d9297, 0x2b2d31, 0xb7322c, 0x2f5fa8, 0xe9e2d2, 0x4a6a55, 0x6a2f3a].map(c => new THREE.Color(c));
 function nearCull(o, r, x, z, rad = 0) { CITY_tmp.near.push({ o, r, x, z, rad }); return o; }
