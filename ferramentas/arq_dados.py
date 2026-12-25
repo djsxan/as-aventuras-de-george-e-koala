@@ -135,6 +135,13 @@ FICHAS+=[
  dict(n='PG edifício Caledônia',rua=PG,m=[(436,-510),(436,-511)],ret=1,cor='f3f0e8',ter=[['vao',1,'f3f0e8']]*6,**{'and':[J_(t='costa',b=12,pad=[1,1,0,1,1,1,0,0,1,1,0,1],cor='a85a44',br='d8b9b2')]},lat=J_(t='liso'),mur=J_(o=2.2,h=.5,cor='b9b2a2',grade=3,gc='2f6b45')),
  dict(n='PG edifício Nova Cintra',rua='Rua Gago Coutinho',m=[(486,-366),(486,-367)],ret=1,cor='f3f0e8',ter=[['vao',1,'f3f0e8'],['vidro',1],['vao',1,'f3f0e8'],['vao',1,'f3f0e8']],**{'and':[J_(t='corrida',j=16,peit='2f6fb0',b=9,ac=1)]},lat=J_(t='costa',b=4,pad=[1,0,1,1],cor='a85a44',br='a9c3dc'),mur=J_(o=2,h=.5,cor='b9b2a2',grade=3,gc='2b2c30')),
 ]
+# ---- Cosme Velho, em volta da estação, fotos de 2024 e 2026 ----
+CV='Rua Cosme Velho'
+FICHAS+=[
+ dict(n='CV palacete amarelo da esquina',rua=CV,m=[(-1498,782)],ret=1,cor='e4c064',viga=['8a6238',.4],ter=[['arco',1],['porta',.7,'6a4a2a'],['arco',1]],**{'and':[J_(t='arco',j=25,cor='f4eedd',b=3,w=.42,mold='8a6238')]},lat=J_(t='arco',j=25,cor='f4eedd',b=3,w=.4,mold='8a6238'),topo='cornija',mur=J_(o=1.6,h=2.4,cor='b9b2a2',grade=1.7,gc='f1efe8')),
+ dict(n='CV casa amarela ao lado',rua='Rua Smith de Vasconcelos',m=[(-1481,787)],ret=1,cor='e9cf7c',ter=[['jan',1,18,'6a4a2a'],['porta',.7,'6a4a2a'],['jan',1,18,'6a4a2a']],**{'and':[J_(t='jan',j=18,cor='6a4a2a',b=3,w=.42,mold='f4eedd')]},lat=J_(t='jan',j=18,cor='6a4a2a',b=2,w=.4),topo='telha',mur=J_(o=1.4,h=2.4,cor='b9b2a2',grade=1.5,gc='f1efe8')),
+ dict(n='CV prédio branco de varandas',rua=CV,m=[(-1372,836),(-1375,835)],ret=1,cor='f1eee6',ter=[['loja',1,'d0322c','e0a33e'],['vidro',1],['loja',1,'2f5fb5']],**{'and':[J_(t='varanda',b=4,pad=[1,0,0,1],par='e4e0d6',j=16,cor='c9c4b4')]},lat=J_(t='jan',j=16,b=4,w=.5,ac=1)),
+]
 # blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
 for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
@@ -278,6 +285,13 @@ def aplicar(J,e):
         q=[p for p in und(l) if math.hypot(p[0]-437,p[1]+346.5)>16]
         if len(q)>1: np_.append(e(q))
     J['postes']=np_
+    # ---- Cosme Velho: a torrinha genérica sai (a estação é feita à mão), árvores grandes da pracinha da estátua ----
+    fora|=set(i for i,g in enumerate(C) if g is not None and math.hypot(g.centroid.x+1449,g.centroid.y-793)<4)
+    EST=Polygon([(-1441,780),(-1456,781),(-1470,860),(-1452,862)]).buffer(2)
+    J['arv']=[a for a in J['arv'] if not(EST.contains(Point(a[0]/2,a[1]/2)) or math.hypot(a[0]/2+1421.5,a[1]/2-796)<5 or math.hypot(a[0]/2+1449,a[1]/2-771)<13)]
+    for x,z,t,k in((-1426,788,27,'f'),(-1414,792,28,'f'),(-1411,806,26,'f'),(-1424,810,25,'g'),(-1430,800,24,'g')):
+        p=Point(x,z)
+        if not(any(s_.distance(p)<6.5 for s_,n_ in ruas) or any(g is not None and g.contains(p) for g in C)): J['arv'].append([round(x*2),round(z*2),t,k])
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
