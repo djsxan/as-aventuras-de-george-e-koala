@@ -1,0 +1,134 @@
+"""Fichas de arquitetura: o que cada prédio tem de verdade, observado da rua (Street View), prédio por prédio.
+m = centros (x,z no jogo) dos contornos que formam o prédio; ret = usa o retângulo (frente limpa).
+ter = térreo da esquerda para a direita [peça, largura, cor]; pod = embasamento avançado; and = andares; lat = laterais; mur = muro na calçada."""
+import math
+from shapely.geometry import Point
+from shapely.geometry import Polygon,LineString,box
+from shapely.ops import unary_union
+W='f3f1ea'
+FICHAS=[
+ dict(n='660 prédio verde',m=[(-446,-456)],ret=1,cor='f1efe8',viga=['3f8a5c',1.1],
+   ter=[['ripa',3,'e9e6dc'],['past',1,'f4f2ec'],['porta',1.6,'8a7a62'],['past',.8,'f4f2ec'],['vao',6],['past',.8,'f4f2ec'],['vao',3]],
+   **{'and':[dict(ate=2,t='terraco',cor='3f8a5c'),dict(t='corrida',j=17,peit='3f8a5c',b=8,ac=1)]},lat=dict(t='jan',j=16,b=3,fx='3f8a5c'),jard=['3f8a5c',1]),
+ dict(n='698 torre de faixas marrons',m=[(-492,-445),(-489,-446)],ret=1,cor='f0eee8',
+   pod=dict(d=6,h=6.6,cor='b08a55',ter=[['madeira',3,'7a3a26'],['madeira',3,'7a3a26'],['liso',1],['vao',2.2],['porta',1,'6b2f22'],['jan',2,20]],past=1),
+   ter=[['vao',1],['vao',1]],**{'and':[dict(t='corrida',j=17,peit='f4f2ee',b=5,fins=['8d7568',1.5,5],ac=1)]},lat=dict(t='jan',j=16,b=2)),
+ dict(n='Liceu 740 casarão',m=[(-546,-452)],cor='eda55c',ret=1,emb='pedra',sobe=2.2,
+   ter=[['fran',1,'1f7a5c'],['fran',1,'1f7a5c'],['fran',1,'1f7a5c'],['gradil',1.2,'2c7a62'],['fran',1,'1f7a5c'],['fran',1,'1f7a5c']],
+   **{'and':[dict(t='jan',j=18,cor='3f8f86',b=6,w=.42)]},lat=dict(t='jan',j=18,cor='3f8f86',b=4),topo='beiral',molde='b8ab95'),
+ dict(n='Liceu bloco de trás',m=[(-535,-487)],cor='eda55c',ter=[],**{'and':[dict(t='corrida',j=16,peit='eda55c',b=0)]},lat=dict(t='corrida',j=16,peit='eda55c',b=0)),
+ dict(n='655 casa mostarda',m=[(-476,-395)],ret=1,cor='e3b653',ter=[['jan',1.4,'azul'],['jan',1.4,'azul'],['liso',.3],['ripa',1.2,'8a5a34']],
+   **{'and':[dict(t='jan',j=20,cor='2f5b8c',b=3,w=.36,mold='2f5b8c')]},lat=dict(t='jan',j=20,b=2),topo='frontao',emb='d9aa48'),
+ dict(n='643 casa branca e verde',m=[(-463,-409),(-464,-404)],ret=1,cor='f2f1ec',base2=['3f7350',1.7],
+   ter=[['jan',1,20],['jan',1,20],['jan',1,20],['porta',.7,'1f5a3c'],['ripa',1.8,'1f5a3c']],**{'and':[dict(t='jan',j=16,b=4,w=.3)]},lat=dict(t='jan',j=16,b=2),viga=['a8583c',.35],topo='plat'),
+ dict(n='625 predinho cinza',m=[(-437,-415),(-437,-408)],ret=1,cor='d5d9d2',ter=[['liso2',1,'5d6063'],['madeira',1.8,'6f7275'],['liso2',1.6,'5d6063']],viga=['a4552f',.35],
+   **{'and':[dict(t='jan',j=18,cor='e8ebe6',b=2,w=.7,h=.36)]},lat=dict(t='jan',j=16,b=1),topo='plat'),
+ dict(n='casa laranja',m=[(-444,-410)],ret=1,cor='e0803a',ter=[['jan',1,19],['jan',1,19],['jan',1,19]],**{'and':[dict(t='terraco',cor='e0803a')]},lat=dict(t='liso'),topo='frontao',base2=['f0ece2',1.6]),
+ dict(n='prédio de toldos azuis',m=[(-425,-409),(-424,-410)],ret=1,cor='e4e3da',ter=[['jan',1,16],['porta',1,'2c4f86'],['jan',1,16]],**{'and':[dict(t='jan',j=16,b=3,w=.5,toldo='4f86b8',ac=1)]},lat=dict(t='jan',j=16,b=2),
+   mur=dict(h=1.7,cor='ece9e0',seg=[['m',2],['gar',2,'2f5a9c'],['m',1]])),
+ dict(n='602 casarão vermelho',m=[(-382,-455),(-383,-454)],ret=1,cor='b5482f',emb='b5482f',sobe=2.6,
+   ter=[['jan',1,16,'pedra'],['jan',1,16,'pedra'],['jan',1,16,'pedra'],['jan',1,16,'pedra'],['madeira',2.2,'a9adb0']],**{'and':[dict(t='jan',j=16,b=5,w=.4)]},lat=dict(t='jan',j=16,b=2),topo='plat',viga=['8f3524',.4]),
+ dict(n='574 esquina João Coqueiro',m=[(-403,-453)],cor='e0b48c',ter=[['liso',1],['porta',1,'6b4a30'],['liso',1]],**{'and':[dict(t='jan',j=16,b=0,w=.45)]},lat=dict(t='jan',j=16,b=0)),
+ dict(n='541 torre do cobogó',m=[(-346,-471),(-345,-471)],ret=1,cor='eceae4',
+   pod=dict(d=5,h=15,cor='dcdad2',ter=[['vao',1.4],['madeira',2,'5a4636'],['porta',1,'6b4a30'],['liso2',2.2,'c9a85a'],['vao',1.4]],faixas=1),
+   ter=[['vao',1]],**{'and':[dict(t='varanda',b=8,pad=[0,0,1,0,0,1,0,0],par='7a5546',j=16,peit='eceae4')]},lat=dict(t='jan',j=16,b=3)),
+ dict(n='505 casa salmão',m=[(-301,-477)],ret=1,cor='e0907a',emb='6a6b6c',sobe=2.4,ter=[['fran',1,'f3ede0'],['fran',1,'f3ede0'],['fran',1,'f3ede0'],['fran',1,'f3ede0']],**{'and':[]},lat=dict(t='jan',j=19,cor='f3ede0',b=2),topo='cornija',molde='9b9184'),
+ dict(n='469 casa terracota',m=[(-276,-432),(-276,-430)],ret=1,cor='c77a62',ter=[['jan',1,18,'7a4a30'],['porta',1,'6b3f28'],['jan',1,18,'7a4a30']],**{'and':[dict(t='jan',j=18,cor='7a4a30',b=3,w=.5)]},lat=dict(t='jan',j=18,cor='7a4a30',b=2),topo='telha',mur=dict(h=2.9,cor='d07866',base='pedra')),
+ dict(n='casa hortelã',m=[(-264,-439),(-264,-440)],ret=1,cor='eceee6',ter=[['jan',1,16],['porta',1,'2f6b4a'],['jan',1,16]],**{'and':[dict(t='jan',j=16,b=3,w=.4)]},lat=dict(t='jan',j=16,b=2),topo='telha',mur=dict(h=2.8,cor='cfe0cd',base='pedra',seg=[['m',3],['gar',1.4,'1f5a3c'],['m',.5]])),
+ dict(n='421 predinho das portas cinza',m=[(-251,-438),(-250,-437)],ret=1,cor='eceae4',ter=[['ripa',2,'6f7a86'],['ripa',3,'6f7a86']],**{'and':[dict(ate=2,t='corrida',j=20,peit='eceae4',b=3,h=.5),dict(t='terraco',cor='eceae4',perg='5a6068')]},lat=dict(t='jan',j=16,b=2)),
+ dict(n='prédio creme de quinas',m=[(-237,-435),(-236,-433)],ret=1,cor='e2d9c6',ter=[['vao',2],['past',.4,'e2d9c6'],['vao',2],['past',.4,'e2d9c6'],['vao',1.4]],**{'and':[dict(t='jan',j=16,b=5,w=.42,bico=1,ac=1)]},lat=dict(t='jan',j=16,b=3),mur=dict(h=.7,cor='e9e6dc',grade=2.8)),
+ dict(n='406 colégio',m=[(-154,-439)],cor='efece2',emb='efece2',sobe=2.0,ter=[['jan',1,20]],bay=5.0,**{'and':[dict(ate=2,t='jan',j=18,cor='c9d0d2',b=0,w=.42),dict(t='arco',j=18,cor='c9d0d2',b=0,w=.42)]},lat=dict(t='jan',j=18,cor='c9d0d2',b=0,w=.42),topo='beiral',friso='f7f5ee'),
+ dict(n='414 prédio creme',m=[(-199,-502)],ret=1,cor='e9e5da',ter=[['vao',2],['past',.4,'e9e5da'],['vao',2],['past',.4,'e9e5da'],['vao',2]],**{'and':[dict(t='jan',j=16,b=4,w=.62,ac=1)]},lat=dict(t='jan',j=16,b=3),mur=dict(h=3.0,cor='eadfc8',cap='telha',seg=[['m',3],['por',1,'8a4a2c'],['m',2]])),
+ dict(n='casa do frontão',m=[(-167,-498)],ret=1,cor='eceae2',ter=[['fran',1,'8f9aa0'],['porta',1,'8f9aa0'],['fran',1,'8f9aa0']],**{'and':[dict(t='jan',j=25,b=2,w=.32)]},lat=dict(t='jan',j=25,b=2),topo='pediment',mur=dict(h=.9,cor='d8cdb6',grade=2.8)),
+ dict(n='374 casa art déco',m=[(-139,-502)],ret=1,cor='d9cfb6',ter=[['jan',1,20],['porta',1,'5a4636'],['jan',1.2,20]],**{'and':[dict(t='jan',j=25,b=3,w=.55)]},lat=dict(t='jan',j=16,b=1),topo='curvo',mur=dict(h=1.6,cor='cfc4ab',grade=0)),
+ dict(n='364 galpão grafitado',m=[(-119,-509)],ret=1,cor='6b6058',ter=[['madeira',3,'8a5f42'],['porta',1,'b98a4a']],**{'and':[]},lat=dict(t='liso'),topo='plat'),
+ dict(n='300 palacete creme',m=[(-91,-402)],ret=1,cor='e6d9b2',ter=[['jan',1,18,'8a7a5c'],['porta',1,'6b5a3f'],['jan',1,18,'8a7a5c'],['jan',1,18,'8a7a5c']],**{'and':[dict(t='jan',j=25,b=4,w=.4,mold='cbbb90')]},lat=dict(t='jan',j=25,b=3),topo='cornija',mur=dict(h=1.3,cor='d6c79f',grade=2.4)),
+ dict(n='261 torre de concreto',m=[(-92,-379),(-108,-366)],ret=1,cor='d3d0c8',pod=dict(d=5,h=11,cor='c4c1b8',ter=[['liso',1],['porta',.8,'4a4038'],['vao',1.2],['ripa',2,'3a3a3c'],['ripa',2,'3a3a3c']],ripas='34383c'),
+   ter=[['vao',1]],**{'and':[dict(t='corrida',j=16,peit='d8d5cd',b=7,fins=['bdb9b0',.5,7],ac=1)]},lat=dict(t='jan',j=16,b=3)),
+ dict(n='222 prédio de quadrícula',m=[(-69,-366),(-67,-367)],ret=1,cor='dddbd3',ter=[['vao',1],['vao',1],['vao',1]],**{'and':[dict(t='corrida',j=16,peit='e6e4dc',b=6,fins=['c2bfb6',.5,6],toldo2='dcdad0',ac=1)]},lat=dict(t='jan',j=16,b=3),jard=['8f8a80',1]),
+ dict(n='219 prédio atrás das árvores',m=[(-68,-345),(-69,-345)],cor='d6d2c8',ret=1,ter=[['ripa',3,'2f3134'],['ripa',3,'2f3134'],['porta',1,'4a4a4c']],**{'and':[dict(t='jan',j=16,b=5,w=.6)]},lat=dict(t='jan',j=16,b=3)),
+ dict(n='197 prédio cinza',m=[(-66,-327),(-67,-327),(-68,-327)],ret=1,cor='c9c7c0',ter=[['vao',1],['ripa',2,'5a5c5e'],['vao',1]],**{'and':[dict(t='jan',j=16,b=5,w=.5)]},lat=dict(t='jan',j=16,b=3),mur=dict(h=2.4,cor='d8d5cc',seg=[['m',3],['por',.8,'e4e2da'],['m',2]])),
+ dict(n='172 prédio amarelo',m=[(15,-303)],ret=1,cor='e2a63c',ter=[['jan',1,18,'6b4630'],['porta',1,'5a3a26'],['jan',1,18,'6b4630']],**{'and':[dict(t='varanda',b=4,pad=[1,1,1,1],par='f6f3ea',rasa=1,j=18,cor='6b4630')]},lat=dict(t='jan',j=18,cor='6b4630',b=3),mur=dict(h=.8,cor='cfc6b2',grade=2.6)),
+ dict(n='140 prédio creme',m=[(22,-291)],ret=1,cor='ddcda6',ter=[['jan',1.6,16],['jan',1,16]],**{'and':[dict(t='jan',j=16,b=2,w=.7,ac=1)]},lat=dict(t='jan',j=16,b=4),topo='telha',mur=dict(h=2.9,cor='eee2bd',cap='telha',seg=[['m',3],['por',.7,'7a3a22'],['gar',1.6,'7a3a22'],['m',2]])),
+ dict(n='161 prédio de varandas',m=[(1,-338)],ret=1,cor='d8d3ca',ter=[['ripa',2,'4a4038'],['ripa',2,'4a4038'],['ripa',1,'4a4038']],**{'and':[dict(t='varanda',b=2,pad=[1,1],par='e4e0d6',j=16,peit='b08a6a')]},lat=dict(t='jan',j=16,b=3)),
+ dict(n='prédio branco de grade',m=[(7,-325),(12,-316)],ret=1,cor='eceae4',ter=[['jan',1,20],['porta',1,'4a4038'],['jan',1,20]],**{'and':[dict(t='jan',j=16,b=4,w=.45)]},lat=dict(t='jan',j=16,b=3),mur=dict(h=.6,cor='b5654a',grade=2.8)),
+ dict(n='112 prédio cinza e rosa',m=[(35,-274)],ret=1,cor='d9d9d6',ter=[['vao',1],['vao',1],['vao',1]],**{'and':[dict(t='corrida',j=17,peit='e4e4e0',b=6,alt='d96a78',fins=['b9bab8',.4,6],ac=1)]},lat=dict(t='jan',j=16,b=3),mur=dict(h=.5,cor='e4e2dc',grade=2.8,gc='f0f0ee')),
+ dict(n='86 prédio das jardineiras',m=[(42,-251),(46,-253)],ret=1,cor='ddd2bd',ter=[['ripa',4,'a89878'],['porta',1,'5a4636']],**{'and':[dict(ate=2,t='terraco',cor='cfc4ad'),dict(t='varanda',b=3,pad=[1,0,1],par='e6decb',j=16,peit='ddd2bd')]},lat=dict(t='jan',j=16,b=3)),
+ dict(n='61 prédio das varandas marrons',m=[(65,-211)],ret=1,cor='ded6c8',ter=[['vao',1],['vao',1],['vao',1]],**{'and':[dict(t='varanda',b=3,pad=[0,0,1],par='6b4c40',j=16,peit='ded6c8',ac=1)]},lat=dict(t='jan',j=16,b=3),mur=dict(h=.8,cor='b7a88f',grade=2.6,gc='1f5a3c')),
+ dict(n='torre branca de varandas',m=[(-12,-219)],ret=1,cor='eeece6',ter=[['vao',1],['liso2',1,'b99a62'],['vao',1]],**{'and':[dict(t='varanda',b=6,pad=[0,1,0,0,1,0],par='e2e0da',j=16,peit='eeece6')]},lat=dict(t='jan',j=16,b=4)),
+ dict(n='casa azul-petróleo',m=[(-374,-412)],ret=1,cor='5aa7a0',ter=[['jan',1,16],['jan',1,16]],**{'and':[]},lat=dict(t='liso'),topo='telha',mur=dict(h=3.0,cor='f2f1ec',base='5f8f95',seg=[['m',2],['por',.6,'7a4a2c'],['m',1],['gar',1.6,'7a4a2c'],['m',.5]])),
+ dict(n='casa creme de telhas',m=[(-332,-427)],ret=1,cor='e9dfc6',ter=[['jan',1,16],['porta',1,'6b4a30'],['jan',1,16]],**{'and':[dict(t='jan',j=16,b=3,w=.45)]},lat=dict(t='jan',j=16,b=2),topo='telha',mur=dict(h=2.6,cor='d3cdc0',cap='telha')),
+ dict(n='casa do muro hortelã',m=[(-360,-421)],ret=1,cor='e8dcc0',ter=[['jan',1,18,'6b4a30'],['porta',1,'6b4a30'],['jan',1,18,'6b4a30']],**{'and':[dict(t='jan',j=18,cor='6b4a30',b=3,w=.45)]},lat=dict(t='jan',j=18,cor='6b4a30',b=2),topo='telha',mur=dict(h=2.6,cor='bcd8cc')),
+ dict(n='casa do portão verde',m=[(-318,-424)],ret=1,cor='d9cdb0',ter=[['jan',1,16],['jan',1,16]],**{'and':[dict(t='jan',j=16,b=3,w=.4)]},lat=dict(t='jan',j=16,b=2),topo='telha',mur=dict(h=2.4,cor='e4e2da',seg=[['gar',2,'3f9a3c'],['m',2]])),
+]
+# blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
+for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
+    FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
+      lat=dict(t='jan',j=16,b=0,w=.34,ac=1)))
+
+def aplicar(J,e):
+    def und(d):
+        x=z=0;o=[]
+        for i in range(0,len(d),2): x+=d[i];z+=d[i+1];o.append((x/10,z/10))
+        return o
+    ruas=[(LineString(und(r[6])),J['nomes'][r[2]] if r[2]>=0 else '') for r in J['ruas'] if r[0] in(0,4)]
+    pds=[s for s,n in ruas if n=='Rua Pereira da Silva']
+    P=J['predios']; C=[]
+    for b in P:
+        q=und(b[2]); C.append(Polygon(q) if len(q)>2 else None)
+    fora=set(); novos=[]; fichas=[]
+    for f in FICHAS:
+        ids=[i for i,g in enumerate(C) if g is not None and i not in fora and P[i][3]>0 and any(math.hypot(g.centroid.x-m[0],g.centroid.y-m[1])<1.6 for m in f['m'])]
+        if not ids: print('ficha sem prédio:',f['n']); continue
+        g=unary_union([C[i].buffer(.3) for i in ids]).buffer(-.3)
+        if g.geom_type!='Polygon': g=max(g.geoms,key=lambda k:k.area)
+        g=Polygon(g.exterior)
+        if f.get('ret'):
+            r=g.minimum_rotated_rectangle
+            g=r if g.area/r.area>.6 else g.buffer(1.5,join_style=2).buffer(-1.5,join_style=2).simplify(1)
+        else: g=g.simplify(.8)
+        big=max(ids,key=lambda i:C[i].area); b=P[big]; h=max(P[i][3] for i in ids)
+        s=min(pds,key=lambda s:s.distance(g)); pts=list(g.exterior.coords)[:-1]; best=None
+        for i in range(len(pts)):
+            a,c=pts[i],pts[(i+1)%len(pts)]; L=math.hypot(c[0]-a[0],c[1]-a[1])
+            if L<4: continue
+            mx,mz=(a[0]+c[0])/2,(a[1]+c[1])/2; q=s.interpolate(s.project(__import__('shapely').geometry.Point(mx,mz))); d=math.hypot(q.x-mx,q.y-mz)
+            nx,nz=(c[1]-a[1])/L,-(c[0]-a[0])/L
+            if g.contains(__import__('shapely').geometry.Point(mx+nx*.4,mz+nz*.4)): nx,nz=-nx,-nz
+            cs=((q.x-mx)*nx+(q.y-mz)*nz)/max(d,.1)
+            sc=d-cs*14-min(L,16)*.3
+            if best is None or sc<best[0]: best=(sc,mx,mz,d,nx,nz)
+        fic={k:v for k,v in f.items() if k not in('m','ret')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
+        n=[b[0] if b[0] in(5,6) else 0,max(1,round(h/10/3.05)),e(pts),h,1 if f.get('topo') in('telha','beiral') else 0,b[5],int(f['cor'],16),len(fichas)]
+        if f.get('topo') in('telha','beiral'): n[0]=5
+        novos.append(n); fichas.append(fic); fora|=set(ids)
+    # contornos pequenos que sobram dentro dos novos retângulos (casa de máquinas, puxadinhos) saem
+    G=[Polygon(und(n[2])) for n in novos]
+    for i,g in enumerate(C):
+        if i in fora or g is None: continue
+        for k in G:
+            if g.intersects(k) and g.intersection(k).area>g.area*(.5 if P[i][3]>0 else .3): fora.add(i); break
+    # o portal de casa fica no caminho do condomínio, na lateral do bloco do meio
+    for g,fc in zip(G,fichas):
+        if fc.get('cond') and abs(g.centroid.x+479.8)<4:
+            pts=list(g.exterior.coords); best=None
+            for a,c in zip(pts,pts[1:]):
+                L=math.hypot(c[0]-a[0],c[1]-a[1]); mx,mz=(a[0]+c[0])/2,(a[1]+c[1])/2
+                if L>30 and (best is None or mx>best[0]): best=(mx,mz,a,c,L)
+            mx,mz,a,c,L=best; s0,s1=(a,c) if a[1]>c[1] else (c,a); t=16/L; nx,nz=(c[1]-a[1])/L,-(c[0]-a[0])/L
+            if nx<0: nx,nz=-nx,-nz
+            J['casa']=[round(s0[0]+(s1[0]-s0[0])*t,2),round(s0[1]+(s1[1]-s0[1])*t,2),round(nx,4),round(nz,4)]; print('casa',J['casa'])
+    # portaria: o telhadinho da garagem é refeito no jogo
+    for i,g in enumerate(C):
+        if g is not None and abs(g.centroid.x+466.4)<1.5 and -450<g.centroid.y<-442: fora.add(i)
+    # calçada larga na frente dos prédios sem muro
+    for fc in fichas:
+        if 'mur' in fc or fc.get('cond') or fc['g']<.6: continue
+        g=min(G,key=lambda k:k.distance(Point(fc['fx'],fc['fz']))); L=min(14,math.sqrt(g.area)/2+2); o=(fc['g']+1.5)/2; tx,tz=fc['nz'],-fc['nx']; c=(fc['fx']+fc['nx']*o,fc['fz']+fc['nz']*o)
+        J['ruas'].append([1,round(fc['g']+3,1),-1,'footway',0,0,e([(c[0]-tx*L,c[1]-tz*L),(c[0]+tx*L,c[1]+tz*L)])])
+    cam=[LineString(und(r[6])) for r in J['ruas'] if r[0]==1 and r[1]==5.4]
+    J['arv']=[a for a in J['arv'] if not any(k.distance(Point(a[0]/2,a[1]/2))<3.2 for k in cam)]
+    J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos; J['arq']=fichas
+    # árvores que cairiam dentro dos prédios redesenhados
+    J['arv']=[a for a in J['arv'] if not any(k.buffer(.8).contains(Point(a[0]/2,a[1]/2)) for k in G)]
+    print('fichas de arquitetura',len(fichas),'prédios',len(J['predios']))

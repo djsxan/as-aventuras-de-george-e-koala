@@ -211,6 +211,10 @@ const T = { x: 0, z: 0 }, K = {}, out = { x: 0, z: 0, head: 0 };
 let sentAt = 0, last = '';
 const send = (o) => { if (conn && conn.open) try { conn.send(o); } catch (e) { /* tudo bem */ } };
 const press = (b) => send({ t: 'b', b });
+// arrastar em cima da imagem gira a câmera
+{ let id = null, lx = 0, ly = 0, ax = 0, ay = 0, at = 0; addEventListener('pointerdown', (e) => { if (!inGame || id !== null || (e.target.closest && e.target.closest('button,.tZone,input'))) return; id = e.pointerId; lx = e.clientX; ly = e.clientY; });
+  addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; ax += e.clientX - lx; ay += e.clientY - ly; lx = e.clientX; ly = e.clientY; const n = performance.now(); if (n - at > 33) { at = n; send({ t: 'cam', x: ax, y: ay }); ax = ay = 0; } });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, (e) => { if (e.pointerId === id) id = null; }); }
 if (isTouch) makeTouchPad($('touch'), (x, z) => { T.x = x; T.z = z; }, press);
 const BTN = { Space: 'jump', Enter: 'jump', KeyF: 'power', KeyL: 'power', KeyR: 'skate', KeyK: 'skate', KeyC: 'swap', KeyM: 'swap', Digit1: 'em0', Digit2: 'em1', Digit3: 'em2', Digit4: 'em3', Digit7: 'em0', Digit8: 'em1', Digit9: 'em2', Digit0: 'em3' };
 addEventListener('keydown', (e) => { if (!inGame) return; if (BTN[e.code] || /^Arrow/.test(e.code)) e.preventDefault(); K[e.code] = true; if (!e.repeat && BTN[e.code]) press(BTN[e.code]); });

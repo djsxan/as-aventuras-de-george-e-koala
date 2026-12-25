@@ -19,6 +19,7 @@ Abra o `index.html` no navegador (dois cliques no arquivo). Se quiser publicar, 
 | Mãos · abraço · dança · sentar | 1 2 3 4 | 7 8 9 0 |
 
 - **Tab** (ou o botão Select/View de qualquer controle) troca as pelúcias entre os dois jogadores. Cada um continua no seu lugar, com o seu controle.
+- **Câmera no bairro:** arraste com o mouse (ou com o dedo, no lado direito da tela) para girar; a rodinha aproxima e afasta; dois cliques voltam ao normal. No teclado, Z e X (Jogador 1) ou B e N (Jogador 2). No controle, o analógico direito.
 - **T** troca as telas de lado e **H** mostra os controles.
 - Dois controles de videogame também funcionam. LB/RB trocam de pelúcia.
 

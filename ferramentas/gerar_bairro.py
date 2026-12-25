@@ -37,15 +37,18 @@ for h in H:
     if (h['tun'] and h['tun']!='no') or len(h['p'])<2: continue
     if h['layer'].startswith('-'): continue
     ls=LineString([u(p) for p in h['p']])
+    if h['t'] in('steps','footway') and not h['n'] and LineString([(-480,-464),(-468.6,-434.7)]).buffer(4).contains(ls): continue   # escadinha da portaria: redesenhada à mão
     if not pW.intersects(ls) or ls.length<3: continue
     t=h['t'].replace('_link','')
     if t not in CLS: continue
+    if not h['n'] and h['t']=='residential' and abs(ls.centroid.x+475)<14 and abs(ls.centroid.y+485)<22: h['t']=t='footway'; h['cond']=1   # caminho do condomínio entre os blocos, não é rua
     s=h['s']; cob = s in('sett','cobblestone','unhewn_cobblestone')
     if CLS[t]==0 and h['n'] in('Rua Pereira da Silva','Praça São Salvador','Largo do Machado') and s!='asphalt': cob=True
     kind=CLS[t]
     if kind==0 and cob: kind=4                      # paralelepípedo
     if kind==1 and h['t']=='path': kind=5            # trilha de terra
-    roads.append(dict(ls=ls.simplify(.35),w=width(h),k=kind,n=h['n'],t=h['t'],ow=h['ow']=='yes',lanes=h['lanes'] or 0,br=bool(h['br'])))
+    if h.get('cond'): ls=LineString([(-469.2,-425.5),(-472.8,-437),(-476,-453),(-481.3,-464.6),(-496.2,-519.2)] if ls.coords[0][1]>-440 or ls.coords[-1][1]>-440 else [(-480.5,-464.8),(-470,-467.2),(-459.8,-472.9),(-477,-530.5)])
+    roads.append(dict(ls=ls.simplify(.35),w=5.4 if h.get('cond') else width(h),k=kind,n=h['n'],t=h['t'],ow=h['ow']=='yes',lanes=h['lanes'] or 0,br=bool(h['br'])))
 car=[r for r in roads if r['k'] in(0,4)]
 MAIN=('motorway','trunk','primary','secondary','tertiary','residential','unclassified','living_street')
 street=[r for r in car if r['t'].replace('_link','') in MAIN]
@@ -276,6 +279,7 @@ J={'v':2,'k':K,'fonte':'Ruas © colaboradores do OpenStreetMap (ODbL); prédios,
  'tunel':[e([u(p) for p in h['p']][:1]+[u(p) for p in h['p']][-1:]) for h in H if h['tun']=='yes' and h['t'] in('primary','trunk','motorway','secondary') and pW.intersects(LineString([u(p) for p in h['p']]))],
  'praca':{n:e(max([Polygon([u(p) for p in a['p']]) for a in A if a['n']==n and 'park' in a['k']],key=lambda g:g.area).exterior.coords[:-1]) for n in('Praça São Salvador','Largo do Machado','Praça do Choro')},
  'igreja':e([u(p) for b in B if b['n'].startswith('Igreja Matriz') for p in b['p'][:-1]])}
+import arq_dados; arq_dados.aplicar(J,e)
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
 green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morphologyEx(green,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)); osmg=np.zeros_like(green)
