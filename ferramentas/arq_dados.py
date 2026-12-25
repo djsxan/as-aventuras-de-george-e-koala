@@ -58,6 +58,32 @@ FICHAS=[
  dict(n='casa do muro hortelã',m=[(-360,-421)],ret=1,cor='e8dcc0',ter=[['jan',1,18,'6b4a30'],['porta',1,'6b4a30'],['jan',1,18,'6b4a30']],**{'and':[dict(t='jan',j=18,cor='6b4a30',b=3,w=.45)]},lat=dict(t='jan',j=18,cor='6b4a30',b=2),topo='telha',mur=dict(h=2.6,cor='bcd8cc')),
  dict(n='casa do portão verde',m=[(-318,-424)],ret=1,cor='d9cdb0',ter=[['jan',1,16],['jan',1,16]],**{'and':[dict(t='jan',j=16,b=3,w=.4)]},lat=dict(t='jan',j=16,b=2),topo='telha',mur=dict(h=2.4,cor='e4e2da',seg=[['gar',2,'3f9a3c'],['m',2]])),
 ]
+# ---- Rua General Glicério, a partir das fotos de março de 2026 ----
+GG='Rua General Glicério'; J_=lambda **k:k
+FICHAS+=[
+ dict(n='GG 226 lojas da praça',rua=GG,m=[(-670,817),(-670,813)],ret=1,cor='f0f0ee',ter=[['loja',2,'e3cf6a','e3cf6a'],['loja',2.2,'2a57a5'],['vao',1.2],['vao',1.6]],**{'and':[J_(t='corrida',j=16,peit='f4f4f2',b=6,h=.52,fins=['f4f4f2',.35,6])]},lat=J_(t='jan',j=16,b=3,w=.6)),
+ dict(n='GG 267 casa das portas azuis',rua=GG,m=[(-612,804)],ret=1,cor='f2f1ed',ter=[['liso',.5],['madeira',1.3,'2f7fb8'],['liso',.5],['madeira',1.3,'2f7fb8'],['liso',.5]],base2=['a79f92',1.2],viga=['f2f1ed',.8],**{'and':[J_(ate=2,t='jan',j=18,cor='3f86b8',b=2,w=.3),J_(t='jan',j=16,b=4,w=.72,ac=1)]},lat=J_(t='jan',j=18,cor='3f86b8',b=3,w=.4),topo='beiral'),
+ dict(n='GG torre da esquina',rua='Rua General Cristóvão Barcelos',m=[(-612,826)],ret=1,cor='e9e3d0',ter=[['vao',1,'7d8184'],['vao',1,'7d8184'],['vao',1,'7d8184']],**{'and':[J_(t='corrida',j=16,peit='e9e3d0',b=6,ac=1)]},lat=J_(t='corrida',j=16,peit='e9e3d0',b=5,ac=1),mur=J_(h=.35,cor='8d8a80',grade=1.7,gc='2f7f72')),
+ dict(n='GG prédio de vidro',rua='Rua General Cristóvão Barcelos',m=[(-592,831),(-591,829)],ret=1,cor='e6e3dc',ter=[['liso',.4],['vidro',3],['liso',.3]],viga=['d5d3cb',.5],**{'and':[J_(ate=2,t='corrida',j=17,peit='8fbfb2',b=4),J_(t='varanda',b=2,pad=[1,1],par='a9d3c8',j=17)]},lat=J_(t='jan',j=16,b=4)),
+ dict(n='GG 187 prédio de venezianas',rua='Rua Professora Estelita Lins',m=[(-619,762)],ret=1,cor='f1efe9',emb='pedra',sobe=1.3,ter=[['jan',1,18,'f4f3ee'],['jan',1,18,'f4f3ee'],['jan',1,18,'f4f3ee'],['jan',1,18,'f4f3ee']],**{'and':[J_(t='jan',j=18,cor='f4f3ee',b=5,w=.4,bico=1,ac=1)]},lat=J_(t='jan',j=16,b=3,w=.45),topo='beiral',mur=J_(h=.35,cor='b9b3a6',grade=1.5)),
+ dict(n='GG 175 varandas com toldos',rua=GG,m=[(-615,741),(-613,738)],ret=1,cor='e6e2d8',ter=[['liso2',1.6,'c2a183'],['vao',.9,'f1efe8'],['ripa',1,'4a3f3a'],['ripa',1.8,'4a3f3a']],viga=['c2a183',1.2],**{'and':[J_(t='varanda',b=2,pad=[1,1],par='8d99a3',j=16,toldo='e0c48c')]},lat=J_(t='jan',j=16,b=3),jard=['8f8a7c',1]),
+ dict(n='GG prédio creme de grade',rua=GG,m=[(-612,724)],ret=1,cor='ddd3bb',ter=[['vao',1],['vao',1],['vao',1]],**{'and':[J_(t='corrida',j=16,peit='ece5d2',b=5,fins=['ddd3bb',.4,5],ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(h=.3,cor='c9c2b0',grade=2.6,gc='3a3c3f')),
+ dict(n='GG 149 prédio laranja das janelas redondas',rua=GG,m=[(-612,707),(-614,707)],ret=1,cor='d8725a',ter=[['jan',1,18,'f4f3ee'],['liso',.7],['porta',1.3,'2b3a33'],['liso',.7],['jan',1,18,'f4f3ee']],**{'and':[J_(t='cols',cols=['v','v','o','j','j','o','v','v'])]},lat=J_(t='jan',j=18,cor='f4f3ee',b=3,w=.4),topo='beiral',mur=J_(h=1.3,cor='d07a60',grade=2.9,gc='2f6b45',base='pedra',seg=[['m',3],['por',.7,'2f6b45'],['m',3]])),
+ dict(n='GG 176 prédio branco estreito',rua=GG,m=[(-672,739)],ret=1,cor='f0eee7',ter=[['madeira',1.5,'b99c7c'],['madeira',1.5,'b99c7c'],['vao',1.6]],**{'and':[J_(t='jan',j=16,b=3,w=.62,ac=1,mold='fbfaf5')]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.2,cor='b9b09c',grade=2.6,gc='8a7350',seg=[['gar',2,'8a7350'],['m',.2],['gar',2,'8a7350'],['m',.2],['por',.8,'8a7350']])),
+ dict(n='GG prédio lilás de pilotis',rua=GG,m=[(-672,723)],ret=1,cor='ddd2dc',ter=[['vao',1,'8fb3a6'],['vao',1,'8fb3a6'],['vao',1,'8fb3a6'],['vao',1,'8fb3a6']],viga=['e6dfe6',.7],**{'and':[J_(t='jan',j=16,b=5,w=.6,ac=1,fx='cdbfcc')]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.5,cor='6f6b66',grade=2.7,gc='2b2c30')),
+ dict(n='GG prédio creme de varandinhas',rua=GG,m=[(-678,705),(-677,705)],ret=1,cor='ebe5d4',ter=[['vao',1.6],['porta',1,'5a3a28'],['vao',.9]],**{'and':[J_(t='varanda',b=3,pad=[0,1,0],par='f2ecdc',j=19,cor='f4f3ee')]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='GG 132 prédio de concreto',rua=GG,m=[(-672,681),(-664,681),(-664,682)],ret=1,cor='cfcdc2',ter=[['vao',1],['liso2',1.6,'74402f'],['vao',1]],**{'and':[J_(t='corrida',j=16,peit='d6d4c9',b=4,fins=['bebcb0',.45,4],ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.2,cor='b9b09c',grade=1.9,gc='c2ad7c')),
+ dict(n='GG 131 casa da varanda',rua=GG,m=[(-607,689)],ret=1,cor='ece3cb',ter=[['fran',1,'8b98a6'],['fran',1,'8b98a6'],['fran',1,'8b98a6']],**{'and':[J_(ate=2,t='terraco',cor='f2ecdc'),J_(t='jan',j=18,cor='8b98a6',b=3,w=.4)]},lat=J_(t='jan',j=18,cor='8b98a6',b=2),topo='telha',mur=J_(h=2.5,cor='f2efe6',base='pedra',seg=[['m',3],['por',.6,'5a4030'],['m',2]])),
+ dict(n='GG 107 torre de faixas',rua=GG,m=[(-612,661)],ret=1,cor='f0ece3',ter=[['ripa',1.4,'c4c8ca'],['liso2',1.9,'c2a78e'],['ripa',1.3,'e9e9e6'],['liso',.5]],viga=['cf7a52',1.5],**{'and':[J_(ate=2,t='terraco',cor='f3efe6'),J_(t='corrida',j=16,peit='c98a68',b=4,ac=1,fins=['f0ece3',.5,4])]},lat=J_(t='jan',j=16,b=2)),
+ dict(n='GG 98 prédio das portas de madeira',rua=GG,m=[(-611,649)],ret=1,cor='f1eee5',ter=[['madeira',1.2,'5e3626'],['madeira',1.5,'5e3626'],['ripa',1.1,'3f8052'],['past',.4,'b98f7c']],**{'and':[J_(t='jan',j=16,b=3,w=.66,ac=1,toldo='b9bcbc')]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='GG 84 prédio dos arcos',rua=GG,m=[(-606,636),(-613,636)],ret=1,cor='f2eee3',ter=[['arco',1],['arco',1],['arco',1]],**{'and':[J_(t='jan',j=16,b=4,w=.6,ac=1,bico=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.25,cor='d5cdbb',grade=2.4,gc='5e4632')),
+ dict(n='GG 58 prédio cinza de faixas',rua=GG,m=[(-606,619),(-604,619)],ret=1,cor='c3c8ca',ter=[['vao',1],['vao',1],['vao',1],['vao',1]],**{'and':[J_(t='corrida',j=16,peit='cfd3d3',b=6,ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.3,cor='a9a69c',grade=2.6,gc='2b2c30')),
+ dict(n='GG 55 prédio de brises',rua=GG,m=[(-606,598),(-611,598)],ret=1,cor='e6e9ec',ter=[['vao',1],['liso2',1,'4f5a4a'],['vao',1.4]],**{'and':[J_(t='corrida',j=17,peit='eef0f2',b=6,h=.6,fins=['d9dee2',.16,16])]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.2,cor='b9bcbc',grade=2.2,gc='cfd4d6')),
+ dict(n='GG 64 prédio da porta de madeira',rua=GG,m=[(-671,622)],ret=1,cor='efeee9',ter=[['vao',1.2],['vao',.9],['madeira',1.1,'7a4326'],['liso',.4]],**{'and':[J_(t='corrida',j=16,peit='f3f2ed',b=3,ac=1,fins=['f3f2ed',.5,3])]},lat=J_(t='jan',j=16,b=3),mur=J_(o=1.7,h=.2,cor='cfcabd',grade=1.7,gc='4a3f36')),
+ dict(n='GG prédio do ripado dourado',rua=GG,m=[(-671,605)],ret=1,cor='ebe9e1',ter=[['ripa',1.4,'b8934f'],['vao',1.3],['vao',1.3]],**{'and':[J_(t='jan',j=16,b=5,w=.68,ac=1)]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='GG prédio do painel de madeira',rua=GG,m=[(-671,641),(-672,641)],ret=1,cor='e4e0d3',ter=[['vao',1],['madeira',1.4,'c98a4a'],['vao',1]],**{'and':[J_(t='jan',j=16,b=4,w=.62,ac=1,toldo='eceae2')]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='GG escola colorida',rua=GG,m=[(-673,759)],ret=1,cor='c1564a',emb='f0ede6',sobe=1.4,ter=[['jan',1,20],['porta',.9,'2f5fb5'],['porta',.9,'2f5fb5'],['jan',1,20]],viga=['f4f2ec',.7],**{'and':[J_(t='corrida',j=16,peit='c1564a',b=4,h=.5,fins=['f4f2ec',.45,4])]},lat=J_(t='jan',j=16,b=3,fx='f4f2ec'),topo='beiral',mur=J_(h=2.3,cor='cdb9a0',seg=[['m',2.4],['por',1.6,'2f5fb5'],['m',2.4]])),
+]
 # blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
 for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
@@ -85,7 +111,7 @@ def aplicar(J,e):
             g=r if g.area/r.area>.6 else g.buffer(1.5,join_style=2).buffer(-1.5,join_style=2).simplify(1)
         else: g=g.simplify(.8)
         big=max(ids,key=lambda i:C[i].area); b=P[big]; h=max(P[i][3] for i in ids)
-        s=min(pds,key=lambda s:s.distance(g)); pts=list(g.exterior.coords)[:-1]; best=None
+        s=min([q for q,n in ruas if n==f['rua']] if 'rua' in f else pds,key=lambda s:s.distance(g)); pts=list(g.exterior.coords)[:-1]; best=None
         for i in range(len(pts)):
             a,c=pts[i],pts[(i+1)%len(pts)]; L=math.hypot(c[0]-a[0],c[1]-a[1])
             if L<4: continue
@@ -144,6 +170,10 @@ def aplicar(J,e):
         for c in ([(F0[0]-T[0]*6+N[0]*2.2,F0[1]-T[1]*6+N[1]*2.2),(F0[0]+T[0]*25+N[0]*2.2,F0[1]+T[1]*25+N[1]*2.2)],[(-430,-441.5),(-422.5,-444.5),(-424,-452)]): J['ruas'].append([1,8.0 if len(c)==2 else 6.5,-1,'footway',0,0,e(c)])
         J['liceu']=[round(F0[0]+T[0]*11.4,2),round(F0[1]+T[1]*11.4,2),N[0],N[1]]
     J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1003,-854,25,'g']]
+    # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
+    J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
+    for i,g in enumerate(C):
+        if g is not None and math.hypot(g.centroid.x+660,g.centroid.y-827)<2 and g.area<20: fora.add(i)
     # ---- em frente ao Liceu: a mata do outro lado da rua, três carros no meio-fio e o pátio atrás do portão verde ----
     dR=(.989,-.1465); sR=(.1465,.989); R0=(-514.6,-418.0); pr=lambda x,o:(R0[0]+(x-R0[0])+sR[0]*o,R0[1]+(x-R0[0])*dR[1]/dR[0]+sR[1]*o)
     J['arv']=[a for a in J['arv'] if not(-590<a[0]/2<-490 and a[3]=='g' and 4<(a[1]/2-pr(a[0]/2,0)[1])<9)]
