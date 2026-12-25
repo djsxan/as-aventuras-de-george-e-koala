@@ -128,6 +128,13 @@ FICHAS+=[
  dict(n='AL sobrado creme de sacadas',rua=AL,l=2,m=[(-435,321),(-434,321)],ret=1,cor='ece4d0',ter=[['jan',1,20],['porta',.7,'5a4632'],['jan',1,20]],**{'and':[J_(t='jan',j=19,cor='e9e4d6',b=3,w=.5,h=.7)]},lat=J_(t='jan',j=16,b=2,w=.4),topo='cornija',mur=J_(o=1.8,h=1.7,cor='8f8a80')),
  dict(n='AL sobrado branco de venezianas',rua=AL,l=2,m=[(-417,324)],ret=1,cor='f4f2ec',ter=[['jan',1,18,'dfe3e0'],['jan',1,18,'dfe3e0']],**{'and':[J_(t='jan',j=19,cor='dfe3e0',b=2,w=.5,h=.7)]},lat=J_(t='jan',j=18,cor='dfe3e0',b=2,w=.4),topo='cornija',mur=J_(o=2,h=1.1,cor='f1efe8',grade=1.7,gc='2b2c30')),
 ]
+# ---- Parque Guinle: os três prédios de Lúcio Costa, fotos de 2024 ----
+PG='Rua Paulo Cezar de Andrade'
+FICHAS+=[
+ dict(n='PG edifício Bristol',rua=PG,m=[(470,-426),(471,-426)],ret=1,cor='f3f0e8',ter=[['vao',1,'f3f0e8']]*6,**{'and':[J_(t='costa',b=12,pad=[0,0,1,1,1,0,1,1,1,0,1,1],cor='a85a44',br='a9c3dc')]},lat=J_(t='liso'),mur=J_(o=2.2,h=.5,cor='b9b2a2',grade=3,gc='2f6b45')),
+ dict(n='PG edifício Caledônia',rua=PG,m=[(436,-510),(436,-511)],ret=1,cor='f3f0e8',ter=[['vao',1,'f3f0e8']]*6,**{'and':[J_(t='costa',b=12,pad=[1,1,0,1,1,1,0,0,1,1,0,1],cor='a85a44',br='d8b9b2')]},lat=J_(t='liso'),mur=J_(o=2.2,h=.5,cor='b9b2a2',grade=3,gc='2f6b45')),
+ dict(n='PG edifício Nova Cintra',rua='Rua Gago Coutinho',m=[(486,-366),(486,-367)],ret=1,cor='f3f0e8',ter=[['vao',1,'f3f0e8'],['vidro',1],['vao',1,'f3f0e8'],['vao',1,'f3f0e8']],**{'and':[J_(t='corrida',j=16,peit='2f6fb0',b=9,ac=1)]},lat=J_(t='costa',b=4,pad=[1,0,1,1],cor='a85a44',br='a9c3dc'),mur=J_(o=2,h=.5,cor='b9b2a2',grade=3,gc='2b2c30')),
+]
 # blocos do condomínio: da rua só se vê a ponta (branca, faixa central de cobogó bege, vigas cinza). O resto espera as fotos da família.
 for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
@@ -253,6 +260,19 @@ def aplicar(J,e):
     J['arv']=[a for a in J['arv'] if not(-456<a[0]/2<-406 and 256<a[1]/2<306 and a[1]/2<311+(a[0]/2+414)*.3)]
     J['arv']+=[[round(AW(a,b)[0]*2),round(AW(a,b)[1]*2),t,k] for a,b,t,k in((18.1,3.2,22,'g'),(22.6,5.6,21,'g'),(37.5,5.2,22,'g'),(30,7,20,'g'),(9.5,16.2,21,'g'),(13,14.6,24,'f'),(15.8,16.2,30,'c'),(18.6,15.2,27,'c'),(23.2,15.4,26,'f'),(26.5,14.6,22,'g'),(31,13.2,21,'g'))]
     J['lugares']['alice']=[round(AW(4.5,9)[0],1),round(AW(4.5,9)[1],1)]
+    # ---- Parque Guinle: lago no contorno da foto aérea e a mata em volta ----
+    LK=[(382.4,-488.3),(387.9,-484.4),(389.5,-474.9),(395,-469),(400.6,-463.8),(406,-459),(410.1,-454.3),(413.5,-448.5),(414.8,-443.3),(413.2,-437),(408.5,-432.2),(404,-428.5),(399,-425.9),(395.8,-427.5),(392,-431.5),(387,-436.5),(383,-441.5),(380,-447.5),(380.5,-454),(383.5,-460.5),(384.5,-466),(383.5,-472),(381,-479.6),(380,-485)]
+    for k,d in enumerate(J['lago']):
+        q=und(d)
+        if abs(q[0][0]-392.2)<3 and abs(q[0][1]+442.2)<3: J['lago'][k]=e(LK)
+    LKP=Polygon(LK).buffer(2.5); RU=unary_union([s.buffer(7) for s,n in ruas]); cam=unary_union([LineString(und(r[6])).buffer(3) for r in J['ruas'] if r[0] not in(0,4) and len(und(r[6]))>1])
+    PQ=Polygon([(412,-406),(431,-407),(437,-396),(432,-387),(417,-387),(410,-396)])
+    J['arv']=[a for a in J['arv'] if not(LKP.contains(Point(a[0]/2,a[1]/2)) or PQ.contains(Point(a[0]/2,a[1]/2)) or math.hypot(a[0]/2-437,a[1]/2+346.5)<9)]
+    import random; rg=random.Random(66); n=0
+    for x,z,t,k in((365.8,-479.6,30,'c'),(372.1,-455.9,29,'c'),(376,-470,24,'c'),(433,-430,27,'f'),(430.5,-455,28,'f'),(425,-470,27,'f'),(418,-492,26,'f'),(417,-462,24,'g'),(420,-440,25,'g'),(421,-420,26,'f'),(408,-418,24,'g'),(398,-416,23,'g'),(374,-440,24,'g'),(370,-428,23,'g'),(377,-462,25,'f'),(392,-495,25,'g'),(403,-480,24,'g'),(411,-470,24,'g'),(440,-400,26,'f'),(437,-415,25,'g'),(409,-386,24,'g'),(436,-385,23,'g'),(425,-380,26,'f'),(431,-372,24,'g')):
+        p=Point(x,z)
+        if not(LKP.contains(p) or RU.contains(p) or cam.contains(p) or PQ.contains(p) or any(g is not None and g.contains(p) for g in C)): J['arv'].append([round(x*2),round(z*2),t,k]); n+=1
+    print('guinle: árvores postas',n)
     # ---- praça da General Glicério: palmeiras altas e copas do canteiro central; sai a casinha solta na calçada do café ----
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
