@@ -8,15 +8,14 @@ from shapely.ops import unary_union
 W='f3f1ea'
 FICHAS=[
  dict(n='660 prédio verde',m=[(-446,-456)],ret=1,cor='f1efe8',viga=['3f8a5c',1.1],
-   ter=[['ripa',3,'e9e6dc'],['past',1,'f4f2ec'],['porta',1.6,'8a7a62'],['past',.8,'f4f2ec'],['vao',6],['past',.8,'f4f2ec'],['vao',3]],
-   **{'and':[dict(ate=2,t='terraco',cor='3f8a5c'),dict(t='corrida',j=17,peit='3f8a5c',b=8,ac=1)]},lat=dict(t='jan',j=16,b=3,fx='3f8a5c'),jard=['3f8a5c',1]),
+   ter=[['ripa',3,'e9e6dc'],['past',1,'f4f2ec'],['ripa',1.5,'d9d6cc'],['past',1.4,'f4f2ec'],['vao',4.6],['past',1.2,'f4f2ec'],['jan',1.6,23,'8d8d88'],['past',1.2,'f4f2ec']],
+   **{'and':[dict(ate=2,t='terraco',cor='3f8a5c'),dict(t='corrida',j=17,peit='3f8a5c',b=8,ac=1)]},lat=dict(t='jan',j=16,b=3,fx='3f8a5c'),v660=1),
  dict(n='698 torre de faixas marrons',m=[(-492,-445),(-489,-446)],ret=1,cor='f0eee8',
    pod=dict(d=6,h=6.6,cor='b08a55',ter=[['madeira',3,'7a3a26'],['madeira',3,'7a3a26'],['liso',1],['vao',2.2],['porta',1,'6b2f22'],['jan',2,20]],past=1),
    ter=[['vao',1],['vao',1]],**{'and':[dict(t='corrida',j=17,peit='f4f2ee',b=5,fins=['8d7568',1.5,5],ac=1)]},lat=dict(t='jan',j=16,b=2)),
  dict(n='Liceu 740 casarão',m=[(-546,-452)],cor='eda55c',ret=1,emb='pedra',sobe=2.2,
    ter=[['fran',1,'1f7a5c'],['fran',1,'1f7a5c'],['fran',1,'1f7a5c'],['gradil',1.2,'2c7a62'],['fran',1,'1f7a5c'],['fran',1,'1f7a5c']],
    **{'and':[dict(t='jan',j=18,cor='3f8f86',b=6,w=.42)]},lat=dict(t='jan',j=18,cor='3f8f86',b=4),topo='beiral',molde='b8ab95'),
- dict(n='Liceu bloco de trás',m=[(-535,-487)],cor='eda55c',ter=[],**{'and':[dict(t='corrida',j=16,peit='eda55c',b=0)]},lat=dict(t='corrida',j=16,peit='eda55c',b=0)),
  dict(n='655 casa mostarda',m=[(-476,-395)],ret=1,cor='e3b653',ter=[['jan',1.4,'azul'],['jan',1.4,'azul'],['liso',.3],['ripa',1.2,'8a5a34']],
    **{'and':[dict(t='jan',j=20,cor='2f5b8c',b=3,w=.36,mold='2f5b8c')]},lat=dict(t='jan',j=20,b=2),topo='frontao',emb='d9aa48'),
  dict(n='643 casa branca e verde',m=[(-463,-409),(-464,-404)],ret=1,cor='f2f1ec',base2=['3f7350',1.7],
@@ -128,6 +127,22 @@ def aplicar(J,e):
         J['ruas'].append([1,round(fc['g']+3,1),-1,'footway',0,0,e([(c[0]-tx*L,c[1]-tz*L),(c[0]+tx*L,c[1]+tz*L)])])
     cam=[LineString(und(r[6])) for r in J['ruas'] if r[0]==1 and r[1]==5.4]
     J['arv']=[a for a in J['arv'] if not any(k.distance(Point(a[0]/2,a[1]/2))<3.2 for k in cam)]
+    # ---- Liceu Molière, nº 728: embasamento na calçada, prédio de salas recuado e os blocos do fundo ----
+    ORIG=[i for i,g in enumerate(C) if g is not None and P[i][3]>0 and abs(g.centroid.x+535)<4 and abs(g.centroid.y+487)<4]
+    F0=(-522.3,-428.3); T=(.9604,-.2788); N=(.2788,.9604); q4=lambda u0,u1,d0,d1:[(F0[0]+T[0]*u-N[0]*d,F0[1]+T[1]*u-N[1]*d) for u,d in((u0,d0),(u1,d0),(u1,d1),(u0,d1))]
+    lic=[('Liceu 728 portão',q4(0,22.6,0,12.5),39,dict(cor='f2ede0',ter=[],lat=dict(t='liso'),l728=1,**{'and':[]})),
+         ('Liceu 728 salas',q4(2,22,12.5,24.5),126,dict(cor='f3edd9',ter=[['liso',1]],lat=dict(t='jan',j=17,b=3,w=.6),**{'and':[dict(t='l728',cor='f3edd9')]})),
+         ('Liceu 728 corredor',q4(8,22,24.5,63),126,dict(cor='f1ecdf',ter=[['liso',1]],lat=dict(t='jan',j=17,b=9,w=.62),**{'and':[dict(t='jan',j=17,b=3,w=.6)]}))]
+    if ORIG:
+        rest=C[ORIG[0]]; fora.add(ORIG[0])
+        for nm,q,h,f in lic:
+            G.append(Polygon(q)); rest=rest.difference(Polygon(q).buffer(.6)); fc=dict(f,n=nm,fx=round((q[0][0]+q[1][0])/2,1),fz=round((q[0][1]+q[1][1])/2,1),nx=N[0],nz=N[1],g=4.8 if h==39 else 9)
+            novos.append([0,1 if h==39 else 4,e(q),h,0,P[ORIG[0]][5],int(f['cor'],16),len(fichas)]); fichas.append(fc)
+        for g in getattr(rest.buffer(-.7,join_style=2).buffer(.7,join_style=2),'geoms',[rest]):
+            if g.area>30: novos.append([3,4,e(list(g.simplify(.6).exterior.coords)[:-1]),126,0,P[ORIG[0]][5],0xf1ecdf])
+        for c in ([(F0[0]-T[0]*6+N[0]*2.2,F0[1]-T[1]*6+N[1]*2.2),(F0[0]+T[0]*25+N[0]*2.2,F0[1]+T[1]*25+N[1]*2.2)],[(-430,-441.5),(-422.5,-444.5),(-424,-452)]): J['ruas'].append([1,8.0 if len(c)==2 else 6.5,-1,'footway',0,0,e(c)])
+        J['liceu']=[round(F0[0]+T[0]*11.4,2),round(F0[1]+T[1]*11.4,2),N[0],N[1]]
+    J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1013,-848,27,'g'],[-1049,-862,15,'g']]
     J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos; J['arq']=fichas
     # árvores que cairiam dentro dos prédios redesenhados
     J['arv']=[a for a in J['arv'] if not any(k.buffer(.8).contains(Point(a[0]/2,a[1]/2)) for k in G)]
