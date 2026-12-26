@@ -103,3 +103,10 @@ Peças vistas (minuto):
 - Muro vertical preto ~0,8 m com topo plano ao lado de um corredor largo (3:00): beirada de patamar como parede/borda, não transição.
 - Banco reto com pintura (2:40); área tipo bowl com bancos e canto curvo de quarter alto com deck (2:20-2:50, 1:20, 3:15 com extensão subindo).
 Nada disso foi construído ainda além do que já existia: aguardando o pai dizer onde ficam crista/morro/muro.
+
+## Pista — primeiro grupo do vídeo (26/12, 09h)
+- Paredão deslocado para oeste (centro u=1.2, antes 2.4), a pedido do pai (mais longe da miniramp).
+- Caixa com borda no segundo andar (u 7.5, v 8.1..11.1, 0,45 m); corrimão amarelo reto no segundo andar (u 6.4, v 1.5..5); corrimão amarelo descendo o banco da abertura sul (u 1.75).
+- Guarda-corpo dos decks altos agora segura de verdade (skParede: de deck > 1,1 m não se sai pelos fundos, a menos que esteja voando acima de 1 m do deck).
+- Drop do deck sul ao lado do paredão funciona. Subir no deck de skate pela ponta suave do quarter oeste NÃO funcionou partindo parado (volta para trás); a pé não foi testado.
+- Falta do vídeo: crista (spine), morro, muro preto vertical, borda curva baixa — esperando o pai marcar posição.
