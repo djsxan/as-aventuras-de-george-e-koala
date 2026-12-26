@@ -166,3 +166,9 @@ Método que funciona: o pai manda print do jogo com VERMELHO no defeito e AZUL e
 - Paredes em FITA LISA (função fita em buildSkatepark): malha própria na frente do relevo, com tampa estreita. Usada no muro e na lateral oeste da miniramp. Parede nova que não seja reta nos eixos deve ganhar fita.
 - Ponta do quarter oeste: arco liso de 9 pontos (antes 4 pontos, dava vinco).
 - Colisão com o muro: bloqueio a 30 cm do pé para quem vem de fora + DESLIZE ao longo do muro (skDesliza) em vez de travar.
+
+## Pista — ponta do quarter oeste, de novo (26/12, 17h)
+O azul do pai na foto 1 era o PERFIL de um quarter terminando reto: a transição NÃO acompanha a curva do coping. Ficou assim: o coping e o deck fazem a curva (arco de 1,1 m até a borda oeste) com PAREDE vertical embaixo (fita lisa), e a transição termina reta em v = 17.7 (q.la = comprimento do trecho em arco sem transição).
+Consequência: a ponta é uma parede virada para o norte entre u -7.3 e -6.2; quem desce o lado oeste encostado na borda bate nela. A linha oeste passa por u > -6.
+Também: tolerância da costura da malha 0.75 (somem os dentinhos sob o coping nas curvas); grafite da ilha mais baixo (esticava); pintura lisa só em degrau > 0,6 m.
+Lição: reproduzir SEMPRE o ângulo exato da foto do pai antes de dizer que consertou.
