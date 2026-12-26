@@ -2329,25 +2329,25 @@ function terrainH(x, z) {
 const SK = { x: 0, z: 0, k: 1.9, on: false, rot: 0 };
 const SKP = {
   W: 13, H: 27.5, iu: 8.4, iv: 23.3,
-  q: [{ p: [[-8.3, -21.4], [-4.75, -21.4]], h: 1.2, r: 1.8, s: -1, dk: 2, nocap: 1 }, { p: [[-2.6, -22.1], [4.9, -22.1], [6, -22], [7, -21.3], [7.5, -20.2], [7.5, -17.9]], h: 1.8, r: 2.2, s: -1, dk: 1.3, nocap: 1 }, { p: [[-6.4, 18.2], [-6.2, 19.9], [-5.7, 21.1], [-4.5, 21.9], [-2.2, 22.2], [8.4, 22.2]], h: 1.3, r: 1.7, s: 1, dk: 2.2, nocap: 1 }, { p: [[-1.6, 22.2], [1.9, 22.2]], h: 2, r: 2, s: 1, dk: 1.2, nocap: 1 }],
-  ilha: [{ p: [[-3.2, -9.7], [-3.2, -12.4], [-2.6, -13.4], [-1.4, -14], [-0.2, -14.1], [1.1, -13.4], [1.9, -11.9], [3.1, -9.5], [4.3, -7.2], [4.85, -5.6], [4.85, 2.4]], h: [1.2, 0.9], r: 1.5, w: 0.8, s: -1 }],
+  q: [{ p: [[-8.3, -21.4], [-4.75, -21.4]], h: 1.2, r: 1.8, s: -1, dk: 2, nocap: 1 }, { p: [[-2.6, -22.1], [4.9, -22.1], [6, -22], [7, -21.3], [7.5, -20.2], [7.5, -17.9]], h: 1.8, r: 2.2, s: -1, dk: 1.3, nocap: 1 }, { p: [[-7.3, 15.8], [-7.3, 20.2], [-6.9, 21.3], [-6, 22], [-5.2, 22.2], [8.4, 22.2]], h: 1.3, r: 1.7, s: 1, dk: 1.3, nocap: 1 }, { p: [[-1.6, 22.2], [1.9, 22.2]], h: 2, r: 2, s: 1, dk: 1.2, nocap: 1 }],
+  ilha: [{ p: [[-3.2, -9.7], [-3.2, -12.4], [-2.6, -13.4], [-1.4, -14], [-0.2, -14.1], [1.1, -13.4], [1.9, -11.9], [3.1, -9.5], [4.3, -7.2], [4.85, -5.6], [4.85, 2.4]], h: [1.2, 0.9], r: 1.5, w: 0.8, s: -1, ds: [0.12, 0.36] }],
   diag: [[4.85, 2.4], [2.6, 4.4], [-2.9, 9.4]], lip: [[-2.9, 9.4], [-3.2, 10.3], [-3.1, 11.6], [-2.4, 12.2], [-0.6, 12.3], [1.9, 12.3], [3.4, 12.6]],
   cobra: [[1.9, -11.9], [3.1, -9.5], [4.3, -7.2], [4.85, -5.6], [4.85, 2.4], [2.6, 4.4], [-2.9, 9.4], [-3.2, 10.3], [-3.1, 11.6], [-2.4, 12.2], [-0.6, 12.3], [1.9, 12.3], [3.4, 12.6]],
 };
 const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz), 0, 1); return [Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t), (x - a[0]) * dz - (z - a[1]) * dx]; };
 function skPD(u, v, P) { let bd = 1e9, sd = 1, ta = 0, L = 0, end = 0; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz, l = Math.sqrt(l2), t = clamp(((u - a[0]) * dx + (v - a[1]) * dz) / l2, 0, 1), d = Math.hypot(u - a[0] - dx * t, v - a[1] - dz * t); if (d < bd) { bd = d; sd = (u - a[0]) * dz - (v - a[1]) * dx; ta = L + t * l; end = (i === 0 && t === 0) || (i === P.length - 2 && t === 1) ? 1 : 0; } L += l; } return [bd, sd, ta / L, end]; }
-const skCunhaN = (v) => v < -2 && v >= -17.9 ? 1.8 * (-2 - v) / 15.9 : v < -17.9 ? 1.8 : 0; // cunha norte: faixa junto ao muro leste que sobe até o deck nordeste
+const skCunhaN = (v) => v < -2 && v >= -15.5 ? 1.8 * (-2 - v) / 13.5 : v < -15.5 && v > -17.5 ? 1.8 * (1 - Math.sqrt(Math.max(0, 1 - ((2 - (-15.5 - v)) / 2) ** 2))) : 0; // sobe até 1,8 m e termina num quarter virado para o norte // cunha norte: faixa junto ao muro leste que sobe até o deck nordeste
 const skCunhaS = (v) => 1.2 * clamp((v - 3) / 9.3, 0, 1);                                    // cunha sul: sobe até a plataforma da torre
 function skHM(u, v) { // altura da pista em metros
   if (Math.abs(u) > SKP.iu || Math.abs(v) > SKP.iv) return 0; let h = 0; const qt = (d, r, H) => H * (1 - Math.sqrt(Math.max(0, 1 - ((r - d) / r) ** 2)));
   for (const q of SKP.q) { const [bd, sd, , end] = skPD(u, v, q.p); if (q.nocap && end) continue; const d = bd * (sd * q.s > 0 ? 1 : -1); if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, q.h)); else if (d < 0 && d > -q.dk) h = Math.max(h, q.h); }
-  for (const q of SKP.ilha) { const [bd, sd, t] = skPD(u, v, q.p), H = q.h[0] + (q.h[1] - q.h[0]) * t, d = bd * (sd * q.s > 0 ? 1 : -1); if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, H)); else if (d < 0 && d > -q.w) h = Math.max(h, H); }
-  if (u > 4.2 && v < -2 && v > -17.9) h = Math.max(h, skCunhaN(v) * Math.min(1, (u - 4.2) / 1.1)); // a beirada oeste é um banco inclinado, não um muro                                                             // cunha norte
-  { const [bd, sd] = skPD(u, v, SKP.cobra), leste = sd > 0; if (v > 3 && v < 12.8) { if (leste && (u < 3.4 || v < 12.6)) h = Math.max(h, skCunhaS(v)); else { const d1 = skPD(u, v, SKP.diag), d2 = skPD(u, v, SKP.lip); if (d1[0] <= d2[0] && d1[0] < 0.6) h = Math.max(h, skCunhaS(v) * (1 - d1[0] / 0.6)); else if (d2[0] < 1.5) h = Math.max(h, qt(d2[0], 1.5, skCunhaS(Math.min(v, 12.3)))); } }
+  for (const q of SKP.ilha) { const [bd, sd, t] = skPD(u, v, q.p), H = q.h[0] + (q.h[1] - q.h[0]) * t, d = bd * (sd * q.s > 0 ? 1 : -1); if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, H)); else if (d < 0 && d > -q.w) h = Math.max(h, H); else if (q.ds && t > q.ds[0] && t < q.ds[1] && d <= -q.w && d > -q.w - q.r) h = Math.max(h, qt(-d - q.w, q.r, H)); } // o gancho da ilha tem transição também por fora: vira parede de volta para quem vem do quarter norte
+  if (u > 4.2 && v < -2 && v > -17.5) h = Math.max(h, skCunhaN(v) * Math.min(1, (u - 4.2) / 1.1)); // a beirada oeste é um banco inclinado, não um muro                                                             // cunha norte
+  { const [bd, sd] = skPD(u, v, SKP.cobra), leste = sd > 0; if (v > 3 && v < 12.8) { if (leste && (u < 3.4 || v < 12.6)) h = Math.max(h, skCunhaS(v)); else { const d1 = skPD(u, v, SKP.diag), d2 = skPD(u, v, SKP.lip); if (d1[0] <= d2[0] && d1[0] < 1.7) h = Math.max(h, skCunhaS(v + d1[0] * 0.7) * (1 - d1[0] / 1.7)); else if (d2[0] < 1.5) h = Math.max(h, qt(d2[0], 1.5, skCunhaS(Math.min(v, 12.3)))); } }
     else if (v >= 12.8 && v < 14.3 && u < 3.4) { const d2 = skPD(u, v, SKP.lip)[0]; if (d2 < 1.5) h = Math.max(h, qt(d2, 1.5, 1.2)); } }
   if (u > 3.4) { if (v >= 12.8 && v <= 15.35) h = Math.max(h, 2.8); else if (v < 12.8 && v > 11.6) h = Math.max(h, 1.2 + qt(12.8 - v, 1.2, 1.6)); else if (v > 15.35 && v < 17.75) h = Math.max(h, qt(v - 15.35, 2.4, 2.8)); }   // torre
   { const m = Math.max(Math.abs(u + 5.5), Math.abs(v + 1.5)); if (m < 2.5) h = Math.max(h, 0.85 * Math.min(1, (2.5 - m) / 1.9)); }                                                 // pirâmide
-  if (Math.abs(u + 6) < 0.43 && Math.abs(v + 13.4) < 1.23) h = Math.max(h, 0.42);                                                                                                    // caixote
+  if (Math.abs(u + 7.4) < 0.43 && Math.abs(v + 13.4) < 1.23) h = Math.max(h, 0.42);                                                                                                    // caixote
   return h;
 }
 // tudo o que dá para deslizar: [tipo, pontos [u, v, altura em metros]]
@@ -2357,9 +2357,9 @@ function skRails() {
   for (const q of SKP.ilha) { const L = len(q.p), hh = (i) => q.h[0] + (q.h[1] - q.h[0]) * L[i] / L[L.length - 1]; R.push(['coping', q.p.map((p, i) => [p[0], p[1], hh(i)])]); R.push(['borda', offs(q.p, -q.s * q.w).map((p, i) => [p[0], p[1], hh(i)])]); }
   R.push(['borda', SKP.diag.map(p => [p[0], p[1], skCunhaS(p[1])])], ['coping', SKP.lip.map(p => [p[0], p[1], skCunhaS(Math.min(p[1], 12.3))])]);
   R.push( ['coping', [[3.5, 15.35, 2.8], [8.3, 15.35, 2.8]]], ['coping', [[3.5, 12.8, 2.8], [8.3, 12.8, 2.8]]], ['borda', [[3.4, 12.9, 2.8], [3.4, 15.3, 2.8]]]);
-  R.push(['corrimao', [[6.9, 6.4, skCunhaS(6.4) + 0.4], [6.9, 9.4, skCunhaS(9.4) + 0.4]]], ['corrimao', [[-7.6, -0.3, 0.4], [-7.6, 2.5, 0.4]]], ['corrimao', [[3.5, -14.8, 0.35], [4.1, -14, 0.35]]]);
-  for (const s of [-1, 1]) R.push(['borda', [[-6 + s * 0.43, -14.6, 0.42], [-6 + s * 0.43, -12.2, 0.42]]]);
-  R.push(['amarelo', [[-8.3, -23.2, 2.2], [-4.8, -23.2, 2.2]]], ['amarelo', [[-2.5, -23.2, 2.8], [8.3, -23.2, 2.8]]], ['amarelo', [[8.3, -23.2, 2.8], [8.3, -18, 2.8]]], ['amarelo', [[-8.3, 23.2, 2.3], [-1.7, 23.2, 2.3]]], ['amarelo', [[2, 23.2, 2.3], [8.3, 23.2, 2.3]]], ['amarelo', [[-8.3, 18.4, 2.3], [-8.3, 23.2, 2.3]]], ['amarelo', [[8.3, 12.9, 3.8], [8.3, 15.3, 3.8]]]);
+  R.push(['corrimao', [[6.9, 6.4, skCunhaS(6.4) + 0.4], [6.9, 9.4, skCunhaS(9.4) + 0.4]]], ['corrimao', [[-2.6, 0.2, 0.4], [-2.6, 3.2, 0.4]]], ['corrimao', [[3.5, -14.8, 0.35], [4.1, -14, 0.35]]]);
+  for (const s of [-1, 1]) R.push(['borda', [[-7.4 + s * 0.43, -14.6, 0.42], [-7.4 + s * 0.43, -12.2, 0.42]]]); R.push(['coping', [[4.6, -15.5, 1.8], [8.3, -15.5, 1.8]]]);
+  R.push(['amarelo', [[-8.3, -23.2, 2.2], [-4.8, -23.2, 2.2]]], ['amarelo', [[-2.5, -23.2, 2.8], [8.3, -23.2, 2.8]]], ['amarelo', [[8.3, -23.2, 2.8], [8.3, -18, 2.8]]], ['amarelo', [[-8.3, 23.2, 2.3], [-1.7, 23.2, 2.3]]], ['amarelo', [[2, 23.2, 2.3], [8.3, 23.2, 2.3]]], ['amarelo', [[-8.3, 16, 2.3], [-8.3, 23.2, 2.3]]], ['amarelo', [[8.3, 12.9, 3.8], [8.3, 15.3, 3.8]]]);
   return R;
 }
 function skDentro(x, z) { return SK.on && Math.abs(x - SK.x) < SKP.W * SK.k && Math.abs(z - SK.z) < SKP.H * SK.k; }
@@ -3417,7 +3417,7 @@ function buildSkatepark() {
       for (let k = 0; k < 3; k++) { g.fillStyle = C[7]; g.beginPath(); g.arc((q() - 0.5) * len * sx, (q() - 0.5) * alt * sy * 1.1, 2 + q() * 3, 0, 7); g.fill(); } g.restore(); };
     const risco = (u, v, c) => { g.strokeStyle = c; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(u), Y(v)); for (let q = 0; q < 5; q++) g.quadraticCurveTo(X(u + (r() - 0.5) * 0.9), Y(v + (r() - 0.5) * 0.9), X(u += (r() - 0.5) * 0.8), Y(v += (r() - 0.5) * 0.8)); g.stroke(); };
     let sd = 300; const aoLongo = (P, s, r0, passo, alt) => { for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, nx = dz * s, nz = -dx * s, n = Math.max(1, Math.round(l / passo)); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, len = Math.min(l / n * 0.94, passo * 1.1); if (len < 1.1) continue; peca(a[0] + (b[0] - a[0]) * t + nx * r0, a[1] + (b[1] - a[1]) * t + nz * r0, Math.atan2(dz, dx), len, alt, sd++); } } };
-    for (const q of SKP.q) aoLongo(q.p, q.s, q.r * 0.4, 2.9, q.r * 0.5); aoLongo(SKP.ilha[0].p.slice(1), -1, 0.6, 2.4, 0.8); aoLongo(SKP.diag, -1, 0.3, 2.6, 0.4); aoLongo(SKP.lip.slice(2), -1, 0.6, 2.4, 0.75); aoLongo([[3.6, 16.6], [8.2, 16.6]], 1, 0, 2.3, 1.6);
+    for (const q of SKP.q) aoLongo(q.p, q.s, q.r * 0.4, 2.9, q.r * 0.5); aoLongo(SKP.ilha[0].p.slice(1), -1, 0.6, 2.4, 0.8); aoLongo(SKP.diag, -1, 0.85, 2.6, 0.9); aoLongo(SKP.lip.slice(2), -1, 0.6, 2.4, 0.75); aoLongo([[3.6, 16.6], [8.2, 16.6]], 1, 0, 2.3, 1.6);
     for (let k = 0; k < 90; k++) { const u = -SKP.W + r() * SKP.W * 2, v = -SKP.H + r() * SKP.H * 2; if (skHM(u, v) > 0.3) risco(u, v, [INK, '#f4f1ea', '#d8413a', '#2f63b8'][k % 4]); }
     grain(g, w, h, 10, 8); }, 1536, 3072);
   T.anisotropy = 8; const pista = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: T, color: 0xcfccc6, roughness: 0.62 })); pista.receiveShadow = pista.castShadow = true; cityG.add(pista); nearCull(pista, 620, SK.x, SK.z);
@@ -3549,7 +3549,7 @@ function skatePost(c, dt) {
   }
 }
 // as pelúcias que ninguém está controlando andam de skate pela pista quando um jogador chega perto: cada uma numa linha de vai e volta
-const SKBOT = { on: false, L: [[[-7.9, -20.4], [-7.9, 15]], [[-0.5, -12.8], [-1, 6]], [[6.3, -19.6], [-3.5, -17.6]], [[5.5, 21.4], [-4.5, 14.5]]] };
+const SKBOT = { on: false, L: [[[-5.5, -19.7], [-5.5, 20.6]], [[0.3, 20.4], [0.3, -12.3]], [[2.6, -20.3], [0, -15.9]], [[6.6, -12], [6.6, 10.6]]] };
 function skBot(c) { if (MODE !== 'city' || !SK.on || c.controller || SESS.on) return null; const perto = players.some(pl => Math.hypot(pl.char.pos.x - SK.x, pl.char.pos.z - SK.z) < 78), B = c.skb || (c.skb = { k: 0, on: false, st: 0 });
   if (!perto) { if (B.on) { B.on = false; c.skating = false; c.board.visible = false; } return null; } if (c.hugT > 0 || c.hold || c.suck || c.rag) return null;
   const K = SK.k, livres = chars.filter(o => !o.controller), L = SKBOT.L[livres.indexOf(c) % SKBOT.L.length];
@@ -3559,7 +3559,7 @@ function skBot(c) { if (MODE !== 'city' || !SK.on || c.controller || SESS.on) re
   B.j = (B.j || 0) + 1; const pulo = B.j % 150 === 149 && c.onGround && sp > 8 && !(c.grad && Math.hypot(c.grad[0], c.grad[1]) > 0.15); return { x: dx / (d || 1), z: dz / (d || 1), head: 0, jump: pulo, power: false, skate: false, em: -1 }; }
 // em que parte da pista do Aterro o skate está (para os transfers e gaps)
 const SKZN = { n: 'Quarter Norte', s: 'Quarter Sul', i: 'Ilha', t: 'Torre', l: 'Cunha Norte', c: 'Cunha Sul', p: 'Pirâmide' };
-function skZona(x, z) { if (!SK.on) return ''; const u = (x - SK.x) / SK.k, v = (z - SK.z) / SK.k; if (Math.abs(u) > SKP.iu || Math.abs(v) > SKP.iv) return ''; if (u > 3.4 && v > 11.6 && v < 16.6) return 't'; if (v < -18.5 || (u > 5.3 && v < -17)) return 'n'; if (v > 18.5 || (u < -5 && v > 17.5)) return 's'; if (u > 5.3 && v < -2) return 'l'; if (Math.max(Math.abs(u + 5.5), Math.abs(v + 1.5)) < 2.7) return 'p'; if (skPD(u, v, SKP.ilha[0].p)[0] < 1.9) return 'i'; if (v > 3 && v < 12.8 && skPD(u, v, SKP.cobra)[1] > 0) return 'c'; return ''; }
+function skZona(x, z) { if (!SK.on) return ''; const u = (x - SK.x) / SK.k, v = (z - SK.z) / SK.k; if (Math.abs(u) > SKP.iu || Math.abs(v) > SKP.iv) return ''; if (u > 3.4 && v > 11.6 && v < 16.6) return 't'; if (v < -18.5 || (u > 5.3 && v < -17)) return 'n'; if (v > 18.5 || (u < -5.6 && v > 15.8)) return 's'; if (u > 5.3 && v < -2) return 'l'; if (Math.max(Math.abs(u + 5.5), Math.abs(v + 1.5)) < 2.7) return 'p'; if (skPD(u, v, SKP.ilha[0].p)[0] < 1.9) return 'i'; if (v > 3 && v < 12.8 && skPD(u, v, SKP.cobra)[1] > 0) return 'c'; return ''; }
 function skSpin(c) { const S = c.sk, n = Math.round(Math.abs(S.spin) / Math.PI) * 180; if (n > 0) skAdd(c, `${n}`, n * 1.1); S.spin = 0; }
 const SKT = new THREE.Vector3(), SKU = new THREE.Vector3(0, 1, 0), SKQ = new THREE.Quaternion();
 function skateAnim(c, dt) {
