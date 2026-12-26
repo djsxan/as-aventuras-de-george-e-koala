@@ -152,3 +152,10 @@ O pai contornou na prancheta o que está "no mesmo andar". Entendimento novo (su
 - Quarters norte ficam em cima do segundo andar (q.b = 0.7).
 - Descida ondulada da plataforma: 1,8 m, alinhada ao pé do quarter da borda (r 1,8); perfil meio reto meio S para não passar de 49 graus (senão vira "vertical" e lança).
 - Muro leste: fita lisa desenhada na frente do relevo (o relevo serrilha na diagonal).
+
+## Pista — defeitos visuais das fotos do pai (26/12, 15h)
+O pai joga no site (GitHub Pages) e manda prints. Defeitos e correções:
+- Borda serrilhada/ondulada onde a linha é curva ou diagonal (ponta do quarter oeste, pé do muro leste): a malha agora é COSTURADA nas linhas (cada vértice perto de um coping/muro é puxado para cima da linha, com UV corrigido). Lista de linhas em buildSkatepark (LN). Toda peça nova com borda diagonal deve entrar em LN.
+- Muro leste: 15 cm de inclinação, vértices no pé e no topo, normal fixa para fora, faixa de concreto liso riscada no canvas ao longo do muro (não por blocos). A fita separada foi removida.
+- Lateral da miniramp: voltou a ser parede reta (a ponta "suave" ficava torta); a entrada do fundo da miniramp continua livre.
+- Grafites dos quarters desceram para a parte menos em pé da transição (esticavam perto do coping).
