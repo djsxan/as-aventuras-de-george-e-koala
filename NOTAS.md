@@ -110,3 +110,9 @@ Nada disso foi construído ainda além do que já existia: aguardando o pai dize
 - Guarda-corpo dos decks altos agora segura de verdade (skParede: de deck > 1,1 m não se sai pelos fundos, a menos que esteja voando acima de 1 m do deck).
 - Drop do deck sul ao lado do paredão funciona. Subir no deck de skate pela ponta suave do quarter oeste NÃO funcionou partindo parado (volta para trás); a pé não foi testado.
 - Falta do vídeo: crista (spine), morro, muro preto vertical, borda curva baixa — esperando o pai marcar posição.
+
+## Pista — ajustes (26/12, 10h)
+- O pai mandou tirar: caixotes do segundo andar (pedra e caixa) e o corrimão amarelo que descia. Lição: não inventar obstáculo solto no segundo andar.
+- Descida do segundo andar para o térreo (abertura sul): agora ondulada (curva suave em S, skSm) e com 1,5 m, alinhada com o pé do quarter da borda ao lado (v 13.8).
+- Pirâmide (não aparece no vídeo) virou morro arredondado no mesmo lugar (raio 2 m, 0,7 m).
+- Leitura minha, a confirmar: "crista" do vídeo = braço da ilha (quarter de um lado, banco do outro); "muro preto" = beirada leste do segundo andar.
