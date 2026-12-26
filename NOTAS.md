@@ -210,3 +210,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Estimado/não garantido: posição e direção do caixote leste (na foto ele é diagonal e a plataforma real é mais larga; aqui ficou reto norte-sul em u=5.7 para não fechar a faixa leste); orientação do arco; comprimento da rampa de entrada. Não feito: meio-fio pintado em volta, cunha pontuda (J), pintura escura do banco da cobra.
 - Quem vem de fora a pé só entra pelo térreo (oeste, v -2.2..16.6; leste, v 17.2..20) ou pela rampa norte.
 - Tour: 75 pernas; as pernas "contorna por fora/entra na faixa leste" foram trocadas (agora há murinho).
+
+## Pista — curb no coping, junção nordeste, coping arredondado (26/12, 23h)
+- O pai mandou REMOVER o caixote leste: o que o vídeo mostra é uma ELEVAÇÃO NO PRÓPRIO COPING da cobra, e o lado de trás dessa elevação (oposto à rampa) forma um curb. Feito: skCurb(s) sobe o coping 0,4 m num trecho de 5 m do braço leste (v -5.4..-0.4), deck de 0,9 m e queda reta atrás (fita lisa + borda para grind em u=5.75). Lição: caixote solto em cima de plataforma = suspeitar; perguntar antes.
+- Junção nordeste (print dele): a ponta do quarter do nordeste terminava em parede com recuo ao lado do banco de 45°. Agora a transição continua e é cortada pelo plano de 45° (min dos dois), fechando a quina sem parede.
+- "Junção dos copings meio dura": os caminhos da ilha e do quarter norte/nordeste passam por skArred() (cada vértice vira uma curva de Bézier curta). Regra: nenhum caminho de coping com quina viva.
