@@ -159,3 +159,10 @@ O pai joga no site (GitHub Pages) e manda prints. Defeitos e correções:
 - Muro leste: 15 cm de inclinação, vértices no pé e no topo, normal fixa para fora, faixa de concreto liso riscada no canvas ao longo do muro (não por blocos). A fita separada foi removida.
 - Lateral da miniramp: voltou a ser parede reta (a ponta "suave" ficava torta); a entrada do fundo da miniramp continua livre.
 - Grafites dos quarters desceram para a parte menos em pé da transição (esticavam perto do coping).
+
+## Pista — marcações em vermelho/azul nos prints (26/12, 16h)
+Método que funciona: o pai manda print do jogo com VERMELHO no defeito e AZUL em como deve ficar. Meta dele: "tudo liso, integrado e coeso", sem textura estriando.
+- Plataforma: o azul mostrou que a beirada é um MURO CONTÍNUO que contorna a ponta norte da ilha (não existe banco norte). SKP.muro = contorno pela curva da ilha (deck de 1,2 m alargando até 2,4 m, SKP.wq) + SKP.leste. Para subir na plataforma: descida ondulada do sul ou transfer; para sair pelo norte/leste: cai do muro.
+- Paredes em FITA LISA (função fita em buildSkatepark): malha própria na frente do relevo, com tampa estreita. Usada no muro e na lateral oeste da miniramp. Parede nova que não seja reta nos eixos deve ganhar fita.
+- Ponta do quarter oeste: arco liso de 9 pontos (antes 4 pontos, dava vinco).
+- Colisão com o muro: bloqueio a 30 cm do pé para quem vem de fora + DESLIZE ao longo do muro (skDesliza) em vez de travar.
