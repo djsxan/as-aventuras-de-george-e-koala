@@ -184,3 +184,8 @@ O pai marcou: canal = térreo; corredor oeste/norte = andar 1; plataforma da cob
 - O código do muro (SKP.muro, fita, costura ML) continua lá mas só liga se HP > H2 + 0,05.
 - Miniramp: quarter norte nasce do andar (0,7) em toda a largura. Descida ondulada: 0,7 m em 1,3 m.
 Agora a pista tem: térreo (sul + canal) e um andar elevado (norte + corredor oeste até as rampas + tudo a leste da cobra).
+
+## Pista — combinado em 26/12, 19h
+- O "muro preto" do vídeo (3:00) é o PAREDÃO visto de trás/de lado, segundo o pai. Não existe muro leste. Não recriar.
+- Ordem: (1) o pai manda mais marcações com fotos; (2) adicionar elementos que faltam; (3) acertar o skate (transfer entre os quarters do norte, subida no deck do paredão). Acabamento fino depois dos elementos.
+- Escala/alturas: o pai acha boas por enquanto. Não mexer.
