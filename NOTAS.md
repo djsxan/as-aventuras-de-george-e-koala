@@ -196,3 +196,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Por fora: deck de 1,2 m e banco de 30 graus até o andar, com ombro e pé arredondados (sem quina = sem serrilhado).
 - Sombra das transições na textura: blocos de 4 px, sem corte seco.
 - Alturas e largura do deck são estimativa a partir do quadro (gente sentada no deck).
+
+## Pista — fotos de referência do pai e falha do coping (26/12, 21h)
+- O pai mandou prints de fotos de terceiros (Instagram) da pista real: usadas só como referência de FORMA. Não copiar as pinturas (o mural de rostos azuis é de um artista identificado na legenda) nem as pessoas.
+- O que as fotos mostram: o canto alto é um ARCO (o coping sobe em curva contínua até um pico e desce, tipo pálpebra), fundo (mais alto que um adulto no pico), com guarda-corpo amarelo atrás; há uma caixa/borda baixa no plano em frente; um morro arredondado perto.
+- skAlto virou um sino (cos²) centrado no ápice da curva (s = 18.9, meia-largura 8.5): pico 1,9 m.
+- Falha do coping marcada pelo pai: o tubo do coping da ilha tinha poucos pontos no braço reto e ficava fora da superfície onde a altura varia. Agora o tubo é amostrado a cada 0,5 m. Regra: coping com altura variável precisa de pontos a cada 0,5 m.
