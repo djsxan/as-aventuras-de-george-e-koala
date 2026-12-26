@@ -134,3 +134,8 @@ O pai: "mais fiel, mas voltou a ter construção estranha e não linear; faz o m
 - Muro leste: inclinado em 30 cm (some o serrilhado na diagonal); bloqueio explícito em skParede para quem vem da faixa.
 - Lateral oeste da transição sul da miniramp desce suave (não é mais parede para quem vem do piso sul).
 - Caixa do corredor oeste encostada na borda (u -7.85); banco de 45 a partir de u 6.9.
+
+## Pista — acabamento (26/12, 13h)
+- Textura "estriando": a textura é projetada de cima, então em parede vertical ela estica em listras. Correção: no fim do canvas da pista, toda célula com degrau > 0,45 m em 10 cm é pintada com concreto liso (faixa de 11 px). Não usar dois materiais por triângulo (dá dente de serra).
+- Normais da malha da pista calculadas pelo relevo exato (gradiente de skHM), não por computeVertexNormals: some o "dentinho" de sombra no topo das transições.
+- Muro leste com 20 cm de inclinação.

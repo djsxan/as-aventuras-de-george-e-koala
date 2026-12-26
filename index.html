@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 12h</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 13h</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -2331,7 +2331,7 @@ function skAndar2(u, v) { return u < SKP.iu && v >= -11.9 && v < 12.3 && skPD(u,
 function skHM(u, v) { // altura da pista em metros. Só peças padrão: quarter (arco de círculo + deck plano), banco reto, patamar plano
   if (Math.abs(u) > SKP.iu || Math.abs(v) > SKP.iv) return 0; let h = 0; const qt = (d, r, H) => H * (1 - Math.sqrt(Math.max(0, 1 - ((r - d) / r) ** 2))), H2 = SKP.H2, BK = SKP.BK, bk = (d) => H2 * Math.max(0, 1 - d / BK);
   for (const q of SKP.q) { const [bd, sd, , end] = skPD(u, v, q.p); if (q.nocap && end) continue; const d = bd * (sd * q.s > 0 ? 1 : -1), H = q.hf ? q.hf(u, v) : q.h; if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, H)); else if (d < 0 && d > -q.dk) h = Math.max(h, H); }
-  if (skAndar2(u, v)) h = Math.max(h, H2 * Math.min(1, skPD(u, v, SKP.leste)[0] / 0.3));   // o muro leste é levemente inclinado (30 cm) para a malha não serrilhar
+  if (skAndar2(u, v)) h = Math.max(h, H2 * Math.min(1, skPD(u, v, SKP.leste)[0] / 0.2));   // o muro leste é levemente inclinado (30 cm) para a malha não serrilhar
   else { const q = SKP.ilha[0], [bd, sd, t, end] = skPD(u, v, q.p), d = bd * (sd * q.s > 0 ? 1 : -1), f = Math.min(1, t * SKP.LI / 3), H = H2 * f * f * (3 - 2 * f);   // a ponta sul do braço desce suave até o piso (sem parede)
     if (end) { }
     else if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, H)); else if (d < 0 && !(v >= -11.9 && v < 12.3 && skPD(u, v, SKP.cobra)[1] > 0)) h = Math.max(h, -d < SKP.DK ? H : H * Math.max(0, 1 + (-d - SKP.DK) / -BK));                      // quarter por dentro; por fora deck plano e banco de 30 graus
@@ -3389,7 +3389,9 @@ function buildPereirao(cx, cz, D) { // as casas são as medidas pela prefeitura;
 
 function buildSkatepark() {
   const K = SK.k, W = SKP.W * 2 * K, H = SKP.H * 2 * K, res = 0.24, nu = Math.round(W / res), nv = Math.round(H / res), geo = new THREE.PlaneGeometry(W, H, nu, nv); geo.rotateX(-Math.PI / 2); geo.translate(SK.x, 0, SK.z); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const u = (p.getX(i) - SK.x) / K, v = (p.getZ(i) - SK.z) / K; p.setY(i, SK.y + skHM(u, v) * K + 0.05); }
-  geo.computeVertexNormals();
+  { const nn = geo.attributes.normal, e = 0.06; for (let i = 0; i < p.count; i++) { const u = (p.getX(i) - SK.x) / K, v = (p.getZ(i) - SK.z) / K, gx = clamp((skHM(u + e, v) - skHM(u - e, v)) / (2 * e), -4, 4), gz = clamp((skHM(u, v + e) - skHM(u, v - e)) / (2 * e), -4, 4), l = Math.hypot(gx, 1, gz); nn.setXYZ(i, -gx / l, 1 / l, -gz / l); } nn.needsUpdate = true; }
+
+
   const T = canvasTex((g, w, h) => { const sx = w / (SKP.W * 2), sy = h / (SKP.H * 2), X = (u) => (u + SKP.W) * sx, Y = (v) => (v + SKP.H) * sy, r = seeded(44), sl = (u, v) => Math.hypot(skHM(u + 0.12, v) - skHM(u - 0.12, v), skHM(u, v + 0.12) - skHM(u, v - 0.12)) / 0.24;
     g.fillStyle = '#cdcac2'; g.fillRect(0, 0, w, h); blotches(g, w, h, 110, ['rgba(255,255,255,.2)', 'rgba(110,105,95,.14)', 'rgba(160,150,135,.18)'], 14, 70, 4);
     // juntas das placas e rachaduras do piso
@@ -3411,7 +3413,8 @@ function buildSkatepark() {
     let sd = 300; const aoLongo = (P, s, r0, passo, alt) => { for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, nx = dz * s, nz = -dx * s, n = Math.max(1, Math.round(l / passo)); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, len = Math.min(l / n * 0.94, passo * 1.1); if (len < 1.1) continue; peca(a[0] + (b[0] - a[0]) * t + nx * r0, a[1] + (b[1] - a[1]) * t + nz * r0, Math.atan2(dz, dx), len, alt, sd++); } } };
     for (const q of SKP.q) aoLongo(q.p, q.s, q.r * 0.4, 2.9, q.r * 0.5); aoLongo(SKP.ilha[0].p, -1, 0.6, 2.4, 0.8); aoLongo([[3.6, 16], [8.2, 16]], 1, 0, 2.3, 0.9);
     for (let k = 0; k < 90; k++) { const u = -SKP.W + r() * SKP.W * 2, v = -SKP.H + r() * SKP.H * 2; if (skHM(u, v) > 0.3) risco(u, v, [INK, '#f4f1ea', '#d8413a', '#2f63b8'][k % 4]); }
-    grain(g, w, h, 10, 8); }, 1536, 3072);
+    grain(g, w, h, 10, 8);
+    g.fillStyle = 'rgb(184,180,171)'; for (let v = -SKP.iv; v < SKP.iv; v += 0.1) for (let u = -SKP.iu; u < SKP.iu; u += 0.1) { const hh = skHM(u, v); if (Math.abs(skHM(u + 0.1, v) - hh) > 0.45 || Math.abs(skHM(u, v + 0.1) - hh) > 0.45) g.fillRect(X(u) - 5, Y(v) - 5, 0.1 * sx + 11, 0.1 * sy + 11); } }, 1536, 3072); // paredes: cor lisa de concreto, senão a textura estica em listras
   T.anisotropy = 8; const pista = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: T, color: 0xcfccc6, roughness: 0.62 })); pista.receiveShadow = pista.castShadow = true; cityG.add(pista); nearCull(pista, 620, SK.x, SK.z);
   // bordas de metal, corrimãos e guarda-corpos amarelos: uma malha só
   const cop = new THREE.MeshStandardMaterial({ color: 0xb9c0c4, metalness: 0.85, roughness: 0.25 }), ps = [], wx = (u) => SK.x + u * K, wz = (v) => SK.z + v * K, wy = (hm) => SK.y + hm * K, YL = 0xe8b820, FE = 0x2e3236;
