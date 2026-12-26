@@ -116,3 +116,14 @@ Nada disso foi construído ainda além do que já existia: aguardando o pai dize
 - Descida do segundo andar para o térreo (abertura sul): agora ondulada (curva suave em S, skSm) e com 1,5 m, alinhada com o pé do quarter da borda ao lado (v 13.8).
 - Pirâmide (não aparece no vídeo) virou morro arredondado no mesmo lugar (raio 2 m, 0,7 m).
 - Leitura minha, a confirmar: "crista" do vídeo = braço da ilha (quarter de um lado, banco do outro); "muro preto" = beirada leste do segundo andar.
+
+## Pista — posições confirmadas pelas câmeras do pai (26/12, 11h)
+O pai marcou na prancheta de onde cada trecho do vídeo foi filmado. Leituras:
+- Crista (5:05/5:25 de D8 olhando SO; 6:05 de D8 olhando NE; 6:40 de E8 olhando SO): é a DIAGONAL da cobra + borda sul (a beirada do segundo andar com coping). Já existia; não mudou. O morro aparece atrás da ponta sudoeste: bate com o morro em (-6.3, 10.3).
+- Muro preto (3:00, câmera em F10 olhando norte) e borda curva (1:45, F7 olhando oeste): o segundo andar NÃO vai até a borda leste. Ele acaba num muro reto de 1 m (SKP.leste), curvo no trecho norte, e a leste corre uma faixa no térreo (u até 8.4) que leva ao banco de 45 do canto NE.
+- Caixa com borda (4:35, de A4 olhando leste): fica no corredor oeste, v ≈ -11. O curb virou essa caixa (1,1 x 3 m, 0,5 m) em (-7.6, -11.2).
+- Corrimão amarelo reto (3:20, de A6 olhando leste): em cima do deck do braço oeste da ilha, com o banco na frente (u -3.8, v -6.5..-3.3).
+- Corrimão descendo (3:10, de B5 olhando sul): na ponta sul do braço, acompanhando a descida (u -3.8, v 0.3..2.8).
+- Paredão (5:45, de E11 em cima da miniramp olhando sul): fica na ponta OESTE do quarter alto da miniramp; à esquerda (leste) o quarter faz canto curvo. O pai pediu o paredão um pouco mais longe da miniramp (u 1.2) — vale o pedido dele. Canto curvo sudeste ainda não feito.
+- Miniramp: o quarter norte nasce do segundo andar (u<6.2) e do térreo na faixa leste (u>6.2, 2 m de altura).
+- tour.py: 64 pernas, FALHAS 0. O piloto é burro (linha reta a toda): quando falha, ver primeiro se é o piloto.
