@@ -172,3 +172,8 @@ O azul do pai na foto 1 era o PERFIL de um quarter terminando reto: a transiçã
 Consequência: a ponta é uma parede virada para o norte entre u -7.3 e -6.2; quem desce o lado oeste encostado na borda bate nela. A linha oeste passa por u > -6.
 Também: tolerância da costura da malha 0.75 (somem os dentinhos sob o coping nas curvas); grafite da ilha mais baixo (esticava); pintura lisa só em degrau > 0,6 m.
 Lição: reproduzir SEMPRE o ângulo exato da foto do pai antes de dizer que consertou.
+
+## Pista — correção do lugar errado (26/12, 18h)
+ERRO MEU: a foto 937 do pai era a ponta do quarter NORDESTE (perna leste do quarter norte, F3-F4), vista do norte olhando para o sul — não a ponta do quarter oeste. Guarda-corpo amarelo à esquerda + coping acabando = pode ser qualquer um dos dois; perguntar ou conferir no minimapa do print (o ponto do jogador aparece nele).
+- Quarter oeste (sudoeste): REVERTIDO para o arco liso em que a rampa acompanha a curva do coping (o pai disse que estava perfeito).
+- Quarter nordeste: a ponta termina reta, só com o perfil do quarter. O banco de 45 voltou a ficar só atrás do coping (u > 7.5); eu tinha alargado para 6.9 por conta própria e era isso que aparecia como triângulo na frente da rampa.

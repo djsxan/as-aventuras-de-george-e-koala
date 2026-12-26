@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 17h</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 18h</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -2319,7 +2319,7 @@ const SK = { x: 0, z: 0, k: 1.9, on: false, rot: 0 };
 const skSm = (f) => { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); }; // subida suave de 0 a 1: as pontas dos quarters descem até o piso em vez de acabar em parede
 const SKP = {
   W: 13, H: 27.5, iu: 8.4, iv: 23.3, H2: 0.7, HP: 1.4, T30: 0.577, DK: 1.2, // H2 = segundo andar (todo o norte e a faixa leste); HP = plataforma da cobra; T30 = inclinação dos bancos (30 graus)
-  q: [{ p: [[-8.3, -21.4], [-4.75, -21.4]], h: 1.2, r: 2, s: -1, dk: 2, nocap: 1, b: 0.7 }, { p: [[-2.6, -22.1], [4.9, -22.1], [6, -22], [7, -21.3], [7.5, -20.2], [7.5, -17.9]], h: 1.5, r: 2.2, s: -1, dk: 1.3, nocap: 1, b: 0.7 }, { p: [[-8.4, 16.6], [-8.19, 16.62], [-7.98, 16.68], [-7.79, 16.79], [-7.62, 16.92], [-7.49, 17.09], [-7.38, 17.28], [-7.32, 17.49], [-7.3, 17.7], [-7.3, 19.2], [-7.24, 19.79], [-7.07, 20.35], [-6.79, 20.87], [-6.42, 21.32], [-5.97, 21.69], [-5.45, 21.97], [-4.89, 22.14], [-4.3, 22.2], [-3.1, 22.2], [-1.6, 22.2], [0.1, 22.2], [2.3, 22.2], [3.5, 22.2], [3.9, 22.2], [4.3, 22.2], [8.4, 22.2]], h: 1.5, r: 2.2, s: 1, dk: 1.2, nocap: 1, corte: 0.1, la: 1.73, hf: (u, v) => 1.5 + 0.5 * skSm((u - 3.5) / 0.8) }],
+  q: [{ p: [[-8.3, -21.4], [-4.75, -21.4]], h: 1.2, r: 2, s: -1, dk: 2, nocap: 1, b: 0.7 }, { p: [[-2.6, -22.1], [4.9, -22.1], [6, -22], [7, -21.3], [7.5, -20.2], [7.5, -17.9]], h: 1.5, r: 2.2, s: -1, dk: 1.3, nocap: 1, b: 0.7 }, { p: [[-8.4, 16.6], [-8.19, 16.62], [-7.98, 16.68], [-7.79, 16.79], [-7.62, 16.92], [-7.49, 17.09], [-7.38, 17.28], [-7.32, 17.49], [-7.3, 17.7], [-7.3, 19.2], [-7.24, 19.79], [-7.07, 20.35], [-6.79, 20.87], [-6.42, 21.32], [-5.97, 21.69], [-5.45, 21.97], [-4.89, 22.14], [-4.3, 22.2], [-3.1, 22.2], [-1.6, 22.2], [0.1, 22.2], [2.3, 22.2], [3.5, 22.2], [3.9, 22.2], [4.3, 22.2], [8.4, 22.2]], h: 1.5, r: 2.2, s: 1, dk: 1.2, nocap: 1, corte: 0.1, hf: (u, v) => 1.5 + 0.5 * skSm((u - 3.5) / 0.8) }],
   ilha: [{ p: [[-3.2, 3], [-3.2, -12.4], [-2.6, -13.4], [-1.4, -14], [-0.2, -14.1], [1.1, -13.4], [1.9, -11.9], [3.1, -9.5], [4.3, -7.2], [4.85, -5.6], [4.85, 2.4], [2.6, 4.4], [-2.9, 9.4], [-3.2, 10.3], [-3.1, 11.6], [-2.4, 12.2], [-0.6, 12.3], [1.4, 12.3]], h: [1, 1], r: 1.5, w: 1.2, s: -1 }],
   leste: [[4.3, -11.9], [5.5, -9.5], [6.5, -7.2], [6.9, -5.6], [6.9, 1.5], [6.2, 3.5], [6.2, 13.5]], // beirada leste da plataforma: muro reto; a leste dele corre a faixa do segundo andar
   cobra: [[1.9, -11.9], [3.1, -9.5], [4.3, -7.2], [4.85, -5.6], [4.85, 2.4], [2.6, 4.4], [-2.9, 9.4], [-3.2, 10.3], [-3.1, 11.6], [-2.4, 12.2], [-0.6, 12.3], [3.4, 12.3]],
@@ -2349,7 +2349,7 @@ function skHM(u, v) { // altura da pista em metros. Só peças padrão: quarter 
     if (end) { }
     else if (d >= 0 && d < r) h = Math.max(h, qt(d, r, H)); else if (d < 0 && !(v >= -11.9 && v < 12.3 && skPD(u, v, SKP.cobra)[1] > 0)) { const s = t * SKP.LI; if (s < 15.4) h = Math.max(h, -d < SKP.DK ? H : H - (-d - SKP.DK) * T); else if (s < 17.5) { if (-d < SKP.wq(s)) h = Math.max(h, H); } else { const m = skPD(u, v, SKP.muro); if (m[1] < 0) h = Math.max(h, b + (H - b) * Math.min(1, m[0] / 0.15)); } }
   }
-  if (u > 6.9 && v < -16.4 && v >= -17.9) h = Math.max(h, H2 - 16.4 - v);
+  if (u > 7.5 && v < -16.4 && v >= -17.9) h = Math.max(h, H2 - 16.4 - v);
   { const m = Math.hypot(u - 5.2, v + 15.4); if (m < 2.3) h = Math.max(h, H2 + 0.45 * (1 - skSm(m / 2.3))); }
   if (u > 3.4) { if (u > 6.2 && v >= 12 && v < 13.5) h = Math.max(h, H2 + qt(13.5 - v, 1.5, 2 - H2)); else if (u <= 6.2 && v >= 12.3 && v < 13.5) h = Math.max(h, HP + qt(13.5 - v, 1.2, 2 - HP)); else if (v >= 13.5 && v <= 15) h = Math.max(h, 2); else if (v > 15 && v < 17.2) h = Math.max(h, qt(v - 15, 2.2, 2)); }
   else if (u > 1.4 && v >= 12.3 && v < 14.1) h = Math.max(h, HP * (1 - (skSm((v - 12.3) / 1.8) + (v - 12.3) / 1.8) / 2));
@@ -3448,7 +3448,7 @@ function buildSkatepark() {
     const fita = (L, e = 0.08) => { const P = []; for (let i = 0; i < L.length - 1; i++) { const a = L[i], b = L[i + 1], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.25)); for (let k = 0; k < n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } P.push(L[L.length - 1]);
       const pos = [], idx = []; P.forEach((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / l, nz = -(b[0] - a[0]) / l, lo = skHM(q[0] + nx * (e + 0.08), q[1] + nz * (e + 0.08)), hi = Math.max(lo, skHM(q[0] - nx * 0.2, q[1] - nz * 0.2)); pos.push(wx(q[0] + nx * e), wy(lo) - 0.03, wz(q[1] + nz * e), wx(q[0] + nx * e), wy(hi) + 0.065, wz(q[1] + nz * e), wx(q[0] - nx * 0.2), wy(hi) + 0.065, wz(q[1] - nz * 0.2)); if (i) { const o = (i - 1) * 3, r = i * 3; idx.push(o, o + 1, r, r, o + 1, r + 1, o + 1, o + 2, r + 1, r + 1, o + 2, r + 2); } });
       const gm = new THREE.BufferGeometry(); gm.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gm.setIndex(idx); gm.computeVertexNormals(); const m = new THREE.Mesh(gm, new THREE.MeshStandardMaterial({ color: 0xbcb8af, roughness: 0.75, side: THREE.DoubleSide })); m.receiveShadow = true; cityG.add(m); nearCull(m, 620, SK.x, SK.z); };
-    fita(SKP.muro); fita([[3.4, 17.2], [3.4, 12.3]]); fita(SKP.q[2].p.slice(1, 9).concat([[-7.3, 17.7]]), 0.16); }
+    fita(SKP.muro); fita([[3.4, 17.2], [3.4, 12.3]]); }
   // postes altos de refletores em volta, bancos e a placa
   for (const [u, v] of [[-13.6, -20], [-13.6, -7], [-13.6, 6], [-13.6, 19], [12.2, -21], [12.2, 2], [12.2, 21]]) { const x = wx(u), z = wz(v), y = terrainH(x, z); ps.push([cy(0.2, 0.3, 17, 8), 0xbdb8ab, x, y + 8.5, z], [bx(0.18, 0.18, 2.6), 0x6e7376, x, y + 17, z]); for (const s of [-1, -0.34, 0.34, 1]) ps.push([bx(0.62, 0.42, 0.5), 0x3a3f43, x - Math.sign(u) * 0.2, y + 16.7, z + s * 1.15, 0, 0, Math.sign(u) * 0.5]); occCircle(x, z, 0.5, 1); }
   const fm = mesh(fuse(ps), VC(), 0, 0, 0, cityG); nearCull(fm, 620, SK.x, SK.z, 60);
