@@ -189,3 +189,10 @@ Agora a pista tem: térreo (sul + canal) e um andar elevado (norte + corredor oe
 - O "muro preto" do vídeo (3:00) é o PAREDÃO visto de trás/de lado, segundo o pai. Não existe muro leste. Não recriar.
 - Ordem: (1) o pai manda mais marcações com fotos; (2) adicionar elementos que faltam; (3) acertar o skate (transfer entre os quarters do norte, subida no deck do paredão). Acabamento fino depois dos elementos.
 - Escala/alturas: o pai acha boas por enquanto. Não mexer.
+
+## Pista — canto alto na ponta norte da ilha (26/12, 20h)
+O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente sentada; a pintura é de outro artista, NÃO copiar) e um esboço azul por cima do jogo: a ponta norte da ilha (C3-E5) sobe.
+- Coping da ilha: 0,7 m nos braços, sobe até SKP.HA = 1,9 m na curva norte (skAlto: sobe de s=9 a 14.5, cheio até 23.5, desce até 29). Raio da transição 1,3 → 2,2.
+- Por fora: deck de 1,2 m e banco de 30 graus até o andar, com ombro e pé arredondados (sem quina = sem serrilhado).
+- Sombra das transições na textura: blocos de 4 px, sem corte seco.
+- Alturas e largura do deck são estimativa a partir do quadro (gente sentada no deck).
