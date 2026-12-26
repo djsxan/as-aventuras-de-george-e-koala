@@ -50,7 +50,8 @@ function setMode(m){mode=m;$('bPen').setAttribute('aria-pressed',m==='pen');$('b
 $('bPen').onclick=()=>setMode('pen');$('bNote').onclick=()=>setMode('note');
 $('bUndo').onclick=()=>{if(strokes.length)strokes.pop();else notes.pop();save();list();draw()};
 $('bClear').onclick=()=>{strokes=[];notes=[];save();list();draw();msg('Tudo limpo.')};
-$('bSave').onclick=()=>{draw(true);const a=document.createElement('a');a.download='pista-marcada.png';a.href=c.toDataURL('image/png');a.click();draw();msg('Imagem baixada. Anexe na conversa.')};
-$('bCopy').onclick=()=>{draw(true);c.toBlob(async b=>{draw();try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);msg('Imagem copiada. Cole na conversa.')}catch(e){msg('Não consegui copiar aqui. Use Baixar imagem.')}},'image/png')};
+function expo(){draw();const L=[];notes.forEach((n,i)=>{const w=(n.t||'').split(' ');let l=(i+1)+'. ';for(const x of w){if((l+x).length>92){L.push(l);l='    '}l+=x+' '}L.push(l)});const o=document.createElement('canvas');o.width=c.width;o.height=c.height+(L.length?L.length*20+26:0);const q=o.getContext('2d');q.fillStyle='#fffaf0';q.fillRect(0,0,o.width,o.height);q.drawImage(c,0,0);q.fillStyle='#23423a';q.font='14px system-ui,sans-serif';L.forEach((l,i)=>q.fillText(l,12,c.height+26+i*20));return o}
+$('bSave').onclick=()=>{const a=document.createElement('a');a.download='pista-marcada.png';a.href=expo().toDataURL('image/png');a.click();msg('Imagem baixada. Anexe na conversa.')};
+$('bCopy').onclick=()=>{expo().toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);msg('Imagem copiada. Cole na conversa.')}catch(e){msg('Não consegui copiar aqui. Use Baixar imagem.')}},'image/png')};
 img.onload=()=>{try{const d=JSON.parse(localStorage.getItem('caneta-pista-4')||'null');if(d){strokes=d.strokes||[];notes=d.notes||[]}}catch(e){}list();draw()};img.src=IMG;
 </script></body></html>
