@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 11h</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 12h</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -2331,25 +2331,25 @@ function skAndar2(u, v) { return u < SKP.iu && v >= -11.9 && v < 12.3 && skPD(u,
 function skHM(u, v) { // altura da pista em metros. Só peças padrão: quarter (arco de círculo + deck plano), banco reto, patamar plano
   if (Math.abs(u) > SKP.iu || Math.abs(v) > SKP.iv) return 0; let h = 0; const qt = (d, r, H) => H * (1 - Math.sqrt(Math.max(0, 1 - ((r - d) / r) ** 2))), H2 = SKP.H2, BK = SKP.BK, bk = (d) => H2 * Math.max(0, 1 - d / BK);
   for (const q of SKP.q) { const [bd, sd, , end] = skPD(u, v, q.p); if (q.nocap && end) continue; const d = bd * (sd * q.s > 0 ? 1 : -1), H = q.hf ? q.hf(u, v) : q.h; if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, H)); else if (d < 0 && d > -q.dk) h = Math.max(h, H); }
-  if (skAndar2(u, v)) h = Math.max(h, H2);
+  if (skAndar2(u, v)) h = Math.max(h, H2 * Math.min(1, skPD(u, v, SKP.leste)[0] / 0.3));   // o muro leste é levemente inclinado (30 cm) para a malha não serrilhar
   else { const q = SKP.ilha[0], [bd, sd, t, end] = skPD(u, v, q.p), d = bd * (sd * q.s > 0 ? 1 : -1), f = Math.min(1, t * SKP.LI / 3), H = H2 * f * f * (3 - 2 * f);   // a ponta sul do braço desce suave até o piso (sem parede)
     if (end) { }
     else if (d >= 0 && d < q.r) h = Math.max(h, qt(d, q.r, H)); else if (d < 0 && !(v >= -11.9 && v < 12.3 && skPD(u, v, SKP.cobra)[1] > 0)) h = Math.max(h, -d < SKP.DK ? H : H * Math.max(0, 1 + (-d - SKP.DK) / -BK));                      // quarter por dentro; por fora deck plano e banco de 30 graus
     if (v < -11.9 && u > 1.9 && u < 4.3) h = Math.max(h, bk(-11.9 - v)); }                                                         // banco norte do segundo andar
-  if (u > 7.2 && v < -16.4 && v >= -17.9) h = Math.max(h, -16.4 - v);                                                   // banco de 45 graus que sobe até o deck do quarter nordeste
-  if (u > 3.4) { if (u > 6.2 && v >= 11.5 && v < 13.5) h = Math.max(h, qt(13.5 - v, 2, 2)); else if (u <= 6.2 && v >= 12 && v < 13.5) h = Math.max(h, H2 + qt(13.5 - v, 1.5, 1)); else if (v >= 13.5 && v <= 15) h = Math.max(h, 2); else if (v > 15 && v < 17.2) h = Math.max(h, qt(v - 15, 2.2, 2)); }   // miniramp: deck de 2 m com quarter dos dois lados (o do norte nasce no segundo andar)
+  if (u > 6.9 && v < -16.4 && v >= -17.9) h = Math.max(h, -16.4 - v);                                                   // banco de 45 graus que sobe até o deck do quarter nordeste
+  if (u > 3.4) { if (u > 6.2 && v >= 11.5 && v < 13.5) h = Math.max(h, qt(13.5 - v, 2, 2)); else if (u <= 6.2 && v >= 12 && v < 13.5) h = Math.max(h, H2 + qt(13.5 - v, 1.5, 1)); else if (v >= 13.5 && v <= 15) h = Math.max(h, 2); else if (v > 15 && v < 17.2) h = Math.max(h, qt(v - 15, 2.2, 2) * skSm((u - 3.4) / 1.4)); }   // miniramp: deck de 2 m com quarter dos dois lados (o do norte nasce no segundo andar)
   else if (u > 1.4 && v >= 12.3 && v < 13.8) h = Math.max(h, H2 * (1 - skSm((v - 12.3) / 1.5)));                                          // abertura no coping: banco que desce do segundo andar na direção do paredão
   if (Math.abs(u - 1.2) < 1.1 && v >= 22.2 && v < 22.7) h = Math.max(h, 3.8);                                             // o paredão: laje alta em cima do quarter sul
   { const m = Math.hypot(u + 6.3, v - 10.3); if (m < 2) h = Math.max(h, 0.7 * (1 - skSm(m / 2))); }                                                // pirâmide
-  if (Math.abs(u + 7.6) < 0.55 && Math.abs(v + 11.2) < 1.5) h = Math.max(h, 0.5);
+  if (Math.abs(u + 7.85) < 0.55 && Math.abs(v + 11.2) < 1.5) h = Math.max(h, 0.5);
   return h;
 }
 // tudo o que dá para deslizar: [tipo, pontos [u, v, altura em metros]]
 function skRails() {
   const R = [], offs = (P, o) => P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] + (b[1] - a[1]) / l * o, p[1] - (b[0] - a[0]) / l * o]; }), len = (P) => { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return L; };
   for (const q of SKP.q) { const P = q.p.map(p => [p[0], p[1], q.hf ? q.hf(p[0], p[1]) : q.h]), i = q.corte ? P.findIndex(p => p[0] === q.corte) : -1; if (i > 0) R.push(['coping', P.slice(0, i + 1)], ['coping', P.slice(i + 1)]); else R.push(['coping', P]); }
-  R.push(['coping', [[-3.2, 3, 0], [-3.2, 1.5, 0.5], [-3.2, 0, 1]].concat(SKP.ilha[0].p.slice(1).map(p => [p[0], p[1], SKP.H2]))], ['coping', [[3.5, 15, 2], [8.3, 15, 2]]], ['coping', [[3.5, 13.5, 2], [8.3, 13.5, 2]]], ['corrimao', Object.assign([[-3.8, -6.5, SKP.H2 + 0.4], [-3.8, -3.3, SKP.H2 + 0.4]], { cor: 0xe2b21f })], ['corrimao', Object.assign([[-3.8, 0.3, 1.36], [-3.8, 2.8, 0.45]], { cor: 0xe2b21f })], ['borda', SKP.leste.map(p => [p[0], p[1], SKP.H2])]);
-  for (const s of [-1, 1]) R.push(['borda', [[-7.6 + s * 0.55, -12.7, 0.5], [-7.6 + s * 0.55, -9.7, 0.5]]]);
+  R.push(['coping', [[-3.2, 3, 0], [-3.2, 1.5, 0.5], [-3.2, 0, 1]].concat(SKP.ilha[0].p.slice(1).map(p => [p[0], p[1], SKP.H2]))], ['coping', [[3.5, 15, 2], [8.3, 15, 2]]], ['coping', [[3.5, 13.5, 2], [8.3, 13.5, 2]]], ['corrimao', Object.assign([[-3.8, -6.5, SKP.H2 + 0.4], [-3.8, -3.3, SKP.H2 + 0.4]], { cor: 0xe2b21f })], ['corrimao', Object.assign([[-3.8, 0.3, 1.36], [-3.8, 2.8, 0.45]], { cor: 0xe2b21f })], ['borda', SKP.leste.map(p => [p[0] - 0.3, p[1], SKP.H2])]);
+  for (const s of [-1, 1]) R.push(['borda', [[-7.85 + s * 0.55, -12.7, 0.5], [-7.85 + s * 0.55, -9.7, 0.5]]]);
   R.push(['amarelo', [[-8.3, -23.2, 2.2], [-4.8, -23.2, 2.2]]], ['amarelo', [[-2.5, -23.2, 2.5], [8.3, -23.2, 2.5]]], ['amarelo', [[8.3, -23.2, 2.5], [8.3, -18, 2.5]]], ['amarelo', [[-8.3, 23.2, 2.5], [-1.7, 23.2, 2.5]]], ['amarelo', [[2, 23.2, 2.5], [8.3, 23.2, 2.5]]], ['amarelo', [[-8.3, 17, 2.5], [-8.3, 23.2, 2.5]]], ['amarelo', [[8.3, 13.6, 3], [8.3, 14.9, 3]]]);
   return R;
 }
@@ -2360,7 +2360,7 @@ function skateH(x, z) {
   return h * K + (SK.y - terrainH(x, z));
 }
 // parede de verdade: degrau alto e seco (fundo da ilha, lateral da torre, ponta de quarter, muro da cunha) barra quem vem por baixo; transição e borda baixa passam
-function skParede(x0, z0, x1, z1, pe) { if (!SK.on) return false; const K = SK.k, u0 = (x0 - SK.x) / K, v0 = (z0 - SK.z) / K, u1 = (x1 - SK.x) / K, v1 = (z1 - SK.z) / K; if (Math.max(Math.abs(u0), Math.abs(u1)) > SKP.iu + 1 || Math.max(Math.abs(v0), Math.abs(v1)) > SKP.iv + 1) return false; let a = skHM(u0, v0); if (a > 1.1 && pe < SK.y + (a + 1) * K && Math.abs(u0) <= SKP.iu && Math.abs(v0) <= SKP.iv && (Math.abs(u1) > SKP.iu || Math.abs(v1) > SKP.iv)) return true; for (let i = 1; i <= 6; i++) { const b = skHM(u0 + (u1 - u0) * i / 6, v0 + (v1 - v0) * i / 6); if (b - a > 0.3 && SK.y + b * K > pe + 0.6) return true; a = b; } return false; }
+function skParede(x0, z0, x1, z1, pe) { if (!SK.on) return false; const K = SK.k, u0 = (x0 - SK.x) / K, v0 = (z0 - SK.z) / K, u1 = (x1 - SK.x) / K, v1 = (z1 - SK.z) / K; if (Math.max(Math.abs(u0), Math.abs(u1)) > SKP.iu + 1 || Math.max(Math.abs(v0), Math.abs(v1)) > SKP.iv + 1) return false; let a = skHM(u0, v0); if (v1 > -11.9 && v1 < 12.3 && pe < SK.y + 0.6 * K) { const e = skPD(u1, v1, SKP.leste), f = skPD(u0, v0, SKP.leste); if (f[1] > 0 && f[0] >= e[0] && e[1] > 0 && e[0] < 0.3 && !e[3]) return true; if (f[1] > 0 && e[1] < 0 && skPD(u1, v1, SKP.cobra)[1] > 0 && Math.abs(u1 - u0) < 1) return true; } if (a > 1.1 && pe < SK.y + (a + 1) * K && Math.abs(u0) <= SKP.iu && Math.abs(v0) <= SKP.iv && (Math.abs(u1) > SKP.iu || Math.abs(v1) > SKP.iv)) return true; for (let i = 1; i <= 6; i++) { const b = skHM(u0 + (u1 - u0) * i / 6, v0 + (v1 - v0) * i / 6); if (b - a > 0.3 && SK.y + b * K > pe + 0.6) return true; a = b; } return false; }
 const ESC = { on: false }; // escadaria da igreja: rampa que o jogador sobe
 function escH(x, z, t) { const dx = x - ESC.x, dz = z - ESC.z; if (dx * dx + dz * dz > 700) return 0; const u = dx * ESC.c - dz * ESC.s, v = dx * ESC.s + dz * ESC.c; if (Math.abs(u) > ESC.w || v < -6 || v > ESC.d) return 0; return Math.max(0, ESC.top - (v > 0 ? v / ESC.d * ESC.h : 0) - t); }
 const PNT = { on: false }; // passarela do Aterro: laje em arco por onde o jogador atravessa as pistas
@@ -3419,7 +3419,7 @@ function buildSkatepark() {
   for (const [t, P] of skRails()) { if (t === 'coping') { const c = new THREE.CatmullRomCurve3(P.map(([u, v, hh]) => V(wx(u), wy(hh) + 0.1, wz(v))), false, 'catmullrom', 0.2), o = mesh(new THREE.TubeGeometry(c, P.length * 8, 0.13, 6), cop, 0, 0, 0, cityG); o.castShadow = false; nearCull(o, 420, SK.x, SK.z); }
     else if (t === 'corrimao') { const a = P[0], b = P[P.length - 1]; barra(a, b, 0.11, (P.cor || FE)); for (const q of [0.08, 0.92]) { const u = a[0] + (b[0] - a[0]) * q, v = a[1] + (b[1] - a[1]) * q, top = a[2] + (b[2] - a[2]) * q, base = skHM(u, v); ps.push([cy(0.08, 0.08, (top - base) * K, 6), (P.cor || FE), wx(u), wy((top + base) / 2), wz(v)], [bx(0.9, 0.06, 0.2), (P.cor || FE), wx(u), wy(base) + 0.06, wz(v)]); } }
     else if (t === 'amarelo') { const a = P[0], b = P[1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 1.7)), base = a[2] - 1; barra(a, b, 0.09, YL); barra([a[0], a[1], a[2] - 0.5], [b[0], b[1], b[2] - 0.5], 0.07, YL); for (let k = 0; k <= n; k++) ps.push([cy(0.09, 0.09, K, 6), YL, wx(a[0] + (b[0] - a[0]) * k / n), wy(base + 0.5), wz(a[1] + (b[1] - a[1]) * k / n)]); } }
-  ps.push([bx(1.14 * K, 0.52 * K, 3.04 * K), 0xb9b5aa, wx(-7.6), wy(0.26) + 0.05, wz(-11.2)], [bx(1.18 * K, 0.05, 3.08 * K), 0x8f9498, wx(-7.6), wy(0.52) + 0.07, wz(-11.2)]); // o curb é uma peça de quina reta
+  ps.push([bx(1.14 * K, 0.52 * K, 3.04 * K), 0xb9b5aa, wx(-7.85), wy(0.26) + 0.05, wz(-11.2)], [bx(1.18 * K, 0.05, 3.08 * K), 0x8f9498, wx(-7.85), wy(0.52) + 0.07, wz(-11.2)]); // o curb é uma peça de quina reta
   // postes altos de refletores em volta, bancos e a placa
   for (const [u, v] of [[-13.6, -20], [-13.6, -7], [-13.6, 6], [-13.6, 19], [12.2, -21], [12.2, 2], [12.2, 21]]) { const x = wx(u), z = wz(v), y = terrainH(x, z); ps.push([cy(0.2, 0.3, 17, 8), 0xbdb8ab, x, y + 8.5, z], [bx(0.18, 0.18, 2.6), 0x6e7376, x, y + 17, z]); for (const s of [-1, -0.34, 0.34, 1]) ps.push([bx(0.62, 0.42, 0.5), 0x3a3f43, x - Math.sign(u) * 0.2, y + 16.7, z + s * 1.15, 0, 0, Math.sign(u) * 0.5]); occCircle(x, z, 0.5, 1); }
   const fm = mesh(fuse(ps), VC(), 0, 0, 0, cityG); nearCull(fm, 620, SK.x, SK.z, 60);

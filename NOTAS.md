@@ -127,3 +127,10 @@ O pai marcou na prancheta de onde cada trecho do vídeo foi filmado. Leituras:
 - Paredão (5:45, de E11 em cima da miniramp olhando sul): fica na ponta OESTE do quarter alto da miniramp; à esquerda (leste) o quarter faz canto curvo. O pai pediu o paredão um pouco mais longe da miniramp (u 1.2) — vale o pedido dele. Canto curvo sudeste ainda não feito.
 - Miniramp: o quarter norte nasce do segundo andar (u<6.2) e do térreo na faixa leste (u>6.2, 2 m de altura).
 - tour.py: 64 pernas, FALHAS 0. O piloto é burro (linha reta a toda): quando falha, ver primeiro se é o piloto.
+
+## Pista — limpeza depois das câmeras (26/12, 12h)
+O pai: "mais fiel, mas voltou a ter construção estranha e não linear; faz o mesmo de mais cedo". Regra: toda vez que entrar peça nova, repetir a limpeza — peças padrão, sem parede de frente para linha, andar a pista inteira.
+- Nova ferramenta /tmp/real/audit.py: varre a pista e lista toda parede/degrau > 0,45 m em 20 cm, com posição e direção. Conferir a lista a cada mudança: só podem sobrar topos de quarter, pontas retas dos quarters norte (pedido do pai), caixa, paredão, muro leste (paralelo à faixa) e a lateral da miniramp.
+- Muro leste: inclinado em 30 cm (some o serrilhado na diagonal); bloqueio explícito em skParede para quem vem da faixa.
+- Lateral oeste da transição sul da miniramp desce suave (não é mais parede para quem vem do piso sul).
+- Caixa do corredor oeste encostada na borda (u -7.85); banco de 45 a partir de u 6.9.
