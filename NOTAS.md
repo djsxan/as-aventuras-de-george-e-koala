@@ -139,3 +139,16 @@ O pai: "mais fiel, mas voltou a ter construção estranha e não linear; faz o m
 - Textura "estriando": a textura é projetada de cima, então em parede vertical ela estica em listras. Correção: no fim do canvas da pista, toda célula com degrau > 0,45 m em 10 cm é pintada com concreto liso (faixa de 11 px). Não usar dois materiais por triângulo (dá dente de serra).
 - Normais da malha da pista calculadas pelo relevo exato (gradiente de skHM), não por computeVertexNormals: some o "dentinho" de sombra no topo das transições.
 - Muro leste com 20 cm de inclinação.
+
+## Pista — os andares de verdade (26/12, 14h) — MUDANÇA GRANDE
+O pai contornou na prancheta o que está "no mesmo andar". Entendimento novo (substitui o anterior):
+- TÉRREO (0): todo o sul, o canal dentro da ilha, o fundo da miniramp.
+- SEGUNDO ANDAR (SKP.H2 = 0,7 m): TODO o norte (dos quarters norte até a ilha), o corredor oeste até v ≈ -3.8, e a faixa leste até a miniramp. Função skPiso(u,v).
+- PLATAFORMA DA COBRA (SKP.HP = 1,4 m): entre o coping da cobra e o muro leste. O muro (0,7 m) separa a plataforma da faixa leste.
+- Rampas segundo andar -> térreo: (a) corredor oeste, v -3.8..-2.2: duas rampas lado a lado (≤ 30 graus) com o ÚNICO corrimão amarelo entre elas; (b) saída norte pelo vão entre os dois quarters: o piso desce suave para fora da pista (a calçada em volta acompanha o nível, caindo a zero em 3,5 m).
+- Coping da ilha: braço oeste no nível do segundo andar (flush com o piso do corredor ao norte), sobe na curva até 1,4 m na cobra (skHq).
+- Calombo (0,45 m, raio 2,3) em (5.2, -15.4), ligando o banco de 45, a ponta do quarter NE e o banco norte da plataforma.
+- Quarter oeste (sudoeste): a ponta norte do coping faz curva para a borda oeste e a rampa acompanha (sem ponta em rampa suave).
+- Quarters norte ficam em cima do segundo andar (q.b = 0.7).
+- Descida ondulada da plataforma: 1,8 m, alinhada ao pé do quarter da borda (r 1,8); perfil meio reto meio S para não passar de 49 graus (senão vira "vertical" e lança).
+- Muro leste: fita lisa desenhada na frente do relevo (o relevo serrilha na diagonal).
