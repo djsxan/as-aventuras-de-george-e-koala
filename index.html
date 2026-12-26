@@ -179,6 +179,7 @@ body:not(.solo) .hint{width:calc(50% - 130px)}body:not(.solo) #h1{left:24px}body
 body.menu #miniBox{display:none}body.touchOn #miniBox,body.touchOn:not(.solo) #miniBox{bottom:14px;top:auto;left:14px;right:auto;transform:none;width:108px;height:108px;padding:5px}body.touchOn #minimap{width:100%;height:100%;border:0}body.touchOn .toast{top:42%}body.touchOn .combo{bottom:78px}
 /* ajudas */
 #mcard{position:fixed;top:72px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;max-width:min(470px,calc(100vw - 40px));padding:9px 20px 9px 11px;border-radius:22px;background:rgba(255,250,240,.96);box-shadow:var(--sh);z-index:4;pointer-events:none}#mcard[hidden],#albBtn[hidden]{display:none}#mcard i{flex:none;width:44px;height:44px;border-radius:50%;background:#fbe6bb;font:normal 25px/44px var(--f2);text-align:center;box-shadow:0 0 0 2px var(--gold)}#mcard b{display:block;font:600 18px/1.15 var(--f1);color:var(--deep)}#mcard span{font:700 14.5px/1.3 var(--f2);text-wrap:balance}
+#vgBtn{position:fixed;left:24px;top:168px;z-index:4;border:0;border-radius:999px;padding:6px 15px 6px 7px;min-height:40px;background:rgba(255,250,240,.94);color:var(--ink);font:700 14px var(--f2);box-shadow:var(--sh);cursor:pointer}#vgBtn[hidden]{display:none}body.menu #vgBtn{display:none}body.touchOn #vgBtn{top:auto;bottom:186px;left:14px;padding:6px 15px}body.touchOn #vgBtn kbd{display:none}.panel.vg{width:min(1040px,calc(100vw - 28px));max-width:none}.vgBox{display:flex;gap:14px;align-items:stretch;justify-content:center;flex-wrap:wrap}#vgC{width:min(520px,62vh,calc(100vw - 60px));height:auto;border-radius:18px;box-shadow:var(--sh);cursor:pointer;background:#d8dcd4}#vgL{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start;flex:1 1 300px;max-width:440px}#vgL button{display:flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:8px 10px;min-height:44px;background:#fffaf0;color:var(--ink);font:700 14px var(--f2);text-align:left;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.08)}#vgL button:hover,#vgL button:focus-visible{background:#ffe9b8;outline:0}#vgL button i{font-style:normal;font-size:20px}
 #albBtn{position:fixed;left:24px;top:122px;z-index:4;border:0;border-radius:999px;padding:6px 15px 6px 7px;min-height:40px;background:rgba(255,250,240,.94);color:var(--ink);font:700 14px var(--f2);box-shadow:var(--sh);cursor:pointer}body.menu #albBtn,body.menu #mcard{display:none}body.touchOn #albBtn{top:auto;bottom:138px;left:14px;padding:6px 15px}body.touchOn #albBtn kbd{display:none}body.touchOn #mcard{top:12px;max-width:44vw}
 #alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px;margin:0 0 22px}.fig{border:0;background:#fff;border-radius:22px;padding:15px 10px 13px;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:transform .18s}.fig:hover{transform:translateY(-3px)}.fig:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.fig i{width:74px;height:74px;border-radius:50%;font:normal 40px/74px var(--f2);text-align:center;background:#eee7d8;filter:grayscale(1) opacity(.5)}.fig.ok i{background:radial-gradient(circle at 35% 30%,#fff3cf,#f5cd72);filter:none;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 6px 14px rgba(180,120,20,.25)}.fig b{font:600 16.5px/1.15 var(--f1);color:var(--deep);margin-top:7px}.fig small{font:600 13px/1.25 var(--f2);opacity:.75}.fig span{margin-top:auto;padding-top:5px;font:700 13px var(--f2);color:#b8482a}
 #sticker{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4) rotate(-14deg);opacity:0;pointer-events:none;z-index:8;display:grid;justify-items:center;gap:5px;padding:26px 40px;border-radius:34px;background:linear-gradient(#fffdf6,#fbf0da);box-shadow:0 26px 70px rgba(15,35,29,.45);text-align:center;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .3s}#sticker.on{opacity:1;transform:translate(-50%,-50%) rotate(-2deg)}#sticker i{width:118px;height:118px;border-radius:50%;font:normal 66px/118px var(--f2);background:radial-gradient(circle at 35% 30%,#fff3cf,#f5cd72);box-shadow:0 0 0 5px #fff,0 0 0 8px var(--gold)}#sticker b{font:600 30px/1.1 var(--f1);color:var(--deep);margin-top:13px}#sticker span{font:700 16px var(--f2)}
@@ -310,6 +311,9 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
     <div class="row"><button class="toybtn" id="lwHome">Voltar ao bairro</button><button class="toybtn blue" id="lwAgain">Jogar de novo</button></div>
   </div>
 </div>
+<div id="viagem" class="screen modal" hidden>
+  <div class="panel vg"><h1>Mapa do bairro</h1><p class="sub">Toque num lugar para ir direto para lá.</p><div class="vgBox"><canvas id="vgC" width="760" height="760"></canvas><div id="vgL"></div></div><div class="row"><button class="toybtn" id="vgX">Voltar ao bairro</button></div></div>
+</div>
 <div id="album" class="screen modal" hidden>
   <div class="panel"><h1>Álbum do bairro</h1><p class="sub" id="albN"></p><div id="alb"></div><div class="row"><button class="toybtn" id="albX">Voltar ao bairro</button></div></div>
 </div>
@@ -350,6 +354,7 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
 <div id="mission"><div class="tok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="k1"/></svg><span id="m1"></span></div><div class="tok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="k2"/></svg><span id="m2"></span></div><div class="tok"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="k3"/></svg><span id="m3"></span></div></div>
 <div id="mcard" hidden><i id="mcI"></i><div><b id="mcT"></b><span id="mcS"></span></div></div>
 <div id="sticker"><i></i><b></b><span></span></div>
+<button id="vgBtn" hidden aria-label="Mapa do bairro, viagem rápida"><kbd>M</kbd> Mapa</button>
 <button id="albBtn" hidden aria-label="Álbum do bairro"><kbd>V</kbd> Álbum</button>
 <div class="combo" id="c1" hidden><span></span><b></b><div class="bal"><i></i></div><div class="spc"><i></i></div></div><div class="combo" id="c2" hidden><span></span><b></b><div class="bal"><i></i></div><div class="spc"><i></i></div></div>
 <div class="toast" id="p1t"><b></b><span></span></div><div class="toast" id="p2t"><b></b><span></span></div>
@@ -1271,7 +1276,7 @@ function bloomTree() { treeBloomed = true; treeT = 0; treeFlowers.visible = true
 const keys = {}, hit = {};
 let tradeReq = false;
 const GAMEKEYS = new Set(['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter']);
-addEventListener('keydown', (e) => { if (GAMEKEYS.has(e.code)) e.preventDefault(); keys[e.code] = true; if (!e.repeat) hit[e.code] = true; if (e.code === 'KeyH' && started && !transitioning) { $('howto').hidden = !$('howto').hidden; $('opts').hidden = true; } if (e.code === 'KeyV' && !e.repeat && started && MODE === 'city' && !transitioning) { $('album').hidden = !$('album').hidden; albumDraw(); } if (e.code === 'KeyT' && !e.repeat) setSwap(!swapSides); if (e.code === 'Tab' && !e.repeat && started) tradeReq = true; });
+addEventListener('keydown', (e) => { if (GAMEKEYS.has(e.code)) e.preventDefault(); keys[e.code] = true; if (!e.repeat) hit[e.code] = true; if (e.code === 'KeyH' && started && !transitioning) { $('howto').hidden = !$('howto').hidden; $('opts').hidden = true; } if (e.code === 'KeyM' && !e.repeat && started && MODE === 'city' && !transitioning) { if ($('viagem').hidden) viagemAbre(); else $('viagem').hidden = true; } if (e.code === 'Escape' && !$('viagem').hidden) $('viagem').hidden = true; if (e.code === 'KeyV' && !e.repeat && started && MODE === 'city' && !transitioning) { $('album').hidden = !$('album').hidden; albumDraw(); } if (e.code === 'KeyT' && !e.repeat) setSwap(!swapSides); if (e.code === 'Tab' && !e.repeat && started) tradeReq = true; });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const pressed = (c) => !!hit[c];
@@ -3669,6 +3674,20 @@ function lifeUpdate(dt) {
     d.position.set(b.x, terrainH(b.x, b.z) + b.y, b.z); d.rotation.set(b.f ? Math.sin(b.t * 26) * 0.35 : Math.max(0, Math.sin(b.t * 5 + i)) * 0.5, Math.PI / 2 - b.a, b.f ? Math.sin(b.t * 30) * 0.5 : 0); d.scale.set(b.f ? 1.5 + Math.sin(b.t * 30) * 0.5 : 1, 1, 1); d.updateMatrix(); LIFE.P.setMatrixAt(i, d.matrix); }); LIFE.P.instanceMatrix.needsUpdate = true;
 }
 
+// ---------- viagem rápida pelo mapa ----------
+const VGM = { d: [] };
+function viagemLugares() { const L = CITY.D.j.lugares, SP = CITY_tmp.SP || {}, K = SK.k, o = [], livre = (x, z) => { for (let r = 0; r < 60; r += 2.5) for (let a = 0; a < 10; a++) { const px = x + Math.cos(a * 0.63) * r, pz = z + Math.sin(a * 0.63) * r; if (!cityBlockedR(px, pz) && !cityBlockedR(px + 1.5, pz) && !cityBlockedR(px - 1.5, pz) && terrainH(px, pz) > 1) return [px, pz]; } return [x, z]; };
+  const add = (ic, nome, x, z) => { if (x == null || isNaN(x)) return; const [px, pz] = livre(x, z); o.push({ ic, nome, x: px, z: pz }); }, l = (k) => L[k] || [NaN, NaN];
+  add('🏠', 'Apartamento', CITY_tmp.home.x, CITY_tmp.home.z); add('🛹', 'Pista de skate', SK.x - 11.5 * K, SK.z + 4 * K); add('🏖️', 'Praia do Flamengo', ...l('praia')); add('🌴', 'Aterro', ...l('aterro')); add('⛲', 'Largo do Machado', ...l('largo'));
+  if (SP.vo) add('👵', 'Casa da vó', SP.vo.x + SP.vo.sx * 9, SP.vo.z + SP.vo.sz * 9); add('🎶', 'Praça São Salvador', ...l('saoSalvador')); add('🦁', 'Parque Guinle', ...l('guinle')); add('🛝', 'Pracinha da Rua Alice', ...l('alice')); add('🧺', 'General Glicério', ...l('glicerio')); add('🚂', 'Trem do Corcovado', ...l('cosmeVelho')); add('🏘️', 'Largo do Boticário', ...l('rioCarioca')); add('⛰️', 'Pereirão', ...l('pereirao'));
+  return o; }
+function viagemAbre() { if (MODE !== 'city' || transitioning || !CITY) return; if (CITY_tmp.soltaMouse) CITY_tmp.soltaMouse(); if (!VGM.d.length) { VGM.d = viagemLugares(); const box = $('vgL'); box.textContent = ''; for (const d of VGM.d) { const b = document.createElement('button'), i = document.createElement('i'), t = document.createElement('span'); i.textContent = d.ic; t.textContent = d.nome; b.append(i, t); b.addEventListener('click', () => viagemVai(d)); box.append(b); } }
+  const c = $('vgC'), g = c.getContext('2d'), A = CITY_AREA, im = MINI.img, W = c.width, k = W / (A[2] - A[0]), H = Math.round((A[3] - A[1]) * k); if (c.height !== H) c.height = H; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, W, H);
+  for (const d of VGM.d) { d.px = (d.x - A[0]) * k; d.py = (d.z - A[1]) * k; g.fillStyle = '#fffaf0'; g.strokeStyle = '#23423a'; g.lineWidth = 3; g.beginPath(); g.arc(d.px, d.py, 17, 0, 7); g.fill(); g.stroke(); g.font = '19px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d.ic, d.px, d.py + 1); }
+  players.forEach((pl, i) => { const q = pl.char, x = (q.pos.x - A[0]) * k, y = (q.pos.z - A[1]) * k; g.fillStyle = q.css; g.strokeStyle = '#23423a'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); g.stroke(); });
+  $('viagem').hidden = false; }
+function viagemVai(d) { $('viagem').hidden = true; if (transitioning || MODE !== 'city') return; SFX.cp();
+  wipe('Viagem rápida', d.nome, '', () => { placeChars(V(d.x, cityH(d.x, d.z), d.z), Math.PI); chars.forEach((c, i) => { for (let k = 0; k < 40 && cityBlockedR(c.pos.x, c.pos.z); k++) { const a = k * 2.4 + i, r = 0.8 + k * 0.14; c.pos.x = d.x + Math.cos(a) * r; c.pos.z = d.z + Math.sin(a) * r; } c.pos.y = cityH(c.pos.x, c.pos.z) + 0.2; c.vel.set(0, 0, 0); c.lastG = null; if (c.sk) { c.sk.grind = null; c.sk.man = null; c.sk.vert = null; } }); players.forEach(pl => { pl.cam.position.copy(pl.char.pos).add(CITY_OFF); pl.look.copy(pl.char.pos); pl.place = ''; }); CITY_PORTALS.forEach(p => { p.cool = 3; }); }, 0.9); }
 // ---------- entrar e sair do bairro ----------
 function cityPrepare() { return loadCityData().then(D => { if (!CITY) { CITY_AREA = D.j.area; buildCity(D); CITY = { D, fog: new THREE.Fog(0xb4d3e8, 120, 4700) }; MINI.img = D.mapa; if (!window.MAPA) { missionsBuild(CITY_tmp.SP); albumDraw(); } } return CITY; }); }
 function outdoorLight(on) { // luz de rua: sol quente, sombra azulada e reflexo do céu
@@ -3692,7 +3711,7 @@ function enterCity(from = 'casa') {
   wipe('Saindo de casa', 'Laranjeiras', 'O bairro inteiro para explorar: ladeiras, praças, a feira e a praia.', async () => {
     if (!await pr) { failMsg(); return; } await new Promise(r => setTimeout(r, 60)); const C = await cityPrepare().catch(e => { console.warn(e); return null; }); if (!C) { failMsg(); return; }
     citySetMode(from === 'alice' ? CITY_tmp.alice : CITY_tmp.home, Math.PI);
-  }, 2.6, () => { if (MODE === 'city') players.forEach(pl => hint(pl.char, isTouch ? 'Bem-vindos ao bairro! Abram o Álbum para ver quem precisa de ajuda.' : 'Bem-vindos ao bairro! Aperte V para abrir o álbum e ver quem precisa de ajuda.', 5)); });
+  }, 2.6, () => { if (MODE === 'city') players.forEach(pl => hint(pl.char, isTouch ? 'Bem-vindos ao bairro! Abram o Álbum para ver quem precisa de ajuda.' : 'Bem-vindos ao bairro! M abre o mapa para viajar rápido. Aperte V para abrir o álbum e ver quem precisa de ajuda.', 5)); });
 }
 function exitCity() { if (transitioning) return; wipe('De volta', 'Apartamento', 'Quando quiserem, o portal da sala leva de novo para o bairro.', backToApt, 1.2); }
 function updateCity(dt) {
@@ -3721,7 +3740,7 @@ function cityHint(pl) {
 
 const $ = (id) => document.getElementById(id);
 const introEl = $('intro'), winEl = $('win');
-const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden || !$('skwin').hidden || !$('album').hidden;
+const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden || !$('skwin').hidden || !$('album').hidden || !$('viagem').hidden;
 function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
 const ICO = { pin: 'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z', star: 'M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z', leaf: 'M20 3C9 3 4 8 4 14c0 1.700.5 3.200 1.300 4.300L3 21l1.400 1L7 19.300c1 .5 2.200.7 3.500.7C17 20 20 14 20 3zM8 16c1.500-3.500 4-6 8-8-3 3-5 5.500-6.300 9z', puff: 'M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 8.600 4.700 4.700 0 0 1 17.500 18z', duck: 'M15 3a4 4 0 0 0-4 4c0 1 .3 1.700.8 2.500C10 11 6 11 3 9c0 6 3 11 9 11s9-3 9-7c0-2-1-3.200-2.200-4.200L22 7.500 19 6a4 4 0 0 0-4-3zm.5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z', gem: 'M6 3h12l4 6-10 12L2 9z', heart: 'M12 21S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6a4.700 4.700 0 0 1 9 2.500C21 14.500 12 21 12 21z', rain: 'M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z' };
 function icons(...n) { n.forEach((k, i) => { const p = $('k' + (i + 1)); if (p.dataset.k !== k) { p.dataset.k = k; p.setAttribute('d', ICO[k]); } }); }
@@ -3748,7 +3767,7 @@ function contextHint(pl) {
 }
 const RIDE = { skate: 'skate', patins: 'patins', barriga: 'de barriga' };
 function updateHUD() {
-  { const o = MODE !== 'city' || !MI.ready; if ($('albBtn').hidden !== o) $('albBtn').hidden = o; if (o && !$('mcard').hidden) $('mcard').hidden = true; }
+  { const o = MODE !== 'city' || !MI.ready; if ($('vgBtn').hidden !== o) $('vgBtn').hidden = o; if ($('albBtn').hidden !== o) $('albBtn').hidden = o; if (o && !$('mcard').hidden) $('mcard').hidden = true; }
   skateHUD();
   if (MODE === 'city') {
     const tr = players.reduce((a, pl) => a + (pl.char.tricks || 0), 0);
@@ -3807,6 +3826,7 @@ function quality(raw) { if (raw > 0.25 || !started) return; QL.acc += raw; if (+
 let started = false;
 function start() { started = true; if (location.protocol !== 'file:') loadCityData().catch(e => console.warn('bairro', e)); introEl.hidden = true; document.body.classList.remove('menu'); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) { actx = null; } renderer.domElement.focus(); layout(); players.forEach(pl => { pl.hintMsg = players.length === 1 ? 'Bem-vindo! Para sair para o bairro, vá até o portal brilhante na porta de entrada. Os amigos vão junto!' : 'Bem-vindos! Para sair para o bairro, os dois vão até o portal brilhante na porta de entrada.'; pl.hintT = 7; }); }
 $('start').addEventListener('click', () => { $('modeSel').hidden = false; });
+$('vgX').addEventListener('click', () => { $('viagem').hidden = true; }); $('vgBtn').addEventListener('click', () => { viagemAbre(); $('vgBtn').blur(); }); $('vgC').addEventListener('click', (e) => { const r = $('vgC').getBoundingClientRect(), k = $('vgC').width / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; let b = null, bd = 44; for (const d of VGM.d) { const q = Math.hypot(d.px - x, d.py - y); if (q < bd) { bd = q; b = d; } } if (b) viagemVai(b); });
 $('albX').addEventListener('click', () => { $('album').hidden = true; }); $('albBtn').addEventListener('click', () => { $('album').hidden = false; albumDraw(); $('albBtn').blur(); });
 $('swClose').addEventListener('click', () => { $('skwin').hidden = true; }); $('swAgain').addEventListener('click', () => { $('skwin').hidden = true; sessStart(); });
 { const b = $('helpSk'), t = () => { b.textContent = SKHELP ? 'Ajuda nas manobras: ligada' : 'Ajuda nas manobras: desligada'; b.classList.toggle('sel', SKHELP); }; t(); b.addEventListener('click', () => { SKHELP = !SKHELP; t(); try { localStorage.setItem('koala-ajuda-skate', SKHELP ? '1' : '0'); } catch (e) { /* tudo bem */ } }); }
