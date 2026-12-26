@@ -215,3 +215,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - O pai mandou REMOVER o caixote leste: o que o vídeo mostra é uma ELEVAÇÃO NO PRÓPRIO COPING da cobra, e o lado de trás dessa elevação (oposto à rampa) forma um curb. Feito: skCurb(s) sobe o coping 0,4 m num trecho de 5 m do braço leste (v -5.4..-0.4), deck de 0,9 m e queda reta atrás (fita lisa + borda para grind em u=5.75). Lição: caixote solto em cima de plataforma = suspeitar; perguntar antes.
 - Junção nordeste (print dele): a ponta do quarter do nordeste terminava em parede com recuo ao lado do banco de 45°. Agora a transição continua e é cortada pelo plano de 45° (min dos dois), fechando a quina sem parede.
 - "Junção dos copings meio dura": os caminhos da ilha e do quarter norte/nordeste passam por skArred() (cada vértice vira uma curva de Bézier curta). Regra: nenhum caminho de coping com quina viva.
+
+## Pista — corredor oeste: caixote, descida, funbox (26/12, 23h30)
+- Notas do pai na prancheta + quadro do vídeo. De norte a sul no corredor oeste: andar (0,7) -> CAIXOTE (v -15,1..-12,1, encostado na borda) -> DESCIDA (SKP.ds, v -11,9..-9,3) -> plano no térreo -> FUNBOX (SKP.fb: sobe -5,8..-3,5, reta até -0,9, desce até 1,4; uns 17 graus) com o corrimão amarelo na RETA.
+- Corrimão: barra reta com dois pés curvos para dentro (o "arco" de antes era leitura errada minha).
+- Curb da cobra: agora é peça sólida (ExtrudeGeometry) de quina viva, definida por SKP.cb [v0, v1, altura]. As fitas dos murinhos também têm quina viva (vértices duplicados entre face e tampa).
+- Tirei a cantoneira de ferro que eu tinha posto no pé das rampas antigas. No reels ela corre ao longo da BORDA oeste, ao sul da funbox (não feita).
+- Grind testado com /tmp/real/gr.py: caixote->descida, corrimão nos dois sentidos, curb da cobra.
