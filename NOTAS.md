@@ -222,3 +222,5 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Curb da cobra: agora é peça sólida (ExtrudeGeometry) de quina viva, definida por SKP.cb [v0, v1, altura]. As fitas dos murinhos também têm quina viva (vértices duplicados entre face e tampa).
 - Tirei a cantoneira de ferro que eu tinha posto no pé das rampas antigas. No reels ela corre ao longo da BORDA oeste, ao sul da funbox (não feita).
 - Grind testado com /tmp/real/gr.py: caixote->descida, corrimão nos dois sentidos, curb da cobra.
+
+- A cópia caneta.html do repositório ficou VAZIA de 26/12 06h até as 21h (a troca por regex gravou arquivo vazio). Agora é só copiar /home/claude/caneta/index.html por cima; não usar regex.
