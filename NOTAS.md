@@ -78,3 +78,12 @@ Regras que valem daqui em diante:
 - Física: aéreo vertical só em parede com inclinação > 1,15 (quarter); banco de 45 não lança. Grind automático só se o jogador pulou (ou veio de aéreo): rolar do deck para a transição agora é drop, não grind. Em banco reto o jogador consegue remar para cima.
 Teste obrigatório antes de entregar a pista: `python3 /tmp/real/tour.py` (percurso de 38 pernas com teclas de verdade, passando por todas as peças; tem de dar FALHAS 0). A câmera de perseguição fica travada no teste (pl.view.mt), senão as teclas giram.
 Dúvidas abertas: nota 3 (fiz como extensão em rampa no quarter sul) e nota 4 (paredão: pus atrás da miniramp; a posição da nota ficou escondida na imagem).
+
+## Pista — segunda rodada da caneta (26/12, 07h)
+- ERRO DE LEITURA DESCOBERTO: o mapa de cima antigo era duas fotos com 6,4 m de sobreposição coladas; na metade de baixo eu lia as marcações 6,4 m fora do lugar. Corrigido: câmeras t1/t2 do j.json agora cobrem 27,5 m cada, sem sobreposição. Conversão única: u=(x-340)/26.18, v=(y-720)/26.18 (canvas 680x1440).
+- Miniramp: deck de 2 m (v 13.5..15) com quarter dos dois lados; o do norte nasce no segundo andar. Quarter sul sobe para 2 m no trecho da miniramp (u>3.5).
+- Paredão (foto do pai): laje alta e estreita em cima do quarter sul, |u-2.4|<1.1, 3,8 m. Posição exata ainda não confirmada.
+- Abertura no coping da borda sul (u 1.4..3.4) com banco de 30 graus descendo na direção do paredão.
+- Banco de 45 só no canto (u>7.2). Quarters NW e N separados, pontas retas.
+- Transfer: no aéreo vertical com velocidade > 9.5, se do outro lado do deck existe descida dentro da pista, o skate passa por cima (miniramp <-> segundo andar; canal -> banco da ilha). Ar lateral mantém 80% da velocidade ao longo da parede (transfer entre quarters vizinhos).
+- tour.py agora tem 52 pernas.
