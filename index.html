@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu">
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 26/12 · 03h</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -1406,7 +1406,13 @@ function updateChar(c, inp, dt) {
       if (pk && c.skating && c.onGround) { const m2 = gx * gx + gz * gz; if (m2 > 0.0225) { const m = Math.sqrt(m2), d = (mx * gx + mz * gz) / m2 * clamp((m - 0.15) / 0.35, 0, 1); if (d > 0) { mx -= gx * d; mz -= gz * d; } } } if (pk && c.sk && c.sk.rwT > 0) { c.sk.rwT -= dt; const d = mx * c.sk.rw[0] + mz * c.sk.rw[1]; if (d > 0) { mx -= c.sk.rw[0] * d; mz -= c.sk.rw[1] * d; } } // depois do aéreo o skate desce e se afasta da rampa antes de aceitar empurrão de volta // na transição quem manda é o embalo: o direcional só faz a curva
     if (c.onGround) c.grad = [gx, gz]; if (c.skating && c.onGround) { const sq = pk ? 1 / Math.sqrt(1 + gx * gx + gz * gz) : 1; c.vel.x -= gx * SG * sq * dt; c.vel.z -= gz * SG * sq * dt; const sp0 = Math.hypot(c.vel.x, c.vel.z); if (sp0 > vS && (mx * c.vel.x + mz * c.vel.z) > 0) maxS = Math.min(sp0, 29); if (sp0 > 31) { c.vel.x *= 31 / sp0; c.vel.z *= 31 / sp0; } }
     else if (!c.skating && c.onGround) maxS *= clamp(1 - (mx * gx + mz * gz) * 0.6, 0.6, 1.15); } // a pé, subir cansa um pouquinho
-  if (Math.hypot(mx, mz) > 0.1) { const k = (c.skating ? 2.4 : 12) * air; c.vel.x += (mx * maxS - c.vel.x) * Math.min(1, k * dt); c.vel.z += (mz * maxS - c.vel.z) * Math.min(1, k * dt); }
+  if (c.skating && c.onGround && town && Math.hypot(mx, mz) > 0.1) { const sp = Math.hypot(c.vel.x, c.vel.z), il = Math.hypot(mx, mz), dx = mx / il, dz = mz / il;
+    if (sp < 1.6) { c.vel.x += dx * 16 * dt; c.vel.z += dz * 16 * dt; }
+    else { const vx = c.vel.x / sp, vz = c.vel.z / sp, dot = vx * dx + vz * dz, cr = vx * dz - vz * dx; let s2 = sp, ax = vx, az = vz;
+      if (dot < -0.6) s2 = Math.max(0, sp - 18 * dt);
+      else { const w = (3.6 - Math.min(1.5, sp * 0.07)) * dt, a = clamp(Math.atan2(cr, dot), -w, w), ca = Math.cos(a), sa = Math.sin(a); ax = vx * ca - vz * sa; az = vx * sa + vz * ca; if (sp < maxS) s2 = Math.min(maxS, sp + 9 * il * dt * Math.max(0.25, dot)); }
+      c.vel.x = ax * s2; c.vel.z = az * s2; } }
+  else if (Math.hypot(mx, mz) > 0.1) { const k = (c.skating ? 2.4 : 12) * air; c.vel.x += (mx * maxS - c.vel.x) * Math.min(1, k * dt); c.vel.z += (mz * maxS - c.vel.z) * Math.min(1, k * dt); }
   else if (c.onGround) { const f = Math.exp(-(c.skating ? (MODE === 'city' ? 0.28 : 0.9) : 14) * dt); c.vel.x *= f; c.vel.z *= f; } // de skate no bairro, a ladeira embala
   if (inp.jump && c.hugT <= 0 && (c.onGround || c.jumps < 2)) {
     const first = c.onGround; c.sitting = false; c.danceT = 0;
@@ -3796,7 +3802,7 @@ function updateHUD() {
 // ---------- Câmeras e tela dividida ----------
 const OFF = V(0, 5.6, 9);
 const camOf = (pl) => pl.view || (pl.view = { a: 0, e: 0.3, z: 0.55, va: 0, d: 0 });
-function camMove(pl, dx, dy) { const v = camOf(pl); v.a -= dx * 0.0058; v.e = clamp(v.e + dy * 0.004, -0.85, 1.25); }
+function camMove(pl, dx, dy) { const v = camOf(pl); v.mt = performance.now(); v.a -= dx * 0.0058; v.e = clamp(v.e + dy * 0.004, -0.85, 1.25); }
 function camKeys(pl, dt) {
   const v = camOf(pl); if (MODE !== 'city') return; const k = pl === P1 ? ['KeyZ', 'KeyX'] : ['KeyB', 'KeyN'], solo = pl === P1 && players.length === 1; let w = (keys[k[0]] || (solo && keys.KeyB) ? 1 : 0) - (keys[k[1]] || (solo && keys.KeyN) ? 1 : 0), u = 0;
   const gp = !pl.remote && navigator.getGamepads ? navigator.getGamepads()[pl.gp] : null; if (gp && !pl.char.skating) { const x = gp.axes[2] || 0, y = gp.axes[3] || 0; if (Math.abs(x) > 0.2) w = -x; if (Math.abs(y) > 0.2) u = y; } if (gp && gp.buttons[11] && gp.buttons[11].pressed) camReset(pl);
@@ -3804,6 +3810,7 @@ function camKeys(pl, dt) {
 }
 const camReset = (pl) => { const v = camOf(pl); v.a = Math.round(v.a / (Math.PI * 2)) * Math.PI * 2; v.e = 0.3; v.z = 0.55; };
 function camWant(pl, p) { // de perto fica atrás do ombro direito; olhando para cima a câmera desce e a mira sobe, para ver os prédios até o alto
+  { const v0 = camOf(pl), sp = Math.hypot(p.vel.x, p.vel.z); if (MODE === 'city' && p.skating && p.onGround && sp > 3.5 && performance.now() - (v0.mt || 0) > 900) { let d = Math.atan2(-p.vel.x, -p.vel.z) - v0.a; d = Math.atan2(Math.sin(d), Math.cos(d)); v0.a += d * 0.04; } } // de skate, a câmera vai para trás do skate sozinha (mexer o mouse devolve o controle)
   const v = camOf(pl), near = clamp((1.15 - v.z) / 0.6, 0, 1), ee = Math.max(v.e, 0.05), R = 13 * v.z, sx = Math.sin(v.a), cz = Math.cos(v.a), side = 1.15 * near, hy = 1.1 + 0.9 * near, ox = p.pos.x + cz * side, oz = p.pos.z - sx * side, d = R * Math.cos(ee);
   let lim = d; if (ee < 0.75) for (let t = 0.6; t <= d + 0.6; t += 0.5) { const x = ox + sx * t, z = oz + cz * t, i = Math.floor(x - OCC.x0), j = Math.floor(z - OCC.z0); if (i < 0 || j < 0 || i >= OCC.w || j >= OCC.h || OCC.g[j * OCC.w + i] === 2) { lim = Math.max(0.9, t - 1); break; } }
   v.d = !v.d || lim < v.d ? lim : Math.min(lim, v.d + 0.3); const k = Math.min(1, v.d / d), q = V(ox + sx * d * k, p.pos.y + hy + Math.sin(ee) * R * k, oz + cz * d * k);
