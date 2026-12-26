@@ -87,3 +87,7 @@ Dúvidas abertas: nota 3 (fiz como extensão em rampa no quarter sul) e nota 4 (
 - Banco de 45 só no canto (u>7.2). Quarters NW e N separados, pontas retas.
 - Transfer: no aéreo vertical com velocidade > 9.5, se do outro lado do deck existe descida dentro da pista, o skate passa por cima (miniramp <-> segundo andar; canal -> banco da ilha). Ar lateral mantém 80% da velocidade ao longo da parede (transfer entre quarters vizinhos).
 - tour.py agora tem 52 pernas.
+
+## Pista — paredão que dá velocidade + vídeo (26/12, 08h)
+- Paredão: sem coping no trecho (q.corte), a transição do quarter sul emenda na laje. Mecânica própria em skatePost: no chão, |u-2.4|<1.05, v>21.2, indo para o sul a mais de 6 → sobe colado na laje (vy = k*1.5+4, até 19, chega perto do topo de 3,8 m) e volta com 15 a 19 de velocidade (resto da pista devolve no máximo 13) + manobra "Paredão" 300 pts.
+- Vídeo antigo da pista (canal SkatistaBR, uns 12 anos, antes da reforma): visto só como inspiração, em 10 quadros pequenos. Dele veio a pedra baixa de manual (segundo andar, u 6.6, v -5.5, 0,28 m). No vídeo alguém dropa do topo do paredão: ainda não dá para subir lá em cima no jogo.
