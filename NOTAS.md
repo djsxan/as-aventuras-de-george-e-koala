@@ -52,3 +52,16 @@ A pista real passou por reformas (2014 e 2023) e as referências são de épocas
 
 ## Próximos lugares
 Pereirão; resto da General Glicério; outros blocos do Liceu; fotos do condomínio.
+
+## Pista — rodada da caneta vermelha (26/12, 05h)
+Correções marcadas pelo pai no mapa de cima (11 notas):
+- "Segundo andar" = área um pouco mais alta (SKP.H2 = 1 m) a leste da cobra, toda nivelada (antes eram duas cunhas inclinadas). Função skAndar2(u,v).
+- Quarter solto + corrimão do bolso norte: removidos. No lugar, o segundo andar segue para o norte e sobe numa rampa reta de 45 graus até o deck do quarter nordeste (nota 7).
+- A transição da cobra agora continua pela diagonal e pela borda sul (nota 6), com coping.
+- Rampa que desce do segundo andar para o sul, ao lado da torre (nota 3).
+- Torre virou miniramp: paredão atrás (3,2 m), deck 1,5 m, transição igual ao quarter sul em frente (1,5 m dos dois lados) (notas 4 e 8).
+- Canto sudoeste: quarter curvo contínuo, ligado ao quarter sul (nota 5).
+- Braço oeste da ilha continua para o sul até v=3 (nota 9); rampa com abas que sobe do piso oeste para o deck da ilha em v -13.4..-5.9 (nota 10).
+- Curb de quina reta (peça em caixa, fora do relevo arredondado) (nota 11).
+- Pirâmide foi para (-6.2, 0.5) para dar lugar ao braço da ilha.
+Ainda não provado: miniramp como vai-e-vem fechado com jogador real; leitura das notas 9 e 10 foi interpretação.
