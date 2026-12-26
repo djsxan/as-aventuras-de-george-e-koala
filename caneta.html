@@ -39,7 +39,7 @@ for(const s of strokes.concat(cur?[cur]:[])){g.beginPath();s.forEach((p,i)=>i?g.
 notes.forEach((n,i)=>{g.fillStyle='#e02a2a';g.beginPath();g.arc(n.x,n.y,13,0,7);g.fill();g.fillStyle='#fff';g.font='700 14px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,n.x,n.y+1);g.textAlign='left';g.textBaseline='alphabetic'});
 if(final&&notes.length){const lh=20,pad=10,lines=[];g.font='600 14px system-ui,sans-serif';notes.forEach((n,i)=>{let l='';for(const w of ((i+1)+'. '+n.t).split(' ')){if(g.measureText(l+w).width>W-2*pad-8){lines.push(l);l='   '}l+=w+' '}lines.push(l)});const h=lines.length*lh+2*pad;g.fillStyle='rgba(255,250,240,.95)';g.fillRect(0,H-h,W,h);g.fillStyle='#23423a';lines.forEach((l,i)=>g.fillText(l,pad,H-h+pad+14+i*lh))}}
 function list(){const o=document.getElementById('list');o.textContent='';notes.forEach((n,i)=>{const li=document.createElement('li');li.textContent=n.t;const b=document.createElement('button');b.textContent='apagar';b.onclick=()=>{notes.splice(i,1);save();list();draw()};li.append(b);o.append(li)})}
-function save(){try{localStorage.setItem('caneta-pista',JSON.stringify({strokes,notes}))}catch(e){}}
+function save(){try{localStorage.setItem('caneta-pista-2',JSON.stringify({strokes,notes}))}catch(e){}}
 function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
 const $=id=>document.getElementById(id),msg=t=>{$('msg').textContent=t};
 c.addEventListener('pointerdown',e=>{const p=pos(e);if(mode==='note'){pend=p;$('tx').value='';$('dlg').hidden=false;$('tx').focus();return}c.setPointerCapture(e.pointerId);cur=[p];draw()});
@@ -52,5 +52,5 @@ $('bUndo').onclick=()=>{if(strokes.length)strokes.pop();else notes.pop();save();
 $('bClear').onclick=()=>{strokes=[];notes=[];save();list();draw();msg('Tudo limpo.')};
 $('bSave').onclick=()=>{draw(true);const a=document.createElement('a');a.download='pista-marcada.png';a.href=c.toDataURL('image/png');a.click();draw();msg('Imagem baixada. Anexe na conversa.')};
 $('bCopy').onclick=()=>{draw(true);c.toBlob(async b=>{draw();try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);msg('Imagem copiada. Cole na conversa.')}catch(e){msg('Não consegui copiar aqui. Use Baixar imagem.')}},'image/png')};
-img.onload=()=>{try{const d=JSON.parse(localStorage.getItem('caneta-pista')||'null');if(d){strokes=d.strokes||[];notes=d.notes||[]}}catch(e){}list();draw()};img.src=IMG;
+img.onload=()=>{try{const d=JSON.parse(localStorage.getItem('caneta-pista-2')||'null');if(d){strokes=d.strokes||[];notes=d.notes||[]}}catch(e){}list();draw()};img.src=IMG;
 </script></body></html>
