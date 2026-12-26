@@ -177,3 +177,10 @@ Lição: reproduzir SEMPRE o ângulo exato da foto do pai antes de dizer que con
 ERRO MEU: a foto 937 do pai era a ponta do quarter NORDESTE (perna leste do quarter norte, F3-F4), vista do norte olhando para o sul — não a ponta do quarter oeste. Guarda-corpo amarelo à esquerda + coping acabando = pode ser qualquer um dos dois; perguntar ou conferir no minimapa do print (o ponto do jogador aparece nele).
 - Quarter oeste (sudoeste): REVERTIDO para o arco liso em que a rampa acompanha a curva do coping (o pai disse que estava perfeito).
 - Quarter nordeste: a ponta termina reta, só com o perfil do quarter. O banco de 45 voltou a ficar só atrás do coping (u > 7.5); eu tinha alargado para 6.9 por conta própria e era isso que aparecia como triângulo na frente da rampa.
+
+## Pista — dois níveis só (26/12, 19h)
+O pai marcou: canal = térreo; corredor oeste/norte = andar 1; plataforma da cobra = andar 2. Pediu: andar 2 na MESMA altura do andar 1, tudo nivelado, e a rampa B (cobra) do mesmo tamanho da rampa A (braço oeste).
+- SKP.HP = SKP.H2 = 0,7 m. Coping da ilha inteiro a 0,7 m, raio 1,3. Sem muro leste (plataforma, faixa leste e norte são um piso só).
+- O código do muro (SKP.muro, fita, costura ML) continua lá mas só liga se HP > H2 + 0,05.
+- Miniramp: quarter norte nasce do andar (0,7) em toda a largura. Descida ondulada: 0,7 m em 1,3 m.
+Agora a pista tem: térreo (sul + canal) e um andar elevado (norte + corredor oeste até as rampas + tudo a leste da cobra).
