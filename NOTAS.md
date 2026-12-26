@@ -65,3 +65,16 @@ Correções marcadas pelo pai no mapa de cima (11 notas):
 - Curb de quina reta (peça em caixa, fora do relevo arredondado) (nota 11).
 - Pirâmide foi para (-6.2, 0.5) para dar lugar ao braço da ilha.
 Ainda não provado: miniramp como vai-e-vem fechado com jogador real; leitura das notas 9 e 10 foi interpretação.
+
+## Pista — reconstrução com peças padrão (26/12, 06h)
+O pai achou a rodada anterior "toda desnivelada, rampas de qualquer jeito". Causa: remendos em cima de remendos + malha grossa com média (derretia as formas).
+Regras que valem daqui em diante:
+- Só três tipos de peça: quarter (arco de círculo, raio 1,5–2,2 m, deck plano atrás), banco reto (30 graus; um de 45 no nordeste), patamar plano.
+- Só dois níveis de piso: 0 e SKP.H2 = 1 m (segundo andar = patamar a leste da cobra + deck da ilha).
+- Nenhuma parede virada para uma linha: as pontas dos quarters descem suaves até o piso (skSm). Paredes só nas costas (borda da pista) e no paredão da miniramp.
+- Malha da pista: res 0.24, altura exata no vértice, sem média.
+- Ilha = um caminho só (braço oeste + curva + cobra + diagonal + borda sul), quarter por dentro com coping contínuo; por fora deck de 1,2 m e banco de 30 graus (é a "rampa pro segundo andar" e ela "continua" ao longo do braço).
+- Quarter sul: 1,5 m, com extensão de 2,1 m no meio subindo e descendo em rampa (escalator). Miniramp: 1,5 m dos dois lados, 2,85 m de fundo plano, paredão de 3 m atrás.
+- Física: aéreo vertical só em parede com inclinação > 1,15 (quarter); banco de 45 não lança. Grind automático só se o jogador pulou (ou veio de aéreo): rolar do deck para a transição agora é drop, não grind. Em banco reto o jogador consegue remar para cima.
+Teste obrigatório antes de entregar a pista: `python3 /tmp/real/tour.py` (percurso de 38 pernas com teclas de verdade, passando por todas as peças; tem de dar FALHAS 0). A câmera de perseguição fica travada no teste (pl.view.mt), senão as teclas giram.
+Dúvidas abertas: nota 3 (fiz como extensão em rampa no quarter sul) e nota 4 (paredão: pus atrás da miniramp; a posição da nota ficou escondida na imagem).
