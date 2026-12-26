@@ -91,3 +91,15 @@ Dúvidas abertas: nota 3 (fiz como extensão em rampa no quarter sul) e nota 4 (
 ## Pista — paredão que dá velocidade + vídeo (26/12, 08h)
 - Paredão: sem coping no trecho (q.corte), a transição do quarter sul emenda na laje. Mecânica própria em skatePost: no chão, |u-2.4|<1.05, v>21.2, indo para o sul a mais de 6 → sobe colado na laje (vy = k*1.5+4, até 19, chega perto do topo de 3,8 m) e volta com 15 a 19 de velocidade (resto da pista devolve no máximo 13) + manobra "Paredão" 300 pts.
 - Vídeo antigo da pista (canal SkatistaBR, uns 12 anos, antes da reforma): visto só como inspiração, em 10 quadros pequenos. Dele veio a pedra baixa de manual (segundo andar, u 6.6, v -5.5, 0,28 m). No vídeo alguém dropa do topo do paredão: ainda não dá para subir lá em cima no jogo.
+
+## Inventário do vídeo da pista (26/12, 08h30) — vídeo "SkatistaBR Apresenta Aterro do Flamengo" (youtube 0ngxwyvK4dM)
+O pai confirmou: o vídeo É a pista que queremos reproduzir (reconstrução de 2014; a reforma de 2023 pode ter tirado peças). Vi 87 quadros (1 a cada 5 s), só como referência, nada baixado.
+Peças vistas (minuto):
+- Paredão (0:30-1:15, 5:40-6:00): laje na ponta direita de um quarter alto (~1,8 m) com deck e guarda-corpo amarelo atrás; as pessoas ficam em pé no deck ao lado da laje; à direita o quarter continua mais baixo. À esquerda o quarter faz canto curvo e segue como banco/borda baixa ao longo da lateral, com arquibancada de degraus do lado de fora.
+- Crista tipo spine/hip (5:05-5:30, 6:05-6:15, 6:40): cumeeira com coping, transição de um lado e descida do outro; skatistas dão grind na crista e ollie por cima. Provável "cobra".
+- Morro arredondado / vulcão (6:40-6:45) ao lado da crista.
+- Pedra/caixote baixo no plano (2:00-2:10) ~0,4 m; outra caixa com borda (4:35-4:55) ~0,5 m x 3 m; borda baixa curva comprida (1:40-1:50).
+- Corrimão amarelo reto e baixo, de pernas amarelas, no plano em cima de um banco largo (2:15, 3:20-3:55); corrimão descendo um banco (3:10).
+- Muro vertical preto ~0,8 m com topo plano ao lado de um corredor largo (3:00): beirada de patamar como parede/borda, não transição.
+- Banco reto com pintura (2:40); área tipo bowl com bancos e canto curvo de quarter alto com deck (2:20-2:50, 1:20, 3:15 com extensão subindo).
+Nada disso foi construído ainda além do que já existia: aguardando o pai dizer onde ficam crista/morro/muro.
