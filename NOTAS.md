@@ -360,3 +360,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Praia do Flamengo, Dois de Dezembro e Senador Vergueiro (27/12, 23h)
 - 48 fichas novas (Street View de 2024 a 2026): Praia do Flamengo 21 (com o castelinho de torre pontuda, `cone=1`), Dois de Dezembro 13, Senador Vergueiro 14. Total: 329. Lojas sem marca.
 - Número de andares vem da base da prefeitura; divisão das fachadas é aproximada.
+
+## Paissandu, Silveira Martins, Buarque de Macedo e Bento Lisboa (28/12, 0h)
+- 26 fichas novas (Street View de 2024 a 2026). Total: 355. Nomes de lojas e hotéis fora.
+- Rua Paissandu com 111 palmeiras-imperiais em duas fileiras (`J.imperiais`; altura e distância estimadas). Lugares novos: Rua Paissandu e Castelinho do Flamengo.
+- `err.py` não acusa erro ao montar a cidade; para isso usar `gwalk.py` ou `macaco.py`.

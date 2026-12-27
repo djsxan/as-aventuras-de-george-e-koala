@@ -2291,7 +2291,7 @@ function levelHint(pl) {
 // Escala: 1 metro = 1,15 unidade nas distâncias (atravessar a pé leva uns 6 minutos); portas, carros, andares e pessoas usam
 // ~1,8 unidade por metro. Para uma pelúcia de 1,5 o mundo é gigante, mas ainda dá para enxergar por cima dos carros.
 const cityG = new THREE.Group(); cityG.visible = false; scene.add(cityG);
-let CITY = null, cityLoading = null;
+let CITY_IMP = null, CITY = null, cityLoading = null;
 const cityCols = [];
 const CITY_OFF = V(0, 6.6, 11.2);
 const CUT = { cam: { value: V(0, 0, 0) }, tgt: { value: V(0, 0, 0) }, on: { value: 0 } }, CT = { value: 0 };
@@ -3437,6 +3437,7 @@ function buildLandmarks(D, SP, lakes) {
   // Pereirão, no alto da Pereira da Silva: casas de tijolinho subindo o morro, caixas d'água, pipas e o Morrinho
   { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
   // Aterro e praia
+  spot(900, 98, 40, 'Rua Paissandu', 'a rua das palmeiras-imperiais'); spot(1372, -520, 30, 'Castelinho do Flamengo', 'a casa da torre pontuda');
   spot(-150, -8, 58, 'Instituto dos Surdos', 'a escola do palácio amarelo'); { const p = [[-139, 6], [-133, 2], [-146, 11], [-128, -2]].find(q => !cityBlocked(q[0], q[1]) && roadD(q[0], q[1]) > 2); if (p) placaLugar(p[0], p[1], 'Instituto dos Surdos', 'escola pioneira da Língua de Sinais', '#b8892a'); }
   { const [ax, az] = L.aterro, [b0, bz] = L.praia; placaLugar(ax + 4, az + 6, 'Aterro do Flamengo', 'parque, ciclovia e quadras', '#2f7a4a'); spot(ax, az, 80, 'Aterro do Flamengo', 'Flamengo'); spot(b0, bz, 90, 'Praia do Flamengo', 'com o Pão de Açúcar ao fundo'); const rr = seeded(321), UM = [0xe2543c, 0xf2b52a, 0x3f8fc8, 0x4d9a5a, 0xe887a8, 0xf3ead6]; const G = [], sand = (x, z) => maskAt(x, z, 2) > 0.6 && terrainH(x, z) > 1.4;
     for (let i = 0, n = 0; i < 900 && n < 90; i++) { const x = 1640 + rr() * 330, z = -900 + rr() * 960; if (!sand(x, z) || cityBlocked(x, z)) continue; n++; const y = terrainH(x, z), c = UM[Math.floor(rr() * 6)]; G.push([x, y, z, c, rr()]); }
@@ -4111,7 +4112,7 @@ function lifeUpdate(dt) {
 }
 
 // ---------- entrar e sair do bairro ----------
-function cityPrepare() { return loadCityData().then(D => { if (!CITY) { CITY_AREA = D.j.area; buildCity(D); CITY = { D, fog: new THREE.Fog(0xb4d3e8, 120, 4700) }; MINI.img = D.mapa; if (!window.MAPA) { missionsBuild(CITY_tmp.SP); albumDraw(); } } return CITY; }); }
+function cityPrepare() { return loadCityData().then(D => { if (!CITY) { CITY_AREA = D.j.area; CITY_IMP = D.j.imperiais; buildCity(D); CITY = { D, fog: new THREE.Fog(0xb4d3e8, 120, 4700) }; MINI.img = D.mapa; if (!window.MAPA) { missionsBuild(CITY_tmp.SP); albumDraw(); } } return CITY; }); }
 function outdoorLight(on) { // luz de rua: sol quente, sombra azulada e reflexo do céu
   sun.color.set(on ? 0xfff0d2 : 0xfff0d8); const c = sun.shadow.camera, r = on ? 58 : 30; if (c.right !== r) { Object.assign(c, { left: -r, right: r, top: r, bottom: -r, far: on ? 260 : 120 }); c.updateProjectionMatrix(); } sun.shadow.normalBias = on ? 0.09 : 0.03; scene.environment = on ? skyEnv() : ENV_ROOM; renderer.toneMappingExposure = on ? 0.92 : 1.08; }
 const ENV_ROOM = scene.environment;
