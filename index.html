@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 27/12 · 16h</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 27/12 · 17h</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -232,6 +232,7 @@ body.menu #miniBox{display:none}body.touchOn #miniBox,body.touchOn:not(.solo) #m
 .tb{border:0;font:600 16px var(--f1);box-shadow:0 6px 16px rgba(20,40,34,.32),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 0 0 3px rgba(255,255,255,.18);text-shadow:0 1px 2px rgba(40,20,0,.35)}.tb.j{font-size:20px;background:linear-gradient(#f0805c,#d9542f)}.tb.p{background:linear-gradient(#f2c25a,#d5942c)}.tb.s{background:linear-gradient(#5fa3d3,#3476aa)}.tb.w{background:linear-gradient(#67b277,#3d8650)}.tb.on{transform:scale(.94);box-shadow:0 2px 6px rgba(20,40,34,.3)}
 .tEm{top:76px}.tEm button{border:0;font:700 14px var(--f2);padding:9px 14px;background:rgba(255,250,240,.94);color:var(--ink);box-shadow:var(--sh)}.tEm button.on{background:var(--toyY)}
 #touchMenu{border:0;background:var(--cream);color:var(--deep);font:600 17px var(--f1);box-shadow:var(--sh),0 0 0 2px var(--gold)}
+.pzL{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin-top:10px}.padSel{outline:5px solid #ffc93c!important;outline-offset:3px;box-shadow:0 0 0 9px rgba(255,201,60,.35)!important}#padDica{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:#23423a;color:#fffaf0;font:800 18px Nunito,sans-serif;padding:9px 20px;border-radius:999px;pointer-events:none;white-space:pre}
 body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}body.touchOn #h1{top:78px}body.touchOn #mission{top:auto;bottom:18px;display:none}
 @media(max-width:1100px){body:not(.solo) .badge small{max-width:130px}#mission .tok{padding:8px 10px}}
 @media(max-width:700px){.badge i{width:40px;height:40px}#mission{display:none}.panel::before{inset:7px}}
@@ -268,11 +269,11 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
         <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>girar a cabeça</dd>
         <dt><kbd>L</kbd></dt><dd>poder (também quebra caixas)</dd>
         <dt><kbd>K</kbd></dt><dd>skate ou patins</dd>
-        <dt><kbd>M</kbd></dt><dd>trocar de pelúcia</dd>
+        <dt><kbd>J</kbd></dt><dd>trocar de pelúcia</dd>
         <dt><kbd>7</kbd><kbd>8</kbd><kbd>9</kbd><kbd>0</kbd></dt><dd>mãos · abraço · dança · sentar</dd>
         <dt><kbd>B</kbd> <kbd>N</kbd></dt><dd>girar a câmera no bairro</dd></dl></div>
       <div class="card"><h2>O bairro</h2><p>O portal da sala leva para Laranjeiras: Largo do Machado, Parque Guinle, Praça São Salvador, a feira da General Glicério, o Liceu, a casa da vó, o Aterro com a pista de skate e a praia. As ladeiras da Rua Alice, da Pereira da Silva, do Cosme Velho e da General Glicério são ótimas para descer de skate. A Aventura 1 começa na pracinha em frente à Rua Alice.</p></div>
-      <div class="card"><h2>Ajudas do bairro</h2><p>Dez pessoas do bairro precisam de uma mãozinha: elas têm um <b>!</b> em cima da cabeça. Aperte <kbd>V</kbd> para abrir o álbum, escolha uma ajuda e siga as setas douradas no chão. Cada ajuda vale uma figurinha. Com o álbum completo, vem uma surpresa.</p></div>
+      <div class="card"><h2>Ajudas do bairro</h2><p>Treze pessoas do bairro precisam de uma mãozinha: elas têm um <b>!</b> em cima da cabeça. Aperte <kbd>V</kbd> para abrir o álbum, escolha uma ajuda e siga as setas douradas no chão. Cada ajuda vale uma figurinha. Com o álbum completo, vem uma surpresa.</p></div>
       <div class="card"><h2>Skate: manobras</h2><dl><dt>Pular</dt><dd>segure e solte: quanto mais segura, mais alto</dd><dt>Poder no ar</dt><dd>toque = flip · segure = grab (com uma direção muda a manobra)</dd><dt>Skate no ar</dt><dd>desliza na borda ou no corrimão (R, K, Y no controle). De skate, direção para a rampa = noseslide, para a pista = tailslide, para o lado em que vai = 50-50 ou nosegrind. Aperte de novo durante o slide: vira bluntslide ou nosebluntslide</dd><dt>Na rampa</dt><dd>sem pular, sobe e volta · pulando na borda, sobe mais · segurando o pulo e a direção para a frente ao chegar na borda, passa direto para a rampa do outro lado (ou aperte o pulo de novo logo que sair da borda)</dd><dt>Girar a cabeça</dt><dd>no ar, gira: um toque = 180, segurar = 360, 540... Teclas Q e E, vírgula e ponto, LT e RT no controle. Sem girar, a rampa devolve de fakie (de costas). No chão, faz manual. No corrimão, dá equilíbrio</dd><dt>Corrimão</dt><dd>pule perto de corrimãos, bancos e bordas e aperte o botão do skate para encaixar</dd></dl></div>
       <div class="card"><h2>Combo e desafio</h2><p>Manobras seguidas somam e multiplicam. Emende um pouso no outro com o manual para o combo não acabar. Quando a barrinha dourada enche, o próximo flip vira a manobra especial da pelúcia. Na pista do Aterro, o círculo amarelo começa o desafio de 2 minutos: façam pontos e juntem as letras K O A L A.</p></div>
       <div class="card"><h2>Sozinho ou com outro aparelho</h2><p>Em <b>1 jogador</b>, os amigos acompanham e fazem a parte de dois: pulam na gangorra e sobem no outro botão do coreto. Em <b>2 com outro aparelho</b>, o Jogador 2 entra pelo celular, tablet ou outro computador com o código da sala. No celular e no tablet aparecem botões na tela.</p></div>
@@ -280,7 +281,7 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
       <div class="card"><h2>O robô brincalhão</h2><p>O robô aspirador só quer brincar: ele aspira as pelúcias e cospe por um dos braços, sorteado. Não machuca, só atrasa! Na gangorra, um fica na ponta baixa e o outro pula na ponta alta.</p></div>
     </div>
     <div class="row"><button class="toybtn" id="howClose">Voltar</button><button class="toybtn blue" id="backApt" hidden>Voltar ao apartamento</button></div>
-    <p class="note">H abre esta tela durante o jogo. <b>Tab</b> (ou o botão Select/View do controle) troca as pelúcias entre os dois jogadores, sem ninguém mudar de cadeira. T troca as telas de lado. O mapa do bairro usa dados © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>; prédios, relevo e foto aérea são da Prefeitura do Rio (DATA.RIO, Instituto Pereira Passos). Dois controles de videogame também funcionam (LB/RB trocam de pelúcia).</p>
+    <p class="note">H abre esta tela durante o jogo. <b>Tab</b> (ou o botão Select/View do controle) troca as pelúcias entre os dois jogadores, sem ninguém mudar de cadeira. T troca as telas de lado. O mapa do bairro usa dados © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>; prédios, relevo e foto aérea são da Prefeitura do Rio (DATA.RIO, Instituto Pereira Passos). Dois controles de videogame também funcionam: LB/RB trocam de pelúcia, Start abre a pausa com o álbum e o mapa, e nos menus A escolhe e B volta. No teclado, a pausa é a tecla P.</p>
   </div>
 </div>
 <div id="opts" class="screen modal" hidden>
@@ -289,6 +290,7 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
     <div class="opt">
       <div><b>Jogadores</b><button class="mini" data-pmode="solo">1 jogador</button> <button class="mini" data-pmode="two">2 na mesma tela</button> <button class="mini" data-pmode="net">2 com outro aparelho</button></div>
       <div><b>Telas</b><button class="mini" id="swapBtn">Telas: Jogador 1 à esquerda</button> <button class="mini" id="tradeBtn">Trocar as pelúcias dos dois jogadores (Tab)</button></div>
+      <div><b>Controle</b><button class="mini" id="padQuem"></button> <span>Com um controle só, escolha quem joga com ele. O segundo controle fica com o outro jogador.</span></div>
       <div><b>Skate</b><button class="mini" id="helpSk"></button> <span>Ligada: pousa fácil e quase não cai. Desligada: precisa acertar o pouso e o equilíbrio.</span></div>
       <div><b>Mapa do bairro</b><a class="mini" href="mapa.html">Abrir o mapa 3D para apontar correções</a></div>
       <div><b>Planta do apartamento</b><span id="planInfo"></span> <a class="mini" id="editLink" href="planta.html">Editor de planta</a> <label class="mini" for="planFile">Abrir outra planta (.json)</label><input type="file" id="planFile" accept=".json,.txt,application/json" hidden> <button class="mini" id="planReset" hidden>Voltar à planta original</button></div>
@@ -312,6 +314,10 @@ body.touchOn .badge i{width:40px;height:40px}body.touchOn .badge{font-size:16px}
     <div class="row"><button class="toybtn" id="lwHome">Voltar ao bairro</button><button class="toybtn blue" id="lwAgain">Jogar de novo</button></div>
   </div>
 </div>
+<div id="pausa" class="screen modal" hidden>
+  <div class="panel" style="max-width:520px"><h1>Pausa</h1><div class="pzL"><button class="toybtn" id="pzX">Continuar</button><button class="toybtn green" id="pzA">Álbum do bairro</button><button class="toybtn blue" id="pzM">Mapa do bairro</button><button class="toybtn blue" id="pzG">Pintar e montar</button><button class="toybtn small" id="pzH">Como jogar</button><button class="toybtn small" id="pzO">Opções</button><button class="toybtn small" id="pzV">Voltar para casa</button></div></div>
+</div>
+<div id="padDica" hidden></div>
 <div id="viagem" class="screen modal" hidden>
   <div class="panel vg"><h1>Mapa do bairro</h1><p class="sub">Toque num lugar para ir direto para lá.</p><div class="vgBox"><canvas id="vgC" width="760" height="760"></canvas><div id="vgL"></div></div><div class="row"><button class="toybtn" id="vgX">Voltar ao bairro</button></div></div>
 </div>
@@ -1130,7 +1136,7 @@ function makePlayer(char, cfg) {
   return p;
 }
 const P1 = makePlayer(koala, { keys: { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', hl: 'KeyQ', hr: 'KeyE', jump: 'Space', power: 'KeyF', skate: 'KeyR', swap: 'KeyC', em: ['Digit1', 'Digit2', 'Digit3', 'Digit4'] }, label: { power: 'F', skate: 'R', swap: 'C', em: '1 2 3 4' }, gp: 0 });
-const P2 = makePlayer(george, { keys: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', hl: 'Comma', hr: 'Period', jump: 'Enter', power: 'KeyL', skate: 'KeyK', swap: 'KeyM', em: ['Digit7', 'Digit8', 'Digit9', 'Digit0'], em2: ['Numpad1', 'Numpad2', 'Numpad3', 'Numpad4'] }, label: { power: 'L', skate: 'K', swap: 'M', em: '7 8 9 0' }, gp: 1 });
+const P2 = makePlayer(george, { keys: { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', hl: 'Comma', hr: 'Period', jump: 'Enter', power: 'KeyL', skate: 'KeyK', swap: 'KeyJ', em: ['Digit7', 'Digit8', 'Digit9', 'Digit0'], em2: ['Numpad1', 'Numpad2', 'Numpad3', 'Numpad4'] }, label: { power: 'L', skate: 'K', swap: 'J', em: '7 8 9 0' }, gp: 1 });
 const players = [P1, P2];
 const flat = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z);
 const nearestChar = (c, maxD = Infinity, list = chars) => { let best = null, bd = maxD; for (const o of list) { if (o === c) continue; const d = flat(o, c); if (d < bd && Math.abs(o.pos.y - c.pos.y) < 1.2) { bd = d; best = o; } } return best; };
@@ -1283,7 +1289,7 @@ function readKeys(p, k) {
   let x = (keys[k.right] ? 1 : 0) - (keys[k.left] ? 1 : 0), z = (keys[k.down] ? 1 : 0) - (keys[k.up] ? 1 : 0), head = (keys[k.hl] ? 1 : 0) - (keys[k.hr] ? 1 : 0);
   const inp = { jump: pressed(k.jump), power: pressed(k.power), skate: pressed(k.skate), swap: pressed(k.swap), em: -1, jumpHold: !!keys[k.jump], powerHold: !!keys[k.power], skateHold: !!keys[k.skate], bl: !!keys[k.hl], br: !!keys[k.hr] };
   k.em.forEach((c, i) => { if (pressed(c) || (k.em2 && pressed(k.em2[i]))) inp.em = i; });
-  const gp = k === p.keys && navigator.getGamepads ? navigator.getGamepads()[p.gp] : null;
+  const gp = k === p.keys && navigator.getGamepads && !PADM.mudo[p.gp] ? navigator.getGamepads()[p.gp] : null; if (x || z) p.usaPad = false; if (gp && (gp.buttons.some(b => b.pressed) || Math.abs(gp.axes[0]) > 0.3 || Math.abs(gp.axes[1]) > 0.3)) p.usaPad = true;
   if (gp) {
     const dz = (v) => (Math.abs(v) > 0.2 ? v : 0);
     if (dz(gp.axes[0]) || dz(gp.axes[1])) { x = dz(gp.axes[0]); z = dz(gp.axes[1]); }
@@ -3145,13 +3151,16 @@ function buildCity(D) {
     const quad = (a, b2, y0a, y0b, y1a, y1b, nx, nz, u0, u1, v0, v1, lay, c) => { C.P.push(a[0], y0a, a[1], b2[0], y0b, b2[1], b2[0], y1b, b2[1], a[0], y0a, a[1], b2[0], y1b, b2[1], a[0], y1a, a[1]); for (let k = 0; k < 6; k++) { C.N.push(nx, 0, nz); C.F.push(lay); C.T.push(c.r, c.g, c.b); } C.U.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1); };
     const uf = l > 1 ? (top - y1f) / (l - 1) : FLOOR, n = P.length, shop = !house && !fv && s !== 10 && s !== 12 && mainR[mrI(cx, cz)], gl = fv || s === 10 || s === 12 ? s : house && !shop ? (l === 1 ? s : 11) : shop ? 7 : 11;
     if (b.q) arqBuild(b, P, C, yf, y1f, uf, top); else for (let i = 0; i < n; i++) { const a = P[(i + 1) % n], c = P[i], dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz); if (len < 0.15) continue; const nx = -dz / len, nz = dx / len, ha = terrainH(a[0], a[1]) - 0.6, hb = terrainH(c[0], c[1]) - 0.6, bays = Math.max(1, Math.round(len / 4.5)), slim = len < 2.6, u0 = Math.floor(seed * 3) / 3, u1 = u0 + bays / 3;
-      if (mach) { quad(a, c, top - 5, top - 5, top, top, nx, nz, 0, len / 9, 0, 0.5, 12, WALLC[6]); continue; } const y0 = Math.max(ha, hb) + 0.65, H = yf - y0, desce = !fv && s !== 10 && H > 2.4 && roadD((a[0] + c[0]) / 2 + nx * 4, (a[1] + c[1]) / 2 + nz * 4) < 5, yp = desce ? y0 : yf, yg = desce ? y0 + FLOOR : y1f; if (Math.min(ha, hb) < yp - 0.3) quad(a, c, Math.min(ha, yp), Math.min(hb, yp), yp, yp, nx, nz, 0, len / 9, (ha - yp) / 9, 0, 15, WALLC[6]);
-      quad(a, c, yp, yp, Math.min(yg, top), Math.min(yg, top), nx, nz, slim ? 0 : u0, slim ? 0.1 : u1, 0, gl === 7 || gl === 11 ? 1 : 1 / 3, slim ? 12 : gl, col); if (desce && y1f > yg + 0.3) quad(a, c, yg, yg, y1f, y1f, nx, nz, slim ? 0 : u0, slim ? 0.1 : u1, 0, Math.max(1, Math.round((y1f - yg) / 4.4)) / 3, slim ? 12 : s, col);
+      if (mach) { quad(a, c, top - 5, top - 5, top, top, nx, nz, 0, len / 9, 0, 0.5, 12, WALLC[6]); continue; } const alto = !fv && s !== 10 && yf - Math.min(ha, hb) - 0.65 > 2.4, perto = alto && roadD((a[0] + c[0]) / 2 + nx * 4, (a[1] + c[1]) / 2 + nz * 4) < 7, np = alto ? clamp(Math.ceil(Math.abs(ha - hb) / 1.5), 1, bays) : 1, tr = [], P0 = (t) => [a[0] + dx * t, a[1] + dz * t]; // na ladeira a parede é feita em degraus, cada pedaço com o térreo na altura da calçada
+      for (let k = 0; k < np; k++) { const t0 = Math.round(k * bays / np) / bays, t1 = Math.round((k + 1) * bays / np) / bays, A = P0(t0), B2 = P0(t1), g0 = terrainH(A[0], A[1]) - 0.6, g1 = terrainH(B2[0], B2[1]) - 0.6, y0 = Math.max(g0, g1) + 0.65, desce = alto && yf - y0 > 1.2, yp = desce ? y0 : yf, uu0 = slim ? 0 : u0 + (u1 - u0) * t0, uu1 = slim ? 0.1 : u0 + (u1 - u0) * t1, q = (ya, yb, yc, v1, lay, cc) => quad(A, B2, ya, yb, yc, yc, nx, nz, uu0, uu1, 0, v1, slim && lay !== 15 ? 12 : lay, cc); tr.push([t0, t1, yp]);
+        if (Math.min(g0, g1) < yp - 0.3) quad(A, B2, Math.min(g0, yp), Math.min(g1, yp), yp, yp, nx, nz, len * t0 / 9, len * t1 / 9, (g0 - yp) / 9, 0, 15, WALLC[6]);
+        const vg = gl === 7 || gl === 11 ? 1 : 1 / 3; if (!desce) q(yf, yf, y1f, vg, gl, col); else if (!perto) { q(yp, yp, yf, yf - yp < 2.6 ? 0.05 : Math.max(1, Math.round((yf - yp) / 4.4)) / 3, yf - yp < 2.6 ? 12 : s, col); q(yf, yf, y1f, 1 / 3, s, col); } else { const yg = Math.min(yp + FLOOR, y1f); q(yp, yp, yg, vg, gl, col); if (y1f - yg > 0.05) q(yg, yg, y1f, y1f - yg < 2.6 ? 0.05 : Math.max(1, Math.round((y1f - yg) / 4.4)) / 3, y1f - yg < 2.6 ? 12 : s, col); } }
+      const yTol = (t) => (tr.find(e => t <= e[1] + 1e-6) || tr[tr.length - 1])[2], yToldo = (t) => perto ? yTol(t) : yf;
       if (l > 1 && top > y1f + 0.6) quad(a, c, y1f, y1f, top, top, nx, nz, slim ? 0 : u0, slim ? 0.1 : u1, 0, (l - 1) / 3, slim ? 12 : s, col);
       if (!house && !fv) quad(a, c, top, top, top + 0.9, top + 0.9, nx, nz, 0, 0.2, 0, 0.05, 12, WALLC[6]);
       if (slim || len < 5) continue; const mx = (a[0] + c[0]) / 2, mz = (a[1] + c[1]) / 2, open = roadD(mx + nx * 5, mz + nz * 5) < 4 || !OCCsoft(mx + nx * 4, mz + nz * 4), rot = Math.atan2(nx, nz), bw = len / bays;
       if (open && (s === 1 || (s === 2 && seed > 0.5)) && l > 3) for (let f = 1; f < l; f++) for (let k = 0; k < bays; k++) if ((k + Math.floor(u0 * 3)) % 3 !== 2) { const t = (k + 0.5) / bays; C.balc.push([a[0] + dx * t + nx * 0.7, y1f + (f - 1) * uf, a[1] + dz * t + nz * 0.7, rot, bw * 0.94]); }
-      if (open && gl === 7) for (let k = 0; k < bays; k++) if (Math.abs(Math.sin(seed * 99 + k * 7 + i)) < 0.55) { const t = (k + 0.5) / bays; C.awn.push([a[0] + dx * t + nx * 0.9, yp + 3.9, a[1] + dz * t + nz * 0.9, rot, bw * 0.9, k + i + Math.floor(seed * 9)]); }
+      if (open && gl === 7) for (let k = 0; k < bays; k++) if (Math.abs(Math.sin(seed * 99 + k * 7 + i)) < 0.55) { const t = (k + 0.5) / bays; C.awn.push([a[0] + dx * t + nx * 0.9, yToldo(t) + 3.9, a[1] + dz * t + nz * 0.9, rot, bw * 0.9, k + i + Math.floor(seed * 9)]); }
       if (open && (s === 0 || s === 4) && l > 3) for (let f = 1; f < l; f++) for (let k = 0; k < bays; k++) if (rr() < 0.13) { const t = (k + 0.25 + rr() * 0.5) / bays; C.ac.push([a[0] + dx * t + nx * 0.35, y1f + (f - 1) * uf + 0.35, a[1] + dz * t + nz * 0.35, rot]); } }
     if (!mach) occPoly(P, 2);
     // telhado
@@ -4322,7 +4331,7 @@ function spotFree(x, z, r = 2, maxR = 70, ok = null) { for (let d = 0; d < maxR;
 // ---------- caminho: um mapa de distâncias até o destino, que contorna prédios e prefere as ruas ----------
 const FLOW = { C: 6, w: 0, h: 0, cost: null, d: null, x: 1e9, z: 1e9 };
 function flowInit() { const C = FLOW.C, w = FLOW.w = Math.floor(OCC.w / C), h = FLOW.h = Math.floor(OCC.h / C), k = FLOW.cost = new Uint8Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = OCC.x0 + (i + 0.5) * C, z = OCC.z0 + (j + 0.5) * C; let b = 0, m = 0; const i0 = i * C, j0 = j * C; for (let q = 0; q < C; q++) for (let a = 0; a < C; a++) if (OCC.g[(j0 + q) * OCC.w + i0 + a]) { b++; if (a > 0 && a < C - 1 && q > 0 && q < C - 1) m++; } if (terrainH(x, z) < 0.5) b = 99; const rd = roadD(x, z); k[j * w + i] = (flowLa(x, z) ? b > 29 : b > 18 || m > 7) ? 0 : (rd < 3.2 || (TRI.on && triH(x, z, terrainH(x, z)) > 0) ? 1 : Math.hypot(x + 744, z + 532) < 200 ? 5 : 2) + (m ? 4 : b ? 1 : 0); } for (const c of cityCols) { if (c.maxX - c.minX > 40) continue; for (let z = c.minZ; z <= c.maxZ + 2; z += 3) for (let x = c.minX; x <= c.maxX + 2; x += 3) { const i = Math.floor((Math.min(x, c.maxX) - OCC.x0) / C), j = Math.floor((Math.min(z, c.maxZ) - OCC.z0) / C); if (i >= 0 && j >= 0 && i < w && j < h && k[j * w + i]) k[j * w + i] = Math.min(8, k[j * w + i] + 4); } } }
-const FCT = new Map(), flowMu = (x, z) => x > 1140 && x < 1546 && z > -1132 && z < -984, flowLa = (x, z) => flowMu(x, z) || (TRI.on && Math.hypot(x + 744, z + 532) < 206);
+const FCT = new Map(), flowMu = (x, z) => (x > 1140 && x < 1546 && z > -1132 && z < -984) || (x > -500 && x < -430 && z > -504 && z < -432), flowLa = (x, z) => flowMu(x, z) || (TRI.on && Math.hypot(x + 744, z + 532) < 206);
 function flowCt(i, j) { // meio da casinha; no Pereirão, o ponto livre com mais folga dentro dela
   const C = FLOW.C, x = OCC.x0 + (i + 0.5) * C, z = OCC.z0 + (j + 0.5) * C; if (!flowLa(x, z)) return [x, z]; const k = j * FLOW.w + i; let v = FCT.get(k); if (v) return v; v = [x, z]; let bs = -1e9;
   for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const px = x + a * 1.2, pz = z + b * 1.2; if (cityBlocked(px, pz)) continue; let r = 0; for (let q = 0; q < 8; q++) { const c = Math.cos(q * 0.785), s2 = Math.sin(q * 0.785); if (!cityBlocked(px + c * 1.4, pz + s2 * 1.4)) r++; } const sc = r * 1.5 - Math.hypot(a, b); if (sc > bs) { bs = sc; v = [px, pz]; } } FCT.set(k, v); return v; }
@@ -4505,7 +4514,7 @@ function cityHint(pl) {
 
 const $ = (id) => document.getElementById(id);
 const introEl = $('intro'), winEl = $('win');
-const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden || !$('skwin').hidden || !$('album').hidden || !$('viagem').hidden;
+const anyModal = () => !$('modeSel').hidden || !$('net').hidden || !introEl.hidden || !winEl.hidden || !$('howto').hidden || !$('opts').hidden || !$('lvlwin').hidden || !$('skwin').hidden || !$('album').hidden || !$('viagem').hidden || !$('pausa').hidden;
 function setText(el, s) { if (el.textContent !== s) el.textContent = s; }
 const ICO = { pin: 'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z', star: 'M12 2l3 6.6 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z', leaf: 'M20 3C9 3 4 8 4 14c0 1.700.5 3.200 1.300 4.300L3 21l1.400 1L7 19.300c1 .5 2.200.7 3.500.7C17 20 20 14 20 3zM8 16c1.500-3.500 4-6 8-8-3 3-5 5.500-6.300 9z', puff: 'M7 18a4.500 4.500 0 0 1-.4-9A6 6 0 0 1 18 8.600 4.700 4.700 0 0 1 17.500 18z', duck: 'M15 3a4 4 0 0 0-4 4c0 1 .3 1.700.8 2.500C10 11 6 11 3 9c0 6 3 11 9 11s9-3 9-7c0-2-1-3.200-2.200-4.200L22 7.500 19 6a4 4 0 0 0-4-3zm.5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2z', gem: 'M6 3h12l4 6-10 12L2 9z', heart: 'M12 21S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6a4.700 4.700 0 0 1 9 2.500C21 14.500 12 21 12 21z', rain: 'M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z' };
 function icons(...n) { n.forEach((k, i) => { const p = $('k' + (i + 1)); if (p.dataset.k !== k) { p.dataset.k = k; p.setAttribute('d', ICO[k]); } }); }
@@ -4806,6 +4815,44 @@ renderer.domElement.tabIndex = 0;
 // trocar as telas de lado (para quando cada um senta do outro lado) e foto da paisagem das janelas
 let swapSides = false;
 function setSwap(v) { swapSides = v; document.body.classList.toggle('swap', v); $('swapBtn').textContent = v ? 'Telas: Jogador 2 à esquerda' : 'Telas: Jogador 1 à esquerda'; try { localStorage.setItem('telas-trocadas', v ? '1' : ''); } catch (e) { /* tudo bem */ } }
+// ---------- controle de videogame nos menus: direcional escolhe, A confirma, B volta, Start abre o menu ----------
+const PADM = { prev: {}, sel: null, idx: 0, tela: '', rep: 0, dir: '', mudo: {}, dono: null, usou: false };
+const PAD_TELAS = [['net', 'netBack'], ['howto', 'howClose'], ['opts', 'optClose'], ['modeSel', 'modeBack'], ['lvlwin', 'lwHome'], ['skwin', 'swClose'], ['win', 'again'], ['album', 'albX'], ['viagem', 'vgX'], ['pausa', 'pzX'], ['atelie', 'atX'], ['intro', '']];
+const padTela = () => PAD_TELAS.find(([id]) => { const e = $(id); return e && !e.hidden; }) || null;
+const padBotoes = (e) => [...e.querySelectorAll('button')].filter(b => !b.disabled && !b.hidden && b.offsetWidth > 0);
+function padMarca(b) { if (PADM.sel && PADM.sel !== b) PADM.sel.classList.remove('padSel'); PADM.sel = b; if (b) { b.classList.add('padSel'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+function padAnda(L, d) {
+  const b = PADM.sel, r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; let m = null, ms = 1e9;
+  for (const q of L) { if (q === b) continue; const s = q.getBoundingClientRect(), dx = s.left + s.width / 2 - x, dy = s.top + s.height / 2 - y, v = d === 'c' || d === 'b', p = d === 'c' ? -dy : d === 'b' ? dy : d === 'e' ? -dx : dx, t = Math.max(0, v ? Math.max(s.left - r.right, r.left - s.right) : Math.max(s.top - r.bottom, r.top - s.bottom)); if (p < 6) continue; const sc = p + t * 3 + Math.abs(v ? dx : dy) * 0.4; if (sc < ms) { ms = sc; m = q; } }
+  if (m) { padMarca(m); SFX.click(); } }
+function pausaAbre() { if (!started || transitioning || anyModal()) return; if (CITY_tmp.soltaMouse) CITY_tmp.soltaMouse(); $('atelie').hidden = true; const c = MODE === 'city' && MI.ready; $('pzA').hidden = !c; $('pzM').hidden = !c || MUS.on; $('pzG').hidden = !c || $('atBtn').hidden; $('pzV').hidden = $('backApt').hidden; $('pzV').textContent = $('backApt').textContent; $('pausa').hidden = false; }
+function padLe(dt) {
+  const gs = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; if (!gs.length) { if (PADM.sel) padMarca(null); if (!$('padDica').hidden) $('padDica').hidden = true; return; }
+  let T = padTela(), agiu = false; const nova = (id) => { if (PADM.tela !== id) { PADM.tela = id; PADM.idx = 0; padMarca(null); } }; nova(T ? T[0] : '');
+  if (!T) { PADM.dono = null; }
+  for (const gp of gs) {
+    const i = gp.index, B = gp.buttons.map(b => b.pressed), P = PADM.prev[i] || B, e = (n) => B[n] && !P[n]; PADM.prev[i] = B; if (B.some(Boolean)) PADM.usou = true;
+    if (PADM.mudo[i] && !T && !B.some(Boolean)) PADM.mudo[i] = false;
+    if (!T) { if (e(9) && !agiu) { pausaAbre(); agiu = true; PADM.mudo[i] = true; } continue; }
+    if (T[0] === 'atelie') { if (PADM.dono === null) PADM.dono = i; if (PADM.dono !== i) continue; } PADM.mudo[i] = true; if (agiu) continue;
+    const box = $(T[0]), L = padBotoes(box); if (PADM.sel && !L.includes(PADM.sel)) PADM.sel = null; if (!PADM.sel && L.length) padMarca(L[Math.min(PADM.idx, L.length - 1)]);
+    const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, d = B[12] || ay < -0.55 ? 'c' : B[13] || ay > 0.55 ? 'b' : B[14] || ax < -0.55 ? 'e' : B[15] || ax > 0.55 ? 'd' : '';
+    const ry = gp.axes[3] || 0, rola = box.querySelector('.panel') || box; if (Math.abs(ry) > 0.25) { rola.scrollTop += ry * 900 * dt; box.scrollTop += ry * 900 * dt; }
+    PADM.rd = PADM.rd || {}; const R0 = PADM.rd[i] || (PADM.rd[i] = { d: '', t: 0 }); if (d !== R0.d) { R0.d = d; R0.t = 0.38; if (d && PADM.sel) { padAnda(L, d); agiu = true; if (T[0] === 'howto' && (d === 'b' || d === 'c')) { rola.scrollTop += d === 'b' ? 160 : -160; box.scrollTop += d === 'b' ? 160 : -160; } } } else if (d && PADM.sel) { R0.t -= dt; if (R0.t <= 0) { R0.t = 0.13; padAnda(L, d); if (T[0] === 'howto' && (d === 'b' || d === 'c')) { rola.scrollTop += d === 'b' ? 60 : -60; box.scrollTop += d === 'b' ? 60 : -60; } } }
+    if (PADM.sel) PADM.idx = Math.max(0, L.indexOf(PADM.sel));
+    if (e(0) && PADM.sel) { const b = PADM.sel; agiu = true; b.click(); if (!b.isConnected) PADM.sel = null; }
+    else if ((e(1) || (e(9) && T[0] !== 'intro')) && T[1]) { agiu = true; if (T[0] !== 'lvlwin') $(T[1]).click(); }
+    if (agiu) { T = padTela(); nova(T ? T[0] : ''); if (T && T[0] === 'atelie' && PADM.dono === null) PADM.dono = i; if (!T) continue; }
+  }
+  const on = !!T && T[0] !== 'intro' && PADM.usou; if ($('padDica').hidden === on) $('padDica').hidden = !on; if (on) { const ps = gs.some(g => padPS(g)); setText($('padDica'), ps ? '✕ escolhe   ·   ○ volta' : 'A escolhe   ·   B volta'); }
+}
+const padPS = (g) => /sony|playstation|dualsense|dualshock|054c/i.test(g.id || '');
+// as dicas na tela falam o botão do controle quando a pessoa está usando o controle
+for (const p of [P1, P2]) { let L0 = p.label; Object.defineProperty(p, 'label', { configurable: true, set(v) { L0 = v; }, get() { const g = p.usaPad && navigator.getGamepads ? navigator.getGamepads()[p.gp] : null; if (!g) return L0; return padPS(g) ? { ...L0, power: '□', skate: '△', swap: 'L1', em: '↑ ○ ↓ ←' } : { ...L0, power: 'X', skate: 'Y', swap: 'LB', em: '↑ B ↓ ←' }; } }); }
+let padDe2 = false; const padSo = () => players.length === 1 || !!P2.remote; Object.defineProperty(P1, 'gp', { configurable: true, get: () => !padSo() && padDe2 ? 1 : 0 }); Object.defineProperty(P2, 'gp', { configurable: true, get: () => !padSo() && padDe2 ? 0 : 1 }); function padDono(v) { padDe2 = v; P1.gpPrev = []; P2.gpPrev = []; P1.usaPad = P2.usaPad = false; setText($('padQuem'), v ? 'Primeiro controle: Jogador 2' : 'Primeiro controle: Jogador 1'); try { localStorage.setItem('controle-de', v ? '2' : '1'); } catch (e) { /* tudo bem */ } }
+{ let v = false; try { v = localStorage.getItem('controle-de') === '2'; } catch (e) { /* tudo bem */ } padDono(v); $('padQuem').addEventListener('click', () => padDono(!padDe2)); const f = (id, g) => $(id).addEventListener('click', () => { $('pausa').hidden = true; g(); });
+  f('pzX', () => {}); f('pzA', () => { $('album').hidden = false; albumDraw(); }); f('pzM', () => viagemAbre()); f('pzG', () => atelieAbre()); f('pzO', () => { $('opts').hidden = false; }); f('pzH', () => { $('howto').hidden = false; }); f('pzV', () => $('backApt').click());
+  addEventListener('keydown', (e) => { if (e.code === 'KeyP' && !e.repeat && started) { if ($('pausa').hidden) pausaAbre(); else $('pausa').hidden = true; } if (e.code === 'Escape') $('pausa').hidden = true; if (actx && actx.state === 'suspended') actx.resume(); }); addEventListener('pointerdown', () => { if (actx && actx.state === 'suspended') actx.resume(); }); }
 $('swapBtn').addEventListener('click', () => setSwap(!swapSides));
 $('tradeBtn').addEventListener('click', () => { $('opts').hidden = true; tradePlayers(); });
 try { setSwap(localStorage.getItem('telas-trocadas') === '1'); } catch (e) { setSwap(false); }
@@ -4876,6 +4923,7 @@ const idle = { x: 0, z: 0, head: 0, jump: false, power: false, skate: false, swa
 function frame() {
   requestAnimationFrame(frame);
   const raw = clock.getDelta(); quality(raw); const dt = Math.min(raw, 0.05), w = innerWidth, h = innerHeight;
+  padLe(dt);
   if (!started) { // abertura: o baú de brinquedos em tela cheia
     introUpdate(dt); updateParticles(dt); introCam.aspect = w / h; introCam.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true;
     renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); renderer.render(introScene, introCam); return;

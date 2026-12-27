@@ -221,6 +221,10 @@ def aplicar(J,e):
             cs=((q.x-mx)*nx+(q.y-mz)*nz)/max(d,.1)
             sc=d-cs*14-min(L,16)*.3
             if best is None or sc<best[0]: best=(sc,mx,mz,d,nx,nz)
+        if f['n'].startswith('660'):   # a quina dos fundos, na saída do condomínio, é aparada: o retângulo sobrava sobre a passagem
+            v=list(g.exterior.coords)[:-1]; k=min(range(len(v)),key=lambda i:math.hypot(v[i][0]+469.3,v[i][1]+467.6)); p0,p1,p2=v[k-1],v[k],v[(k+1)%len(v)]
+            corta=lambda q:(p1[0]+(q[0]-p1[0])*2.6/math.hypot(q[0]-p1[0],q[1]-p1[1]),p1[1]+(q[1]-p1[1])*2.6/math.hypot(q[0]-p1[0],q[1]-p1[1]))
+            v[k:k+1]=[corta(p0),corta(p2)]; g=Polygon(v); pts=v
         if 'frente' in f:   # frente escolhida a dedo
             for q0,q1 in zip(pts,pts[1:]+pts[:1]):
                 L=math.hypot(q1[0]-q0[0],q1[1]-q0[1]); mx,mz=(q0[0]+q1[0])/2,(q0[1]+q1[1])/2

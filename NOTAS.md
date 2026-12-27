@@ -318,3 +318,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Seis salões: Nobre, Pompeano, Amarelo, Azul, Mourisco e de Banquetes, mais hall e escadaria. Cores, pisos e móveis seguem as vistas internas de 2022 e os textos do museu; o Mourisco não foi visto com segurança (só o texto: inspirado em Alhambra).
 - Inventado/simplificado: a planta (na vida real os salões ficam em cima do térreo; aqui ficam em volta da escada, para nada ficar um em cima do outro), pinturas e quadros (natureza, nenhum copia obra do museu), vitral, piano no Salão Nobre (visto de relance no Amarelo), visitantes, carimbos. Fora: Capela, Salão Ministerial, salas de exposição do térreo e o 3º andar (quarto do presidente), triste demais para o jogo.
 - Missão `salao` (13 no álbum). Sem skate lá dentro. Testes em /tmp/real: `musrun.py` com `mu_anda.txt` (passeio completo), `mu_mis.txt` (missão), `musrun2.py mu_dois.txt` (dois jogadores).
+
+## Controle nos menus e ladeiras (27/12, 17h)
+- `controle_menu.js` + `patch_77_controle.py`: direcional/analógico escolhe, A confirma, B volta, Start (ou tecla P) abre a Pausa (Álbum, Mapa, Pintar, Como jogar, Opções, Voltar). Vale da abertura ao fim. `PADM.mudo` impede que o botão usado no menu vire pulo ou abraço ao fechar. No painel de pintar, só quem abriu fica preso ao menu.
+- Opções > Controle: escolhe se o primeiro controle é do Jogador 1 ou do 2 (guardado no navegador). Sozinho, é sempre o primeiro. As dicas falam o botão do controle (X/Y/LB ou □/△/L1) quando a pessoa usa o controle.
+- Teclado: Jogador 2 troca de pelúcia com J. Antes era M, que também abria o mapa.
+- `city_b.js`: parede em ladeira vira degraus (até 1,5 de desnível por pedaço), cada um com o térreo na calçada; laterais longe da rua ganham janelas no lugar da pedra. Prédios `fv` e `s 10` ficaram como eram.
+- Saída do condomínio: quina dos fundos do 660 aparada (2,6) e guia com `flowMu` nessa área. Em `pinch.py` o robô ainda enrosca saindo de dois pontos bem encostados na parede.
+- Testado com controle simulado (`padtest.py`, `padtest2.py`), não com controle de verdade.
