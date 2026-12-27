@@ -233,3 +233,12 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Ateliê: patch_66_atelie.py, tecla G ou botão "Pintar a pista", só aparece perto da pista. Só vale no aparelho de quem mudou (não vai para o outro jogador online).
 - Outras pelúcias: SKBOT.R (4 circuitos) e SKBOT.J (jeito de cada uma). Usam a mesma física e as mesmas manobras, sem som nem pontos; desviam, recuam quando ficam presas e, longe do circuito, trocam para o mais perto. Teste: /tmp/real/bots_run.py (90 s simulados).
 - Falta em mecânica: transfer entre os dois quarters do norte; subir de skate no deck do paredão.
+
+## Pista — acabamento refeito e grind por escolha (27/12, 1h)
+- 13 prints do pai com texturas clipando. Causa única: a pista era um relevo só (paredes = triângulos esticados, fitas brancas tapando). Agora: pistaMalha() = superfície lisa, vértices encostados nas linhas, cada triângulo mede a altura pelo seu lado e se divide onde curva; `parede()` = muros exatos; caixote, paredão e curb = sólidos; sweep() = canos com ponta fechada. skHM(u,v,vis=1) = superfície sem os sólidos. Arte recortada por peça; rabiscos só em chão plano. Câmeras dos prints: /tmp/real/pv.py.
+- Forma: única mudança = acertos de acabamento (deck preenchido nos cantos NE e SO, onde o guarda-corpo já passava mas o chão faltava; pontas de 10 cm; subida do coping do curb em curva; guarda-corpo sudeste acompanha o deck mais alto). Referência do teste de forma regravada depois disso.
+- Mecânica (pedido dele: "poder escolher se vai dar grind ou não"): NADA automático. No ar, o botão do SKATE (R / K / Y no controle / Skate no toque) desliza; sem apertar, não desliza.
+- Aéreo (skDecola/skFolha): sem pular, sobe e volta para a mesma rampa com o embalo; pulo na borda sobe mais (soltar até ~2,4 m antes vale: skGuarda); pulo + frente rápido = passa para a rampa do outro lado; pulo + frente devagar = sobe no deck. No ar a pelúcia anda numa folha em pé que acompanha a curva do coping.
+- Inspiração: só ideias públicas (guias e a descrição de um projeto aberto de estudo). Nenhum código de jogo copiado; não usar código vazado.
+- Testes: /tmp/real/mec.py (13 cenários), gr.py, tour.py (transfer agora pede pulo).
+- Falta: transfer entre os dois quarters do norte ainda não é confiável.
