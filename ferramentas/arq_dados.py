@@ -177,9 +177,11 @@ FICHAS+=[
 FICHAS+=[dict(n='Liceu ginásio',m=[(-557.5,-517.2)],ret=1,cor='f1f0ea',ter=[],lat=dict(t='ginasio'),**{'and':[dict(t='ginasio')]})]
 # ---- os três palácios (vistos de fora, em fotos públicas e na vista aérea; detalhes simplificados) ----
 FICHAS+=[
- dict(n='Palácio do Catete',rua='Rua do Catete',m=[(1177.3,-1072.0)],l=3,al=128,cor='efe7dc',emb='c9a79a',sobe=1.6,semcal=1,frisos=1,viga=['d9c9bd',.8],molde='d2b5a8',
-   ter=[['jan',1,16,'pedra'],['jan',1,16,'pedra'],['jan',1,16,'pedra'],['porta',1.3,'5a4030'],['jan',1,16,'pedra'],['jan',1,16,'pedra'],['jan',1,16,'pedra']],
-   **{'and':[J_(ate=1,t='arco',j=25,cor='f4eedd',b=7,w=.5,mold='cdb3a6',fx='dccdc2'),J_(t='jan',j=19,cor='efe9dc',b=7,w=.42,h=.62,mold='cdb3a6')]},lat=J_(t='arco',j=25,cor='f4eedd',b=0,w=.42,mold='cdb3a6'),topo='balaustre',aves=5),
+ dict(n='Palácio do Catete',rua='Rua do Catete',m=[(1177.3,-1072.0)],l=3,al=135,cor='ddd3cb',emb='a59f95',sobe=1.3,semcal=1,frisos=0,viga=['cfc7be',.9],molde='b5aea4',ter=[],
+   lat0=J_(t='arco',b=0,w=.36,h=.62,corP='aca69c',mold='c4beb3'),
+   **{'and':[J_(ate=1,t='arco',b=8,w=.4,h=.62,corP='aca69c',mold='c4beb3'),J_(ate=2,t='jan',j=20,b=8,w=.4,h=.6,mold='c2b8ae',fx='cfc6bd'),J_(t='jan',j=20,b=8,w=.4,h=.56,mold='c2b8ae')]},lat=J_(t='jan',j=20,b=0,w=.36,h=.58,mold='c2b8ae'),topo='balaustre',aves=5),
+ dict(n='Museu da República anexo e Galeria do Lago',rua='',m=[(1214.0,-1045.2)],l=3,al=112,cor='f1efe7',emb='d9d4c6',sobe=.5,semcal=1,viga=['d8cfba',.3],molde='c9bfa8',ter=[],lat0=J_(t='arco',b=0,w=.3,h=.62,corP='f1efe7',mold='c9bfa8'),
+   **{'and':[J_(ate=1,t='arco',b=0,w=.3,h=.62,corP='f1efe7',mold='c9bfa8'),J_(t='jan',j=16,b=0,w=.3,h=.5,mold='c9bfa8')]},lat=J_(t='jan',j=16,b=0,w=.3,h=.5,mold='c9bfa8'),topo='cornija',frente=(1190,-1043)),
  dict(n='Palácio Guanabara',rua='Rua Pinheiro Machado',m=[(253.0,422.4),(252.6,422.7)],l=2,al=105,cor='f3efe3',emb='cfc8b8',sobe=1.1,semcal=1,viga=['ffffff',.6],molde='ded8c8',
    ter=[['fran',1,'f4f1e6']],bay=4.4,**{'and':[J_(t='arco',j=25,cor='fbf8ee',b=0,w=.46,mold='ffffff')]},lat=J_(t='jan',j=19,cor='f4f1e6',b=0,w=.4,h=.64,mold='ffffff'),topo='balaustre',portico=1,frente=(274.5,417.5)),
  dict(n='Palácio Laranjeiras ala oeste',rua='',m=[(309.4,-364.7)],l=2,al=92,cor='e9e2d2',emb='bdb5a5',sobe=1.2,semcal=1,viga=['f6f1e4',.5],molde='d5ccb8',
@@ -236,6 +238,30 @@ def aplicar(J,e):
         if f.get('topo') in('telha','beiral'): n[0]=5
         novos.append(n); fichas.append(fic); fora|=set(ids)
     # contornos pequenos que sobram dentro dos novos retângulos (casa de máquinas, puxadinhos) saem
+    # ---- jardim do Museu da República: caminhos largos de asfalto, os dois lagos ligados pelo rio (mapa do museu) e a saída dos portões ----
+    dentro=lambda q:all(1203<x<1513 and -1112<z<-985 for x,z in q)
+    for r in J['ruas']:
+        if r[0]==1 and dentro(und(r[6])): r[1]=4.6
+    for q in([(1392.6,-1096.5),(1391.8,-1112)],[(1509.9,-1084.4),(1530,-1086.5)]): J['ruas'].append([1,4.6,-1,'footway',0,0,e(q)])
+    lg=[(i,Polygon(und(l))) for i,l in enumerate(J['lago'])]; pq=[(i,l) for i,l in lg if 1250<l.centroid.x<1500 and -1080<l.centroid.y<-1000]
+    if len(pq)==2:
+        u_=unary_union([l for _,l in pq]+[LineString([(1382,-1041),(1390,-1040.5),(1399,-1042),(1408,-1045.5),(1418,-1047)]).buffer(3.2)]); u_=Polygon(u_.exterior).simplify(.25)
+        J['lago']=[l for i,l in enumerate(J['lago']) if i not in [k for k,_ in pq]]+[e(list(u_.exterior.coords)[:-1])]; print('lago do museu',round(u_.area))
+        pal=[LineString([(1246,-1059.5),(1384,-1073)]),LineString([(1400,-1073.5),(1528,-1086)])]
+        limpo=[Point(x,z).buffer(rr_) for x,z,rr_ in((1391.5,-1072,10),(1396,-1025,7),(1256,-999,12),(1518,-1106,13),(1204,-1073,11),(1235,-1076,8),(1458,-1007,8),(1270,-1031,4),(1295,-1094.5,4),(1418,-1058,4),(1463,-1092,4),(1490,-1054,4),(1355,-1045,6),(1396,-1042,6),(1439,-1051,6))]
+        J['arv']=[a for a in J['arv'] if not(any(l.distance(Point(a[0]/2,a[1]/2))<7.5 for l in pal) or any(l.contains(Point(a[0]/2,a[1]/2)) for l in limpo) or u_.distance(Point(a[0]/2,a[1]/2))<2.5)]
+        jd=lambda a:1203<a[0]/2<1532 and -1122<a[1]/2<-988   # no jardim as árvores têm tronco alto e gramado livre embaixo
+        nv=[]; k_=0
+        for a in J['arv']:
+            if jd(a) and a[3]=='m':
+                k_+=1
+                if k_%5>2 or any(math.hypot(a[0]-b[0],a[1]-b[1])<13 for b in nv if jd(b)): continue
+                a=[a[0],a[1],round((1.25+.35*((k_*37)%10)/10)*20),'f' if k_%9==0 else 'g']
+            nv.append(a)
+        cj=[LineString(und(r[6])) for r in J['ruas'] if r[0]==1 and r[1]==4.6]
+        nv=[a for a in nv if not(jd(a) and any(l.distance(Point(a[0]/2,a[1]/2))<4 for l in cj))]
+        J['carros']=[c for c in J['carros'] if math.hypot(c[0]/10-1391.5,c[1]/10+1112)>13 and math.hypot(c[0]/10-1530,c[1]/10+1087)>13]
+        J['arv']=nv; print('árvores do jardim',sum(jd(a) for a in nv))
     G=[Polygon(und(n[2])) for n in novos]
     for i,g in enumerate(C):
         if i in fora or g is None: continue

@@ -304,3 +304,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Guia no Pereirão: `flowPen`/`flowCt` (patch_74) não mandam mais subir escadaria pela lateral; pipas e Morrinho antes travavam em (-727,-540).
 - Pracinha renomeada: Praça Maria Portugal (Google Maps; no OpenStreetMap, Largo Maria Portugal).
 - Encerrado pelo pai: a pista fica como está (caixote e borda de ferro).
+
+## Museu da República e jardim (27/12, 15h)
+- `museu.js`, `museu_missao.js`, `patch_75_museu.py`; caminhos, lago único e árvores do jardim em `arq_dados.py` (aplicar). Fachada do palácio refeita pela vista da rua (substitui a das 14h) e o anexo/Galeria do Lago tem ficha.
+- Fontes: mapa oficial do jardim (publicação do museu, 2019), OpenStreetMap, foto aérea da prefeitura e vistas de rua de 2021 a 2026. Nenhuma foto está no jogo.
+- Do mapa: chafariz grande no centro da alameda, chafariz dos leões, lago e rio com três pontes, gruta com cascata, coreto, cinco esculturas dos continentes, parquinho, viveiro.
+- Simplificado/inventado: as esculturas (crianças de túnica, bichos arredondados), o conteúdo do "viveiro" (mudas), cascata, busto da frente sem nome, piqueniques, bancos, postes, quantidade e lugar exato das palmeiras e árvores. Fora: interior do museu, cinema, bistrô, usina, esculturas de terracota.
+- `lat0`/`corP` em arq.js: térreo com janela e cor próprias. `flowMu` no patch_74: o guia usa os portões em vez de atravessar a grade.
+- Missão nova `museu` (12 no álbum). Testes: `/tmp/real/muwalk.py` (pontes, gruta, portões, ida e volta).
