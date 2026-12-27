@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 27/12 · 8h</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 27/12 · 9h</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -1264,7 +1264,7 @@ function bloomTree() { treeBloomed = true; treeT = 0; treeFlowers.visible = true
 const keys = {}, hit = {};
 let tradeReq = false;
 const GAMEKEYS = new Set(['Tab', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter']);
-addEventListener('keydown', (e) => { if (GAMEKEYS.has(e.code)) e.preventDefault(); keys[e.code] = true; if (!e.repeat) hit[e.code] = true; if (e.code === 'KeyH' && started && !transitioning) { $('howto').hidden = !$('howto').hidden; $('opts').hidden = true; } if (e.code === 'KeyG' && !e.repeat && started && MODE === 'city' && !$('atBtn').hidden) { if ($('atelie').hidden) atelieAbre(); else $('atelie').hidden = true; } if (e.code === 'Escape') $('atelie').hidden = true; if (e.code === 'KeyM' && !e.repeat && started && MODE === 'city' && !transitioning) { if ($('viagem').hidden) viagemAbre(); else $('viagem').hidden = true; } if (e.code === 'Escape' && !$('viagem').hidden) $('viagem').hidden = true; if (e.code === 'KeyV' && !e.repeat && started && MODE === 'city' && !transitioning) { $('album').hidden = !$('album').hidden; albumDraw(); } if (e.code === 'KeyT' && !e.repeat) setSwap(!swapSides); if (e.code === 'Tab' && !e.repeat && started) tradeReq = true; });
+addEventListener('keydown', (e) => { if (GAMEKEYS.has(e.code)) e.preventDefault(); keys[e.code] = true; if (!e.repeat) hit[e.code] = true; if (e.code === 'KeyH' && started && !transitioning) { $('howto').hidden = !$('howto').hidden; $('opts').hidden = true; if (!$('howto').hidden && CITY_tmp.soltaMouse) CITY_tmp.soltaMouse(); } if (e.code === 'KeyG' && !e.repeat && started && MODE === 'city' && !$('atBtn').hidden) { if ($('atelie').hidden) atelieAbre(); else $('atelie').hidden = true; } if (e.code === 'Escape') { $('atelie').hidden = true; $('howto').hidden = true; } if (e.code === 'KeyM' && !e.repeat && started && MODE === 'city' && !transitioning) { if ($('viagem').hidden) viagemAbre(); else $('viagem').hidden = true; } if (e.code === 'Escape' && !$('viagem').hidden) $('viagem').hidden = true; if (e.code === 'KeyV' && !e.repeat && started && MODE === 'city' && !transitioning) { $('album').hidden = !$('album').hidden; albumDraw(); } if (e.code === 'KeyT' && !e.repeat) setSwap(!swapSides); if (e.code === 'Tab' && !e.repeat && started) tradeReq = true; });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 const pressed = (c) => !!hit[c];

@@ -267,3 +267,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - **Passar direto** (`skPassa`): pulo segurado/solto na borda + direção para a frente = cruza para a rampa ou o chão do outro lado, mantendo velocidade (`S.voF`). Pulo até 0,4 s depois de sair também vale e aceita o deck. Soltar a direção na borda = aéreo alto. Quarter com deck curto: sem o segundo pulo continua vertical.
 - **Vão do norte** (`skVao`): quem sai pela lateral de um quarter voa até o outro.
 - **Slides** (só skate): direção para a rampa = Noseslide, para a pista = Tailslide; apertar R de novo troca para Nosebluntslide/Bluntslide (`SLT`; 50-50 e Nosegrind também trocam).
+
+## Esc no menu de controles (27/12, 9h)
+- Esc fecha o "Como jogar"; abrir com H solta o mouse para o primeiro Esc já funcionar.
