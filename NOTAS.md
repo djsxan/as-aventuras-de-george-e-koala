@@ -395,3 +395,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## Sexta leva: Laranjeiras alta e Cosme Velho (28/12, 7h)
 - 26 fichas novas. Total: 689. A pracinha Múcio Leão só tinha foto de 2013, à noite: as janelas brancas e a cor creme dos três blocos são aproximadas.
+
+## Gradil do Instituto dos Surdos (28/12, 8h)
+- Mureta de pedra com gradil de ferro em toda a frente, portão entre pilares e saída de carros (Street View de 2024). Falta o pórtico branco da entrada e as janelas em arco do meio.
