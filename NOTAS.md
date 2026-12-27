@@ -251,3 +251,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Manobras: skate.js, objeto MANOBRA, uma função por nome (flips, grabs, deslizes e especiais dos 3 jeitos de andar). Direção vale como aparece na tela; sem direção, alterna. Patins presos a cada pé. Folha de conferência: /tmp/real/man.py.
 - Transfer: voo travado (S.voo) para cair na outra rampa; pulo + frente até 11 de velocidade sobe no deck.
 - Falta: transfer entre os dois quarters do norte; Penguim ainda se enrola às vezes; mural nas costas do paredão.
+
+## Velocidade, skates personalizados, linhas e descanso, Angolano (27/12, 5h)
+- **Velocidade**: 14,5 foi "lento", 19,5 foi "rápido demais". Agora a remada para em 15,5–16 (≈30 km/h na escala da pista) e perde força conforme acelera; `skRola` faz o rolamento (atrito constante + vento ao quadrado) e o bombeio (segurar/agachar na transição). Tetos: 26/27 embalado, pouso 18, paredão 15,5–20, grind 20.
+- **Skates**: `skateRefaz(c)` monta tudo (shape com bico/rabo, lixa, desenho embaixo, eixos, rodas que giram; patins com bota e 4 rodas ou em linha). Escolhas em `RODA`, salvas em `koala-skates`. Painel G com abas (Pista / skate de cada jogador). Ouro das missões vira opção de cor se a pessoa já personalizou.
+- **Pelúcias**: 15 linhas em `SKBOT.R` (sorteadas, sem repetir as 3 últimas nem a de outra), descanso em `SKBOT.P` (no máximo 2 por vez) ou no isopor do Angolano.
+- **Angolano**: `ANG`/`angMonta`, na grama a oeste (u −13,35, v −2,1), voltado para a pista. Pessoa que existiu e a família quer lembrar com carinho: pele muito escura, simpático, sem copiar a foto do ambulante. Só água, suco, refrigerante e biscoito, sem marca. Aparência inventada até o pai descrever melhor.
