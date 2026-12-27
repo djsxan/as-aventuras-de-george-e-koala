@@ -365,3 +365,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 26 fichas novas (Street View de 2024 a 2026). Total: 355. Nomes de lojas e hotéis fora.
 - Rua Paissandu com 111 palmeiras-imperiais em duas fileiras (`J.imperiais`; altura e distância estimadas). Lugares novos: Rua Paissandu e Castelinho do Flamengo.
 - `err.py` não acusa erro ao montar a cidade; para isso usar `gwalk.py` ou `macaco.py`.
+
+## Catete, Flamengo e Laranjeiras: mais quatorze ruas (28/12, 1h)
+- 66 fichas novas (Street View de 2024 a 2026): Barão do Flamengo, Pinheiro Machado, Soares Cabral, Mário Portela, Esteves Júnior, Almirante Tamandaré, Machado de Assis, Coelho Neto, Corrêa Dutra, Andrade Pertence, Ferreira Viana, Leite Leal e trechos do Catete. Total: 421. Nomes de lojas, hotéis e instituições fora.
+- Cada rua foi vista em um ou dois pontos; os prédios entre um ponto e outro continuam genéricos.
+- Cuidado: `base2` é `[cor, altura]`; `xadrez` é o quadriculado do clube e precisa de `cor` e `c2`.
+- `/tmp/real/rh.py saida.jpg x,z,rumo …` fotografa o jogo no mesmo rumo do Street View.
