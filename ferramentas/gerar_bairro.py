@@ -233,6 +233,20 @@ for r in street:
             if pP.contains(Point(x,z)) and not onroad(x,z,.2): line.append((x,z))
             s+=34
         if len(line)>1: poles.append(line)
+# mais carros parados no meio-fio (sorteio à parte, para não mexer em mais nada)
+import random as _rm
+_R=_rm.Random(27); n0=len(cars)
+for r in street:
+    if r['t'] not in('residential','tertiary') or r['n'] in('Rua Alice','Rua Pereira da Silva','Rua General Glicério','Rua Professor Ortiz Monteiro') or r['w']<7.5 or not pP.intersects(r['ls']): continue
+    L=r['ls'].length; s=12; fila=0
+    while s<L-12:
+        if fila<=0: fila=_R.choice((1,2,2,3)); s+=_R.choice((9.4,18.8,28.2,37.6))
+        if s>=L-12: break
+        p=r['ls'].interpolate(s); q=r['ls'].interpolate(s+.5); dx,dy=q.x-p.x,q.y-p.y; l=math.hypot(dx,dy) or 1; o=r['w']/2-1.75; x,z=p.x-dy/l*o,p.y+dx/l*o
+        if pP.contains(Point(x,z)) and not nearx(x,z,14) and free(x,z,2.5) and not any(Point(x,z).distance(q_)<9 for q_ in res) and all(math.hypot(x-c[0],z-c[1])>9 for c in cars) and all(o_ is r or o_['n']==r['n'] or o_['ls'].distance(Point(x,z))>8 for o_ in street): cars.append((x,z,math.atan2(dx,dy)))
+        s+=9.4; fila-=1
+mais=cars[n0:]; _R.shuffle(mais); cars[n0:]=mais[:430]
+print('carros a mais',len(cars)-n0)
 if len(cars)>1100: cars=random.sample(cars,1100)
 print('carros',len(cars),'postes',sum(map(len,poles)))
 # ---------- saída compacta (décimos de unidade, em diferenças) ----------

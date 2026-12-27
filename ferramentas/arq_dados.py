@@ -175,6 +175,18 @@ FICHAS+=[
  dict(n='OM prédio das faixas de barro',rua='Rua Professor Ortiz Monteiro',m=[(-750.4,996.0),(-748.2,995.6)],ret=1,cor='f1efe9',ter=[['vao',1,'a8453a'],['ripa',1.2,'2f3134'],['vao',1,'a8453a']],viga=['a8453a',1.4],**{'and':[J_(t='varanda',b=4,pad=[1,0,1,0],par='f4f3ee',j=16,peit='a8453a')]},lat=J_(t='jan',j=16,b=5)),
 ]
 FICHAS+=[dict(n='Liceu ginásio',m=[(-557.5,-517.2)],ret=1,cor='f1f0ea',ter=[],lat=dict(t='ginasio'),**{'and':[dict(t='ginasio')]})]
+# ---- os três palácios (vistos de fora, em fotos públicas e na vista aérea; detalhes simplificados) ----
+FICHAS+=[
+ dict(n='Palácio do Catete',rua='Rua do Catete',m=[(1177.3,-1072.0)],l=3,al=128,cor='efe7dc',emb='c9a79a',sobe=1.6,semcal=1,frisos=1,viga=['d9c9bd',.8],molde='d2b5a8',
+   ter=[['jan',1,16,'pedra'],['jan',1,16,'pedra'],['jan',1,16,'pedra'],['porta',1.3,'5a4030'],['jan',1,16,'pedra'],['jan',1,16,'pedra'],['jan',1,16,'pedra']],
+   **{'and':[J_(ate=1,t='arco',j=25,cor='f4eedd',b=7,w=.5,mold='cdb3a6',fx='dccdc2'),J_(t='jan',j=19,cor='efe9dc',b=7,w=.42,h=.62,mold='cdb3a6')]},lat=J_(t='arco',j=25,cor='f4eedd',b=0,w=.42,mold='cdb3a6'),topo='balaustre',aves=5),
+ dict(n='Palácio Guanabara',rua='Rua Pinheiro Machado',m=[(253.0,422.4),(252.6,422.7)],l=2,al=105,cor='f3efe3',emb='cfc8b8',sobe=1.1,semcal=1,viga=['ffffff',.6],molde='ded8c8',
+   ter=[['fran',1,'f4f1e6']],bay=4.4,**{'and':[J_(t='arco',j=25,cor='fbf8ee',b=0,w=.46,mold='ffffff')]},lat=J_(t='jan',j=19,cor='f4f1e6',b=0,w=.4,h=.64,mold='ffffff'),topo='balaustre',portico=1,frente=(274.5,417.5)),
+ dict(n='Palácio Laranjeiras ala oeste',rua='',m=[(309.4,-364.7)],l=2,al=92,cor='e9e2d2',emb='bdb5a5',sobe=1.2,semcal=1,viga=['f6f1e4',.5],molde='d5ccb8',
+   ter=[['fran',1,'f4f1e6']],bay=4.6,**{'and':[J_(t='jan',j=19,cor='f1ede2',b=0,w=.42,h=.66,mold='f8f4e8')]},lat=J_(t='jan',j=19,cor='f1ede2',b=0,w=.4,h=.64,mold='f8f4e8'),topo='mansarda'),
+ dict(n='Palácio Laranjeiras corpo principal',rua='',m=[(345.8,-343.4)],l=2,al=104,cor='e9e2d2',emb='bdb5a5',sobe=1.2,semcal=1,viga=['f6f1e4',.5],molde='d5ccb8',
+   ter=[['fran',1,'f4f1e6']],bay=4.6,**{'and':[J_(t='arco',j=25,cor='f4eedd',b=0,w=.44,mold='f8f4e8')]},lat=J_(t='arco',j=25,cor='f4eedd',b=0,w=.42,mold='f8f4e8'),topo='mansarda'),
+]
 def aplicar(J,e):
     def und(d):
         x=z=0;o=[]
@@ -207,9 +219,17 @@ def aplicar(J,e):
             cs=((q.x-mx)*nx+(q.y-mz)*nz)/max(d,.1)
             sc=d-cs*14-min(L,16)*.3
             if best is None or sc<best[0]: best=(sc,mx,mz,d,nx,nz)
+        if 'frente' in f:   # frente escolhida a dedo
+            for q0,q1 in zip(pts,pts[1:]+pts[:1]):
+                L=math.hypot(q1[0]-q0[0],q1[1]-q0[1]); mx,mz=(q0[0]+q1[0])/2,(q0[1]+q1[1])/2
+                if L<6: continue
+                dd=math.hypot(mx-f['frente'][0],mz-f['frente'][1]); nx,nz=(q1[1]-q0[1])/L,-(q1[0]-q0[0])/L
+                if g.contains(Point(mx+nx*.4,mz+nz*.4)): nx,nz=-nx,-nz
+                if best[0]>-1e5 or dd<best[0]+1e6: best=(dd-1e6,mx,mz,best[3],nx,nz)
+            print('frente',f['n'],best)
         if f['n'].startswith('Liceu 740'):   # o muro de pedra termina antes, deixando o recuo do canteiro ao lado do portão
             vq=list(g.exterior.coords)[:-1]; g=Polygon([(q[0]-.9*.9604,q[1]+.9*.2788) if (q[0]+528)*.9572-(q[1]+423.5)*.2895>-2 else q for q in vq]); pts=list(g.exterior.coords)[:-1]; 
-        fic={k:v for k,v in f.items() if k not in('m','ret')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
+        fic={k:v for k,v in f.items() if k not in('m','ret','frente')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
         n=[b[0] if b[0] in(5,6) else 0,max(1,round(h/10/3.05)),e(pts),h,1 if f.get('topo') in('telha','beiral') else 0,b[5],int(f['cor'],16),len(fichas)]
         if f.get('l'): n[1]=f['l']
         if f.get('al'): n[3]=f['al']
@@ -236,7 +256,7 @@ def aplicar(J,e):
         if g is not None and abs(g.centroid.x+466.4)<1.5 and -450<g.centroid.y<-442: fora.add(i)
     # calçada larga na frente dos prédios sem muro
     for fc in fichas:
-        if 'mur' in fc or fc.get('cond') or fc['g']<.6: continue
+        if 'mur' in fc or fc.get('cond') or fc.get('semcal') or fc['g']<.6: continue
         g=min(G,key=lambda k:k.distance(Point(fc['fx'],fc['fz']))); L=min(14,math.sqrt(g.area)/2+2); o=(fc['g']+1.5)/2; tx,tz=fc['nz'],-fc['nx']; c=(fc['fx']+fc['nx']*o,fc['fz']+fc['nz']*o)
         J['ruas'].append([1,round(fc['g']+3,1),-1,'footway',0,0,e([(c[0]-tx*L,c[1]-tz*L),(c[0]+tx*L,c[1]+tz*L)])])
     cam=[LineString(und(r[6])) for r in J['ruas'] if r[0]==1 and r[1]==5.4]

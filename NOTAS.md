@@ -296,3 +296,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Costas do paredão: `ARTE.costas`, muda junto com a pintura da pista. Forma da pista intacta.
 - `patch_74_guia.py`: o guia das missões prefere rua e escadaria dentro do Pereirão.
 - Continuam esperando o pai: fotos do condomínio; perguntas abertas (caixote, borda de ferro oeste, prédio da vó, bustos do Guinle, nome da pracinha, acesso à plataforma do trem).
+
+## Revisão da cidade (27/12, 14h)
+- Ladeiras (`city_b.js`): quando o chão da rua fica bem abaixo do piso do prédio, a parede de pedra virou térreo na altura da calçada (portas, lojas, toldos) e o que sobra ganha janelas. Só paredes a menos de ~9 da rua; pedra continua no desnível restante.
+- Palácios do Catete, Guanabara e Laranjeiras têm fichas próprias em `arq_dados.py` (`topo='balaustre'|'mansarda'`, `aves`, `portico`, `frente`, `semcal`). Contornos = base da prefeitura. Laranjeiras: vista aérea. Catete: foto pequena. Guanabara: vista aérea parcial; colunas, frontão e cor não foram conferidos. Número de janelas e aves simplificado.
+- +430 carros parados (sorteio próprio, sem mexer nos outros sorteios), fora de Alice, Pereira da Silva, Glicério, esquinas e missões. Posições inventadas.
+- Guia no Pereirão: `flowPen`/`flowCt` (patch_74) não mandam mais subir escadaria pela lateral; pipas e Morrinho antes travavam em (-727,-540).
+- Pracinha renomeada: Praça Maria Portugal (Google Maps; no OpenStreetMap, Largo Maria Portugal).
+- Encerrado pelo pai: a pista fica como está (caixote e borda de ferro).
