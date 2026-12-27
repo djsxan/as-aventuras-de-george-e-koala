@@ -294,4 +294,5 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - O prédio de salas tinha dois contornos na base da prefeitura; ficou um, com 17,1 m. Portão verde corre para o lado quando alguém chega (`liceuUpd`); porta azul do pátio aberta. "Quadra do Liceu" entrou na viagem rápida.
 - Pereirão: o caminho principal agora termina antes da casa e todos os caminhos passam ida e volta em `pwalk_run.py`.
 - Costas do paredão: `ARTE.costas`, muda junto com a pintura da pista. Forma da pista intacta.
+- `patch_74_guia.py`: o guia das missões prefere rua e escadaria dentro do Pereirão.
 - Continuam esperando o pai: fotos do condomínio; perguntas abertas (caixote, borda de ferro oeste, prédio da vó, bustos do Guinle, nome da pracinha, acesso à plataforma do trem).
