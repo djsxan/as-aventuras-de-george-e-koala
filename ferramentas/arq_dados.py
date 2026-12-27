@@ -174,6 +174,7 @@ FICHAS+=[
  CJ('torre 5 leste',[(-607.1,1046.1),(-607.3,1046.3)],[_j,_J,_P,_J,_j],cor='f1ede1',pt='pGpGp'),
  dict(n='OM prédio das faixas de barro',rua='Rua Professor Ortiz Monteiro',m=[(-750.4,996.0),(-748.2,995.6)],ret=1,cor='f1efe9',ter=[['vao',1,'a8453a'],['ripa',1.2,'2f3134'],['vao',1,'a8453a']],viga=['a8453a',1.4],**{'and':[J_(t='varanda',b=4,pad=[1,0,1,0],par='f4f3ee',j=16,peit='a8453a')]},lat=J_(t='jan',j=16,b=5)),
 ]
+FICHAS+=[dict(n='Liceu ginásio',m=[(-557.5,-517.2)],ret=1,cor='f1f0ea',ter=[],lat=dict(t='ginasio'),**{'and':[dict(t='ginasio')]})]
 def aplicar(J,e):
     def und(d):
         x=z=0;o=[]
@@ -245,14 +246,19 @@ def aplicar(J,e):
     F0=(-522.3,-428.3); T=(.9604,-.2788); N=(.2788,.9604); q4=lambda u0,u1,d0,d1:[(F0[0]+T[0]*u-N[0]*d,F0[1]+T[1]*u-N[1]*d) for u,d in((u0,d0),(u1,d0),(u1,d1),(u0,d1))]
     lic=[('Liceu 728 portão',q4(0,22.6,0,12.5),39,dict(cor='f2ede0',ter=[],lat=dict(t='liso'),l728=1,**{'and':[]})),
          ('Liceu 728 salas',q4(2,22,12.5,24.5),126,dict(cor='f3edd9',ter=[['liso',1]],lat=dict(t='jan',j=17,b=3,w=.6),**{'and':[dict(t='l728',cor='f3edd9')]})),
-         ('Liceu 728 corredor',q4(8,22,24.5,63),126,dict(cor='f1ecdf',ter=[['liso',1]],lat=dict(t='jan',j=17,b=9,w=.62),**{'and':[dict(t='jan',j=17,b=3,w=.6)]}))]
+         ('Liceu 728 corredor',q4(8,22,24.5,63),171,dict(cor='f1ecdf',ter=[['liso',1]],lat=dict(t='cores'),**{'and':[dict(t='jan',j=17,b=3,w=.6)]}))]
+    for i,g in enumerate(C):   # a prefeitura repete o prédio de salas num segundo contorno, mais alto: fica só a altura
+        if g is not None and i not in fora and math.hypot(g.centroid.x+519,g.centroid.y+475.5)<5 and P[i][3]==171: fora.add(i)
     if ORIG:
         rest=C[ORIG[0]]; fora.add(ORIG[0])
         for nm,q,h,f in lic:
             G.append(Polygon(q)); rest=rest.difference(Polygon(q).buffer(.6)); fc=dict(f,n=nm,fx=round((q[0][0]+q[1][0])/2,1),fz=round((q[0][1]+q[1][1])/2,1),nx=N[0],nz=N[1],g=4.8 if h==39 else 9)
-            novos.append([0,1 if h==39 else 4,e(q),h,0,P[ORIG[0]][5],int(f['cor'],16),len(fichas)]); fichas.append(fc)
+            novos.append([0,1 if h==39 else 5 if h==171 else 4,e(q),h,0,P[ORIG[0]][5],int(f['cor'],16),len(fichas)]); fichas.append(fc)
         for g in getattr(rest.buffer(-.7,join_style=2).buffer(.7,join_style=2),'geoms',[rest]):
-            if g.area>30: novos.append([3,4,e(list(g.simplify(.6).exterior.coords)[:-1]),126,0,P[ORIG[0]][5],0xf1ecdf])
+            if g.area>300:   # bloco do fundo, virado para a quadra
+                v=list(g.simplify(.6).exterior.coords)[:-1]; G.append(g); best=min(((abs(((c[0]+a[0])/2+541.5)*N[0]+((c[1]+a[1])/2+490.5)*N[1])+math.hypot((c[0]+a[0])/2+541.5,(c[1]+a[1])/2+490.5)*.2,a,c) for a,c in zip(v,v[1:]+v[:1]) if math.hypot(c[0]-a[0],c[1]-a[1])>8),key=lambda k:k[0]); a,c=best[1:]
+                fichas.append(dict(n='Liceu 728 fundo',cor='e6ebee',ter=[],lat=dict(t='cores'),**{'and':[dict(t='cores')]},fx=round((a[0]+c[0])/2,1),fz=round((a[1]+c[1])/2,1),nx=N[0],nz=N[1],g=0)); novos.append([0,4,e(v),126,0,P[ORIG[0]][5],0xe6ebee,len(fichas)-1])
+            elif g.area>30: novos.append([3,4,e(list(g.simplify(.6).exterior.coords)[:-1]),126,0,P[ORIG[0]][5],0xf1ecdf])
         for c in ([(F0[0]-T[0]*6+N[0]*2.2,F0[1]-T[1]*6+N[1]*2.2),(F0[0]+T[0]*25+N[0]*2.2,F0[1]+T[1]*25+N[1]*2.2)],[(-430,-441.5),(-422.5,-444.5),(-424,-452)]): J['ruas'].append([1,8.0 if len(c)==2 else 6.5,-1,'footway',0,0,e(c)])
         J['liceu']=[round(F0[0]+T[0]*11.4,2),round(F0[1]+T[1]*11.4,2),N[0],N[1]]
     J['arv']=[a for a in J['arv'] if math.hypot(a[0]/2+526,a[1]/2+422.5)>4]+[[-1003,-854,25,'g']]
@@ -352,6 +358,7 @@ def aplicar(J,e):
         q=und(l)
         if any(math.hypot(x+538.8,z+419.8)<1 for x,z in q): J['postes'][k]=e([pr(x,-5.75) if math.hypot(x+538.8,z+419.8)<1 else (x,z) for x,z in q])
     J['ruas'].append([1,6.0,-1,'footway',0,0,e([(-524.6,-428),(-528,-440),(-533,-456)])])
+    J['arv']=[a for a in J['arv'] if not(-9<(a[0]/2+522.3)*.9604-(a[1]/2+428.3)*.2788<9 and 23<-((a[0]/2+522.3)*.2788+(a[1]/2+428.3)*.9604)<67)]+[[round((-522.3+.9604*-5.2-.2788*27.5)*2),round((-428.3-.2788*-5.2-.9604*27.5)*2),27,'g']]  # quadra livre; a mangueira do pátio
     # ---- Aterro e Praia do Flamengo: saem as casinhas genéricas da areia, o teatro e a estação (viram modelos próprios); palmeiral no gramado ----
     for i,g in enumerate(C):
         if g is None: continue

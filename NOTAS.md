@@ -288,3 +288,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `glicerio.js` (patch_71): canteiros com gradil baixo, cerca viva, touceiras, vasos e travessias listradas; posição automática onde há calçada livre, não medida um a um. Carros no meio-fio em `arq_dados.py`.
 - As torres viraram retângulos (sem o recorte em H). Lojas sem nome. Anel de prédios em volta e o fundo da rua continuam genéricos.
 - Fatos: rua com 97 árvores de 37 espécies (inventário de 2022, UFRRJ); prédios com nomes de cidades de Pernambuco. Não usados no jogo ainda.
+
+## Liceu por dentro, pendências do Pereirão e costas do paredão (27/12, 13h)
+- `liceu_quadra.js` (patch_72): quadra verde entre o casarão e o prédio de salas, toldo, placas solares, telhado curvo do ginásio. Posições e cores tiradas da vista aérea; linhas da quadra, bancos, bolas e crianças inventados. Fachadas com andar `cores` (painéis) e `ginasio`.
+- O prédio de salas tinha dois contornos na base da prefeitura; ficou um, com 17,1 m. Portão verde corre para o lado quando alguém chega (`liceuUpd`); porta azul do pátio aberta. "Quadra do Liceu" entrou na viagem rápida.
+- Pereirão: o caminho principal agora termina antes da casa e todos os caminhos passam ida e volta em `pwalk_run.py`.
+- Costas do paredão: `ARTE.costas`, muda junto com a pintura da pista. Forma da pista intacta.
+- Continuam esperando o pai: fotos do condomínio; perguntas abertas (caixote, borda de ferro oeste, prédio da vó, bustos do Guinle, nome da pracinha, acesso à plataforma do trem).
