@@ -158,6 +158,22 @@ for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
     FICHAS.append(dict(n='bloco do condomínio',m=[c],ret=1,cond=1,cor='efede6',ter=[['vao',1],['past',.5,'efede6'],['vao',1]],**{'and':[dict(t='cobogo',cor='cdb892',viga='8f938f',j=16)]},
       lat=dict(t='jan',j=16,b=0,w=.34,ac=1)))
 
+# ---- fim da General Glicério: conjunto Cidade-Jardim Laranjeiras, as dez torres brancas (fotos de março de 2026) ----
+CJ=lambda n,m,ter,**k: dict(n='CJ '+n,rua=GG,m=m,ret=1,cor=k.pop('cor','f5f4ef'),ter=ter,frisos=k.pop('frisos',1),emb=k.pop('emb','a08468'),sobe=k.pop('sobe',.9),viga=['eceae2',.45],**{'and':[J_(t='faixa',pt=k.pop('pt','pGGp'),ac=1)]},lat=J_(t='faixa',pt='pMpM',ac=1),**k)
+_J=['jan',1.3,17]; _j=['jan',.8,16]; _P=['porta',1.2,'2b2c30']; _L=lambda a,b=None:['loja',1.6,a]+([b] if b else [])
+FICHAS+=[
+ CJ('torre 1 oeste',[(-677.5,877.2)],[_j,_J,_P,_J,_j]),
+ CJ('torre 2 oeste',[(-684.0,916.9),(-674.6,914.8)],[_j,_J,_P,_J,_j],pt='pGpGp'),
+ CJ('torre 3 oeste',[(-684.9,959.5),(-684.9,959.6)],[_L('3a3b3e'),_L('7a3b32'),_P,_L('3a3b3e')],frisos=0,sobe=0,emb='d8d4c8',mar='eceae2'),
+ CJ('torre 4 oeste',[(-686.1,1002.1),(-686.0,1002.0)],[_j,_J,_P,_J,_j],pt='pGpGp',cor='f1efe6'),
+ CJ('torre 5 oeste',[(-688.2,1044.5),(-687.0,1044.6)],[_j,_J,_P,_J,_j],cor='efe9da'),
+ CJ('torre 1 leste',[(-610.4,878.2),(-609.5,878.5)],[['vao',1],['vao',1],['vao',1]],frisos=0,sobe=0,emb='d8d4c8',mar='eceae2'),
+ CJ('torre 2 leste',[(-604.0,918.6),(-604.2,918.5)],[_j,_J,_P,_J,_j],pt='pGpGp'),
+ CJ('torre 3 leste',[(-604.8,961.5),(-606.5,959.9)],[_J,_J,_P,_J,_J],emb='9a6f50'),
+ CJ('torre 4 leste',[(-604.6,1003.7),(-605.5,1003.8)],[_L('2f3a34'),_L('2f3a34'),_P,_L('5a4a78')],frisos=1,sobe=0,emb='9a6f50',mar='e6e2d6'),
+ CJ('torre 5 leste',[(-607.1,1046.1),(-607.3,1046.3)],[_j,_J,_P,_J,_j],cor='f1ede1',pt='pGpGp'),
+ dict(n='OM prédio das faixas de barro',rua='Rua Professor Ortiz Monteiro',m=[(-750.4,996.0),(-748.2,995.6)],ret=1,cor='f1efe9',ter=[['vao',1,'a8453a'],['ripa',1.2,'2f3134'],['vao',1,'a8453a']],viga=['a8453a',1.4],**{'and':[J_(t='varanda',b=4,pad=[1,0,1,0],par='f4f3ee',j=16,peit='a8453a')]},lat=J_(t='jan',j=16,b=5)),
+]
 def aplicar(J,e):
     def und(d):
         x=z=0;o=[]
@@ -314,6 +330,15 @@ def aplicar(J,e):
     J['arv']+=[[round(x*2),round(z*2),t,k] for x,z,t,k in((-646.2,803.5,30,'c'),(-634.8,798,29,'c'),(-634.6,826,31,'c'),(-647,829,28,'c'),(-635.6,808,17,'g'),(-646.5,820,18,'g'))]
     for i,g in enumerate(C):
         if g is not None and math.hypot(g.centroid.x+660,g.centroid.y-827)<2 and g.area<20: fora.add(i)
+    # ---- General Glicério, trecho do conjunto: carros no meio-fio, longe das entradas ----
+    outras=[l for l,n in ruas if n!=GG]+[LineString(und(r[6])) for r in J['ruas'] if r[3]=='service']
+    ggx=lambda z:-641-(z-856)*.0241
+    for lado,z0 in((-1,868),(1,874)):
+        z=z0
+        while z<1072:
+            x=ggx(z)+lado*3.75; q=Point(x,z)
+            if min(l.distance(q) for l in outras)>9 and int(z)%5: J['carros'].append([round(x*10),round(z*10),314 if lado<0 else 0])
+            z+=10.5 if int(z*7)%3 else 21
     # ---- em frente ao Liceu: a mata do outro lado da rua, três carros no meio-fio e o pátio atrás do portão verde ----
     dR=(.989,-.1465); sR=(.1465,.989); R0=(-514.6,-418.0); pr=lambda x,o:(R0[0]+(x-R0[0])+sR[0]*o,R0[1]+(x-R0[0])*dR[1]/dR[0]+sR[1]*o)
     J['arv']=[a for a in J['arv'] if not(-590<a[0]/2<-490 and a[3]=='g' and 4<(a[1]/2-pr(a[0]/2,0)[1])<9)]

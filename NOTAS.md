@@ -282,3 +282,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Inventado: cores dos degraus, corrimãos, postes, plaquinhas, vendinha, mirante, coisas nas lajes, moradores.
 - Missão nova `morrinho` (11 no álbum). Teste: `/tmp/real/pwalk_run.py` anda por todos os caminhos ida e volta.
 - Pendente: fim do caminho principal lá em cima acaba numa casa; uma esquina perto de (-668,-408) prende na volta.
+
+## Fim da General Glicério: Cidade-Jardim Laranjeiras (27/12, 12h)
+- Dez torres (fichas `CJ …` em `arq_dados.py`) + `OM prédio das faixas de barro` (Ortiz Monteiro), a partir das fotos de rua de março/2026. Tipo de andar novo `faixa` (arq.js), térreo com `frisos` e `mar`quise.
+- `glicerio.js` (patch_71): canteiros com gradil baixo, cerca viva, touceiras, vasos e travessias listradas; posição automática onde há calçada livre, não medida um a um. Carros no meio-fio em `arq_dados.py`.
+- As torres viraram retângulos (sem o recorte em H). Lojas sem nome. Anel de prédios em volta e o fundo da rua continuam genéricos.
+- Fatos: rua com 97 árvores de 37 espécies (inventário de 2022, UFRRJ); prédios com nomes de cidades de Pernambuco. Não usados no jogo ainda.
