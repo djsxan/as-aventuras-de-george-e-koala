@@ -341,3 +341,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Não vistos de frente (a vista da rua não abriu): lado sul da Laranjeiras entre 380 e 500 e alguns prédios soltos; continuam no estilo automático.
 - `/tmp/real/macaco.py`: botões ao acaso nos dois jogadores em 21 lugares, 31.500 passos, sem erro, sem pelúcia fora do mapa e sem memória crescendo.
 - Conhecido: no parquinho do museu, em linha reta, o robô de teste esbarra num brinquedo (já era assim).
+
+## Rua Alice e paredes repetidas (27/12, 20h)
+- 14 fichas novas na Rua Alice, da pracinha para cima (Street View de março de 2026). Bares e lojas sem nome; murais dos muros não copiados. Total: 229 fichas.
+- `gerar.py`: prédio genérico que entrava num prédio com ficha perde o pedaço repetido (39 casos; as paredes piscavam uma por cima da outra).
+- Atenção em `arq_dados.py`: `AL` é a Rua Sebastião de Lacerda; a Rua Alice é `RA`.

@@ -300,6 +300,16 @@ def _u(d):
     for i in range(0,len(d),2): x+=d[i]; z+=d[i+1]; o.append((x/10,z/10))
     return o
 _pas=[(r['ls'],max(1.5,r['w']/2+.25)) for r in roads if r['k'] in(1,3,5) and not r.get('cond') and not r['n'].startswith('Galeria') and r['n']!='Catete 228']
+# prédio genérico que entra num prédio com ficha perde o pedaço repetido (senão as duas paredes piscam uma por cima da outra)
+_fg=[Polygon(_u(b[2])).buffer(0) for b in J['predios'] if len(b)>7 and len(b[2])>5]; _fT=STRtree(_fg); _nv=[]; _cp=0
+for b in J['predios']:
+    if len(b)>7 or b[3]<0 or len(b[2])<6: _nv.append(b); continue
+    g_=Polygon(_u(b[2])).buffer(0); ii=[i for i in _fT.query(g_) if _fg[i].intersection(g_).area>max(4,g_.area*.02)]
+    if not ii: _nv.append(b); continue
+    d_=g_.difference(unary_union([_fg[i].buffer(.25,join_style=2) for i in ii])).buffer(-.8,join_style=2).buffer(.8,join_style=2); _cp+=1
+    for p in(d_.geoms if hasattr(d_,'geoms') else [d_]):
+        if p.geom_type=='Polygon' and p.area>max(16,g_.area*.12): _nv.append(b[:2]+[e(list(Polygon(p.exterior).simplify(.3).exterior.coords)[:-1])]+b[3:])
+print('repetidos aparados nas fichas',_cp,len(J['predios']),'->',len(_nv)); J['predios']=_nv
 _mg=[(Polygon([(-600,-560),(-400,-560),(-400,-380),(-600,-380)]))]   # em volta de casa e do Liceu tudo foi desenhado à mão
 _bf=[l.buffer(w_,cap_style=2) for l,w_ in _pas]; _pt=STRtree(_bf); novo=[]; nab=nqu=0
 for b in J['predios']:
