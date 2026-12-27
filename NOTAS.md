@@ -312,3 +312,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Simplificado/inventado: as esculturas (crianças de túnica, bichos arredondados), o conteúdo do "viveiro" (mudas), cascata, busto da frente sem nome, piqueniques, bancos, postes, quantidade e lugar exato das palmeiras e árvores. Fora: interior do museu, cinema, bistrô, usina, esculturas de terracota.
 - `lat0`/`corP` em arq.js: térreo com janela e cor próprias. `flowMu` no patch_74: o guia usa os portões em vez de atravessar a grade.
 - Missão nova `museu` (12 no álbum). Testes: `/tmp/real/muwalk.py` (pontes, gruta, portões, ida e volta).
+
+## Museu da República por dentro (27/12, 16h)
+- `museu_dentro.js` + `museu_missao2.js` + `patch_76_museu_dentro.py`. Continua em MODE 'city', mas com `MUS.on`: altura (`musH`), OCC, colisores e grupo próprios em x=6000; `updateCity` vira `musUpd`. Construído na primeira visita. Entrada: círculo na porta da Rua do Catete; saída: círculo no hall ou botão "Sair do museu".
+- Seis salões: Nobre, Pompeano, Amarelo, Azul, Mourisco e de Banquetes, mais hall e escadaria. Cores, pisos e móveis seguem as vistas internas de 2022 e os textos do museu; o Mourisco não foi visto com segurança (só o texto: inspirado em Alhambra).
+- Inventado/simplificado: a planta (na vida real os salões ficam em cima do térreo; aqui ficam em volta da escada, para nada ficar um em cima do outro), pinturas e quadros (natureza, nenhum copia obra do museu), vitral, piano no Salão Nobre (visto de relance no Amarelo), visitantes, carimbos. Fora: Capela, Salão Ministerial, salas de exposição do térreo e o 3º andar (quarto do presidente), triste demais para o jogo.
+- Missão `salao` (13 no álbum). Sem skate lá dentro. Testes em /tmp/real: `musrun.py` com `mu_anda.txt` (passeio completo), `mu_mis.txt` (missão), `musrun2.py mu_dois.txt` (dois jogadores).
