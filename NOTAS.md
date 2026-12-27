@@ -334,3 +334,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Lugar novo na lista: Instituto dos Surdos. Fora: interior, grade inteira do jardim, cúpula.
 - Condomínio: quina dos fundos do 660 aparada mais (11,5 x 5). `pinch.py` agora passa dos 12 pontos.
 - Leveza: varandas e aparelhos de ar sem as faces escondidas, carro simplificado além de 170, montanhas sem a parte enterrada. Triângulos por quadro com dois jogadores: 11% a 38% menos.
+
+## Laranjeiras até o Largo e Rua do Catete (27/12, 19h)
+- Fichas novas (Street View de 2018 a 2026): Rua das Laranjeiras da Soares Cabral ao Largo do Machado (24, com o castelinho de torre azul, o mercado antigo do arco, o casarão amarelo) e Rua do Catete em frente ao museu (14 sobrados). Total: 215 fichas.
+- `arq.js`: `topo='ameias'` (torre redonda e ameias) e andar `t='xadrez'`.
+- Não vistos de frente (a vista da rua não abriu): lado sul da Laranjeiras entre 380 e 500 e alguns prédios soltos; continuam no estilo automático.
+- `/tmp/real/macaco.py`: botões ao acaso nos dois jogadores em 21 lugares, 31.500 passos, sem erro, sem pelúcia fora do mapa e sem memória crescendo.
+- Conhecido: no parquinho do museu, em linha reta, o robô de teste esbarra num brinquedo (já era assim).
