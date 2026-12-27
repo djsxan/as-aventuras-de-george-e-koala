@@ -274,3 +274,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Fakie é o padrão e blunts corrigidos (27/12, 10h)
 - Sem girar, a rampa devolve de fakie; quem sobe de fakie volta de frente. Q/E, vírgula/ponto, LT/RT só giram: toque = 180 (desce de frente), segurar = 360, 540... Não há mais virada automática no aéreo. (Substitui a regra do toque das 7h.)
 - Bluntslide/Nosebluntslide: rodas em cima da borda, ponta (rabo ou bico) travada no lado da pista, a outra ponta para o alto por cima do deck; o corpo fica do lado da pista. Ao trocar, a pelúcia vira 180.
+
+## Pereirão (27/12, 11h)
+- `pereirao.js` (via `patch_70_pereirao.py`) e missão em `pereirao_missao.js`. Casas = prefeitura; traçado dos 14 caminhos = OpenStreetMap, empurrado para fora das paredes quando os dois mapas não batem (`desvia`).
+- `TRI`/`triH`: piso nivelado por cima do morro (somado em `cityH`). Trecho com mais de 20% de subida vira escada, com corrimão se couber.
+- Morrinho: maquete de uns 350 m² (tamanho citado pelo projeto), com vielas onde se anda; casinhas geradas, não copiam a obra. Não usamos nomes de pessoas.
+- Inventado: cores dos degraus, corrimãos, postes, plaquinhas, vendinha, mirante, coisas nas lajes, moradores.
+- Missão nova `morrinho` (11 no álbum). Teste: `/tmp/real/pwalk_run.py` anda por todos os caminhos ida e volta.
+- Pendente: fim do caminho principal lá em cima acaba numa casa; uma esquina perto de (-668,-408) prende na volta.
