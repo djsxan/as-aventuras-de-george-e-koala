@@ -375,3 +375,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Mais doze ruas (28/12, 2h)
 - 40 fichas novas (Street View de 2021 a 2026): Marquesa de Santos, Gago Coutinho, Moura Brasil, Ribeiro de Almeida, Luiz Cantanhede, Barão de Icaraí, Cruz Lima, Marquês de Paraná, Fernando Osório, Belisário Távora, Cardoso Júnior e Almirante Salgado. Total: 461.
 - As pichações reais não foram copiadas. Na Cardoso Júnior os muros ficam mais baixos do que na rua.
+
+## Segunda leva de fachadas, vitrines e sacadas redondas (28/12, 3h)
+- 72 fichas novas (Street View de 2024 a 2026) nos trechos que faltavam da Paissandu, Conde de Baependi, Marquês de Abrantes, Laranjeiras, Bento Lisboa, Dois de Dezembro, Silveira Martins, Coelho Neto e vizinhas. Total: 533.
+- `vitrine` em arq.js: seis tipos de loja sem marca (roupa, quitanda, padaria, farmácia, livraria, porta de aço meio fechada), sorteados pela posição. O tipo de cada loja é inventado.
+- Varanda com `curva=1` fica redonda.
+- `/tmp/real/plano.py` escolhe os pontos do Street View que mostram mais prédios ainda sem ficha.
