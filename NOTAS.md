@@ -381,3 +381,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `vitrine` em arq.js: seis tipos de loja sem marca (roupa, quitanda, padaria, farmácia, livraria, porta de aço meio fechada), sorteados pela posição. O tipo de cada loja é inventado.
 - Varanda com `curva=1` fica redonda.
 - `/tmp/real/plano.py` escolhe os pontos do Street View que mostram mais prédios ainda sem ficha.
+
+## Terceira leva: Laranjeiras alta, Paulo VI, Itambi e vizinhas (28/12, 4h)
+- 46 fichas novas (Street View de 2024 a 2026). Total: 579. Na Rua Paulo VI aparecem os fundos dos prédios da Marquês de Abrantes atrás de um muro; os grafites do muro não foram copiados.
