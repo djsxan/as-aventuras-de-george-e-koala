@@ -356,3 +356,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 23 fichas novas (Street View de 2010 a 2026): Conde de Baependi 10, São Salvador 3, Cosme Velho 10. Total: 281.
 - Cosme Velho, trecho da Austregésilo: a foto é de 2010, pode ter mudado.
 - A casa de tijolos da praça da estação do trenzinho não foi casada com um prédio do mapa.
+
+## Praia do Flamengo, Dois de Dezembro e Senador Vergueiro (27/12, 23h)
+- 48 fichas novas (Street View de 2024 a 2026): Praia do Flamengo 21 (com o castelinho de torre pontuda, `cone=1`), Dois de Dezembro 13, Senador Vergueiro 14. Total: 329. Lojas sem marca.
+- Número de andares vem da base da prefeitura; divisão das fachadas é aproximada.

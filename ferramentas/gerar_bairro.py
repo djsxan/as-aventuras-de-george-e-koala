@@ -338,6 +338,19 @@ for b in J['predios']:   # quiosque e guarita soltos na calçada vinham com altu
         g_=Polygon(_u(b[2])).buffer(0)
         if g_.area<26 and all(_pg[i].distance(g_)>1.5 or _pg[i].equals(g_) or _pg[i].intersection(g_).area>g_.area*.5 and _pg[i].area<30 for i in _pgT.query(g_.buffer(2))): b[1]=1; b[3]=26; _iso+=1
 print('quiosques baixados',_iso)
+# Rua Paissandu: as duas fileiras de palmeiras-imperiais (altura e distância estimadas pelas fotos da rua)
+_pl=unary_union([r['ls'] for r in roads if r['n']=='Rua Paissandu']); _w=max(r['w'] for r in roads if r['n']=='Rua Paissandu')
+_rd=[(r['ls'],r['w']) for r in roads if r['k'] in(0,4) and r['n']!='Rua Paissandu']; _rT=STRtree([l for l,_ in _rd])
+J['arv']=[a for a in J['arv'] if _pl.distance(Point(a[0]/2,a[1]/2))>_w/2+4.5]; _im=[]
+for l in (_pl.geoms if hasattr(_pl,'geoms') else [_pl]):
+    s_=7
+    while s_<l.length-5:
+        p,q=l.interpolate(s_),l.interpolate(s_+.5); L_=math.hypot(q.x-p.x,q.y-p.y); s_+=15
+        for d_ in(-1,1):
+            x,z=p.x-(q.y-p.y)/L_*d_*(_w/2+1.5),p.y+(q.x-p.x)/L_*d_*(_w/2+1.5); P_=Point(x,z)
+            if any(_rd[i][0].distance(P_)<_rd[i][1]/2+2 for i in _rT.query(P_.buffer(12))) or any(_pg[i].distance(P_)<1.6 for i in _pgT.query(P_.buffer(3))) or any(math.hypot(x-a[0],z-a[1])<7 for a in _im): continue
+            _im.append([round(x,1),round(z,1)])
+J['imperiais']=_im; print('palmeiras-imperiais da Paissandu',len(_im))
 n_=len(J['carros']); J['carros']=[c for c in J['carros'] if _ok(c)]
 def _asf(x,z,f): return any(cb[k].distance(Point(x,z))<=0 and cb[k].exterior.distance(Point(x,z))>f for k in CT.query(Point(x,z)))
 m_=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_asf(a[0]/2,a[1]/2,-.1) or any(_pas[i][0].distance(Point(a[0]/2,a[1]/2))<.9 for i in _pt.query(Point(a[0]/2,a[1]/2))))]
