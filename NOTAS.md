@@ -398,3 +398,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## Gradil do Instituto dos Surdos (28/12, 8h)
 - Mureta de pedra com gradil de ferro em toda a frente, portão entre pilares e saída de carros (Street View de 2024). Falta o pórtico branco da entrada e as janelas em arco do meio.
+
+## Entrada do Instituto dos Surdos e sétima leva (28/12, 9h)
+- `nobre=1` na ficha: térreo em arcos com galeria de colunas brancas e terraço de balaústres em todas as paredes viradas para a rua. Usado no Instituto dos Surdos, com escadinha e guarita (Street View de 2024). As janelas de cima continuam retas; na foto as do meio têm frontão curvo.
+- Fichas novas na Leite Leal (casarões de tijolo rosado), Cantanhede, Marquês de Pinedo e Cardoso Júnior. Total: 700. O "casario laranja" antigo estava no prédio errado e foi trocado.
