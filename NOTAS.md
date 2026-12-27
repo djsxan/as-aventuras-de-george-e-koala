@@ -326,3 +326,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `city_b.js`: parede em ladeira vira degraus (até 1,5 de desnível por pedaço), cada um com o térreo na calçada; laterais longe da rua ganham janelas no lugar da pedra. Prédios `fv` e `s 10` ficaram como eram.
 - Saída do condomínio: quina dos fundos do 660 aparada (2,6) e guia com `flowMu` nessa área. Em `pinch.py` o robô ainda enrosca saindo de dois pontos bem encostados na parede.
 - Testado com controle simulado (`padtest.py`, `padtest2.py`), não com controle de verdade.
+
+## Revisão de ruas e prédios, Rua das Laranjeiras (27/12, 18h)
+- Auditoria: `/tmp/real/audit.py` (prédio, árvore, poste e carro em cima da rua), `audg.py` (o que barra cada rua e passagem do mapa, e degraus no asfalto), `aer.py` (mapa por cima da foto aérea). Traçado conferido com a foto aérea em 12 recortes.
+- `gerar.py`: abre nos prédios baixos as vilas, becos e escadinhas do mapa aberto que o contorno da prefeitura tapava (111 prédios); retângulo de ficha que avançava no asfalto é recortado pela rua (`aparado na rua`); quiosques e guaritas soltos com altura de prédio viram térreos; árvores no asfalto ou no meio da passagem saem. As galerias comerciais continuam fechadas.
+- Fichas novas pelo Street View de 2018 a 2026: fim da General Glicério (8) e Rua das Laranjeiras da Rua Alice à Soares Cabral (36), com o palácio amarelo do Instituto dos Surdos (`engole` = contorno de terreno que vinha como prédio). Lojas sem marca; cores das vitrines e letreiros aproximadas ou inventadas. Desenhos dos murais da escola municipal não copiados.
+- Lugar novo na lista: Instituto dos Surdos. Fora: interior, grade inteira do jardim, cúpula.
+- Condomínio: quina dos fundos do 660 aparada mais (11,5 x 5). `pinch.py` agora passa dos 12 pontos.
+- Leveza: varandas e aparelhos de ar sem as faces escondidas, carro simplificado além de 170, montanhas sem a parte enterrada. Triângulos por quadro com dois jogadores: 11% a 38% menos.

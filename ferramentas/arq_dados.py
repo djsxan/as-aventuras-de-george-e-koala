@@ -159,6 +159,7 @@ for c in [(-502.4,-491.2),(-479.8,-497.8),(-456.8,-505)]:
       lat=dict(t='jan',j=16,b=0,w=.34,ac=1)))
 
 # ---- fim da General Glicério: conjunto Cidade-Jardim Laranjeiras, as dez torres brancas (fotos de março de 2026) ----
+RL='Rua das Laranjeiras'; CB='Rua General Cristóvão Barcelos'; OM='Rua Professor Ortiz Monteiro'
 CJ=lambda n,m,ter,**k: dict(n='CJ '+n,rua=GG,m=m,ret=1,cor=k.pop('cor','f5f4ef'),ter=ter,frisos=k.pop('frisos',1),emb=k.pop('emb','a08468'),sobe=k.pop('sobe',.9),viga=['eceae2',.45],**{'and':[J_(t='faixa',pt=k.pop('pt','pGGp'),ac=1)]},lat=J_(t='faixa',pt='pMpM',ac=1),**k)
 _J=['jan',1.3,17]; _j=['jan',.8,16]; _P=['porta',1.2,'2b2c30']; _L=lambda a,b=None:['loja',1.6,a]+([b] if b else [])
 FICHAS+=[
@@ -172,6 +173,52 @@ FICHAS+=[
  CJ('torre 3 leste',[(-604.8,961.5),(-606.5,959.9)],[_J,_J,_P,_J,_J],emb='9a6f50'),
  CJ('torre 4 leste',[(-604.6,1003.7),(-605.5,1003.8)],[_L('2f3a34'),_L('2f3a34'),_P,_L('5a4a78')],frisos=1,sobe=0,emb='9a6f50',mar='e6e2d6'),
  CJ('torre 5 leste',[(-607.1,1046.1),(-607.3,1046.3)],[_j,_J,_P,_J,_j],cor='f1ede1',pt='pGpGp'),
+# Rua das Laranjeiras, da Rua Alice até a Soares Cabral (Street View de março de 2026; lojas sem marca)
+ dict(n='RL loja de tijolo baixa',rua=RL,l=1,m=[(-527.2,434.7)],ret=1,cor='9a6a52',ter=[['loja',1.2,'8a4a3a','c9b9a0'],['liso2',.5,'b58468'],['loja',1.2,'8a4a3a','c9b9a0'],['liso2',.5,'b58468']],**{'and':[]},lat=J_(t='liso'),topo='plat'),
+ dict(n='RL sobrado de pedra',rua=RL,l=2,m=[(-524.8,427.2)],ret=1,cor='cbb894',ter=[['loja',1,'2f5fa8','2f5fa8'],['porta',.5,'4a4038'],['loja',1,'2f5fa8','2f5fa8']],**{'and':[J_(t='jan',j=19,cor='8a5a44',b=4,w=.45,h=.48,mold='e2d6ba')]},lat=J_(t='liso'),topo='cornija'),
+ dict(n='RL sobrado terracota',rua=RL,l=2,m=[(-524.2,420.4)],ret=1,cor='b0714f',ter=[['loja',1,'d8a62c','d8a62c'],['porta',.5,'4a3a30'],['loja',1,'d8a62c','d8a62c']],**{'and':[J_(t='jan',j=19,cor='e6d6b8',b=4,w=.45,h=.48,mold='e6d6b8')]},lat=J_(t='liso'),topo='cornija'),
+ dict(n='RL sobrado branco de balaústres',rua=RL,l=2,m=[(-522.4,412.8)],ret=1,cor='ece7da',ter=[['loja',1,'3a3d42','3a3d42'],['porta',.6,'5a4632'],['loja',1,'3a3d42','3a3d42']],**{'and':[J_(t='jan',j=19,cor='6a5a48',b=4,w=.46,h=.48,mold='fbf8ee')]},lat=J_(t='liso'),topo='balaustre',viga=['fbf8ee',.4]),
+ dict(n='RL sobrado creme de platibanda',rua=RL,l=2,m=[(-524.6,404.9)],ret=1,cor='e3d3a4',ter=[['loja',1,'c2452f','e9c64a'],['porta',.6,'4a3a30'],['loja',1,'c2452f','e9c64a']],**{'and':[J_(t='jan',j=19,cor='7a5a40',b=4,w=.46,h=.48,mold='f6efd8')]},lat=J_(t='liso'),topo='balaustre',viga=['f6efd8',.4]),
+ dict(n='RL sobrado dos arcos verdes',rua=RL,l=2,m=[(-522.6,397.2),(-515.9,398.6)],ret=1,cor='dfe6d6',ter=[['loja',1,'e8e6de','4a6a9c'],['porta',.6,'2f6b45'],['loja',1,'e8e6de','4a6a9c']],**{'and':[J_(t='arco',j=18,cor='2f7a4a',b=3,w=.55,h=.5,mold='ffffff')]},lat=J_(t='liso'),topo='frontao',viga=['ffffff',.45]),
+ dict(n='RL sobrado rosa',rua=RL,l=2,m=[(-516.3,391.4)],ret=1,cor='dfa79c',ter=[['loja',1,'5a3a34','5a3a34'],['loja',1,'5a3a34','5a3a34']],**{'and':[J_(t='jan',j=19,cor='6a3a30',b=4,w=.46,h=.48,mold='8a4a40')]},lat=J_(t='liso'),topo='cornija',viga=['8a4a40',.5]),
+ dict(n='RL sobrado cinza de sacada',rua=RL,l=2,m=[(-504.5,379.1)],ret=1,cor='a9a49a',ter=[['loja',1,'c2382f','c2382f'],['porta',.6,'2f6b45']],**{'and':[J_(t='jan',j=19,cor='6a625a',b=2,w=.5,h=.48,mold='c9c4ba')]},lat=J_(t='liso'),topo='balaustre'),
+ dict(n='RL torre cinza quadriculada',rua=RL,m=[(-519.8,361.1)],ret=1,cor='c3c4c2',ter=[['vao',1]]*3,**{'and':[J_(t='corrida',j=16,peit='d6d7d4',b=6,fins=['aeb0ae',.5,6],ac=1)]},lat=J_(t='jan',j=16,b=2),mur=J_(h=.6,cor='b9b6ae',grade=2.8,gc='3c3f40')),
+ dict(n='RL prédio branco da loja azul',rua=RL,l=3,m=[(-525.8,340.4),(-522.4,340.2)],ret=1,cor='f2f1ee',ter=[['loja',1,'2f5fa8','e08a2f'],['porta',.5,'3a3d42'],['loja',1,'2f5fa8','e08a2f']],**{'and':[J_(t='jan',j=16,b=5,w=.6)]},lat=J_(t='liso'),topo='frontao'),
+ dict(n='RL hospital de vidro escuro',rua=RL,m=[(-534.9,313.0),(-534.4,310.7),(-535.2,313.1),(-539.6,314.9),(-540.3,315.2),(-537.9,316.9)],cor='d9d8d2',ter=[['vidro',1],['vidro',1],['vidro',1]],viga=['b8322c',1.1],**{'and':[J_(t='corrida',j=17,peit='2f353b',b=8,fins=['2b3036',.35,14])]},lat=J_(t='jan',j=17,b=6,w=.5)),
+ dict(n='RL prédio creme antigo da esquina',rua=RL,l=4,m=[(-483.0,288.0)],ret=1,cor='e8dcc0',ter=[['loja',1,'2b2d30','2b2d30'],['loja',1,'2b2d30','2b2d30']],**{'and':[J_(t='jan',j=19,cor='b9a88a',b=3,w=.42,h=.66,mold='f3ead2')]},lat=J_(t='jan',j=19,cor='b9a88a',b=5,w=.42,h=.66),topo='cornija',viga=['f3ead2',.5]),
+ dict(n='RL prédio creme antigo, corpo maior',rua='Rua Mário Portela',l=5,m=[(-505.7,284.7),(-504.9,284.5),(-508.2,285.5)],ret=1,cor='e8dcc0',ter=[['loja',1,'3a3d42','3a3d42']]*4,**{'and':[J_(t='jan',j=19,cor='b9a88a',b=9,w=.42,h=.66,mold='f3ead2')]},lat=J_(t='jan',j=19,cor='b9a88a',b=4,w=.42,h=.66),topo='cornija',viga=['f3ead2',.5]),
+ dict(n='RL prédio de painéis azuis',rua=RL,m=[(-481.0,228.2)],ret=1,cor='dcdfe6',ter=[['vao',1]]*2,**{'and':[J_(t='corrida',j=16,peit='7f94c4',b=4,ac=1)]},lat=J_(t='jan',j=16,b=2),mur=J_(h=.6,cor='c9c4ba',grade=2.6,gc='3c3f40')),
+ dict(n='RL prédio bege de janelas em par',rua=RL,m=[(-474.7,219.4)],ret=1,cor='ded4c2',ter=[['vao',1]]*3,**{'and':[J_(t='jan',j=16,b=4,w=.58,ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(h=.6,cor='c9c4ba',grade=2.6,gc='3c3f40')),
+ dict(n='RL prédio cinza-claro de varanda',rua=RL,m=[(-427.4,337.4),(-429.3,337.2)],ret=1,cor='dedbd2',ter=[['vao',1]]*4,**{'and':[J_(t='jan',j=16,b=6,w=.6,ac=1)]},lat=J_(t='jan',j=16,b=4),mur=J_(h=.6,cor='b9b6ae',grade=2.6,gc='2b2c30')),
+ dict(n='RL prédio de faixa coral',rua=RL,m=[(-462.0,429.2),(-467.8,428.0)],ret=1,cor='f1eee6',ter=[['vao',1]]*4,**{'and':[J_(t='corrida',j=16,peit='d98a70',b=5,fins=['f1eee6',1.6,5],ac=1)]},lat=J_(t='jan',j=16,b=3,cor='ead79a'),mur=J_(h=.6,cor='d9d4c8',grade=2.6,gc='6a5a44')),
+ dict(n='RL prédio creme das lojas',rua=RL,m=[(-466.9,453.4),(-466.1,453.0)],ret=1,cor='ddd0b4',ter=[['loja',1,'e9e2d0','2f6ba8'],['loja',1,'e9e2d0','4a4038'],['porta',.5,'4a4038']],viga=['efe8d6',.9],**{'and':[J_(t='jan',j=16,b=5,w=.6,ac=1)]},lat=J_(t='jan',j=16,b=4,ac=1)),
+ dict(n='RL loja branca de faixa turquesa',rua=RL,l=1,m=[(-479.3,484.6)],ret=1,cor='f2f2ee',ter=[['vidro',1],['vidro',1],['vidro',1]],viga=['3aa6ae',1.2],**{'and':[]},lat=J_(t='jan',j=17,b=3),topo='plat'),
+ dict(n='RL prédio de faixas tijolo e lojas',rua=RL,m=[(-366.9,207.3)],ret=1,cor='f0ede6',ter=[['loja',1,'a8442f','a8442f'],['loja',1,'2f5fa8','2f5fa8'],['porta',.5,'3a3d42'],['loja',1,'a8442f','a8442f'],['loja',1,'4a7a3c','4a7a3c']],viga=['b5503a',.9],**{'and':[J_(t='corrida',j=16,peit='f0ede6',b=12,fins=['b5503a',.3,12],ac=1)]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='RL prédio claro do portão largo',rua=RL,m=[(-385.5,228.8)],ret=1,cor='dcdad4',ter=[['ripa',1.6,'d9d7d0'],['ripa',1.6,'d9d7d0'],['vao',1.6]],viga=['efeee8',.9],**{'and':[J_(ate=1,t='terraco',cor='e4e2da'),J_(t='varanda',b=4,pad=[1,0,1,0],par='efeee8',j=16,ac=1)]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='RL prédio creme de toldos',rua=RL,m=[(-449.8,198.1),(-450.7,198.0)],ret=1,cor='e2dac4',ter=[['vao',1]]*3,**{'and':[J_(t='corrida',j=16,peit='e2dac4',b=4,ac=1)]},lat=J_(t='jan',j=16,b=4,ac=1),mur=J_(h=.6,cor='c9c4ba',grade=2.6,gc='3c3f40')),
+ dict(n='RL clube de fachada quadriculada',rua=RL,l=2,m=[(-424.6,188.8)],ret=1,cor='e9ebee',ter=[['vidro',1],['vao',1.4],['vidro',1]],**{'and':[J_(t='xadrez',cor='2a4fa8',c2='f4f6f8')]},lat=J_(t='liso'),topo='plat'),
+ dict(n='RL prédio branco quadriculado',rua=RL,m=[(-393.1,125.1)],ret=1,cor='ebe9e2',ter=[['vao',1]]*4,**{'and':[J_(t='corrida',j=16,peit='ebe9e2',b=6,fins=['f7f5ef',.6,6],ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(h=.6,cor='b9b6ae',grade=2.4,gc='3c3f40')),
+ dict(n='RL prédio de tijolinho',rua=RL,m=[(-358.7,96.8),(-359.6,96.4)],ret=1,cor='a8583f',ter=[['vao',1]]*4,**{'and':[J_(t='corrida',j=16,peit='a8583f',b=6,fins=['e6dfd0',.4,4],ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(h=1.2,cor='8a6a50',grade=2.8,gc='2b2c30')),
+ dict(n='RL prédio das molduras marrons',rua=RL,m=[(-357.7,183.4),(-358.9,181.9)],ret=1,cor='e6d6bc',ter=[['jan',1,23],['porta',.7,'2b2c30'],['jan',1,23]],emb='6a3a30',sobe=1.6,**{'and':[J_(t='jan',j=16,b=3,w=.55,mold='5a2f28',bico=1,ac=1)]},lat=J_(t='jan',j=16,b=2,ac=1)),
+ dict(n='RL prédio de pastilha creme',rua=RL,m=[(-342.6,174.0)],ret=1,cor='e3d6ae',ter=[['ripa',1.4,'34383a'],['ripa',1,'34383a'],['porta',.6,'6b4a30']],viga=['b5653f',.6],**{'and':[J_(t='varanda',b=4,pad=[1,0,0,0],par='c06a45',j=16,ac=1)]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='RL prédio creme da esquina com toldo',rua=RL,m=[(-324.8,165.5),(-324.3,163.5)],ret=1,cor='e6dab6',ter=[['loja',1,'5a4a34','5a4a34']]*4,**{'and':[J_(t='jan',j=16,b=6,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=4,ac=1)),
+ dict(n='RL palacete das sacadas de ferro',rua=RL,l=2,m=[(-321.5,88.1)],cor='ddd0b2',base2=['a59a84',1.6],ter=[['jan',1,19,'8a7a62']]*5,**{'and':[J_(t='jan',j=19,cor='8a7a62',b=5,w=.4,h=.72,mold='f0e8d2')]},lat=J_(t='jan',j=19,cor='8a7a62',b=5,w=.4,h=.72,mold='f0e8d2'),topo='balaustre',viga=['f0e8d2',.5]),
+ dict(n='RL prédio amarelo de duas cores',rua=RL,m=[(-201.6,116.6),(-203.1,114.2)],ret=1,cor='e6d08a',ter=[['vao',1]]*3,**{'and':[J_(t='jan',j=16,b=5,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=4),mur=J_(h=.6,cor='c9c4ba',grade=2.4,gc='4a4038')),
+ dict(n='RL mercado baixo',rua=RL,l=1,m=[(-229.3,118.5)],ret=1,cor='b3b2ae',ter=[['vidro',1],['vidro',1],['vidro',1],['liso2',.6,'6fae42']],viga=['8f8e8a',1.4],**{'and':[]},lat=J_(t='liso'),topo='plat'),
+ dict(n='RL casarão branco público',rua=RL,l=2,m=[(-247.7,151.6),(-246.4,151.1)],ret=1,cor='efece4',ter=[['jan',1,19,'8a94a0']]*4,**{'and':[J_(t='jan',j=19,cor='8a94a0',b=5,w=.4,h=.7,mold='ffffff')]},lat=J_(t='jan',j=19,cor='8a94a0',b=5,w=.4,h=.7),topo='cornija'),
+ dict(n='RL sobradinho branco da esquina',rua=RL,l=2,m=[(-144.7,52.9)],ret=1,cor='eeeae0',ter=[['loja',1,'e9e5da','2f8a5a'],['porta',.6,'4a3a30']],**{'and':[J_(t='jan',j=19,cor='4a86b8',b=3,w=.45,h=.7,mold='ffffff')]},lat=J_(t='jan',j=19,cor='4a86b8',b=3,w=.45,h=.7,mold='ffffff'),topo='balaustre'),
+ dict(n='RL prédio das jardineiras de tijolo',rua=RL,m=[(-152.4,74.9)],ret=1,cor='e6e4dc',ter=[['vao',1]]*4,**{'and':[J_(t='varanda',b=4,pad=[1,1,1,1],par='f1efe8',j=17,peit='c0694a')]},lat=J_(t='jan',j=16,b=4),mur=J_(h=.5,cor='d9d6cc',grade=3.2,gc='e6e4dc')),
+ dict(n='INES palácio amarelo',engole=(-177.6,-39.3),rua=RL,l=4,al=215,m=[(-162.4,-20.6)],cor='e4c566',corP='f6f0dc',emb='c9bd9f',sobe=1.4,base2=['f0e6c8',4.4],ter=[['arco',1]]*7,viga=['f8f2de',.7],molde='f8f2de',**{'and':[J_(ate=1,t='arco',j=19,cor='8a7a5a',w=.4,h=.7,mold='f8f2de'),J_(t='jan',j=19,cor='8a7a5a',w=.38,h=.66,mold='f8f2de')]},lat=J_(t='jan',j=19,cor='8a7a5a',w=.38,h=.66,mold='f8f2de'),topo='balaustre',mur=J_(h=1.2,cor='a59a84',grade=2.8,gc='3a4038',o=6)),
+ dict(n='INES casa amarela',rua=RL,l=2,m=[(-206.4,14.4),(-206.0,13.9)],ret=1,cor='e4c566',ter=[['jan',1,19,'8a7a5a'],['porta',.7,'6b4a30'],['jan',1,19,'8a7a5a']],**{'and':[J_(t='jan',j=19,cor='8a7a5a',b=3,w=.42,h=.68,mold='f8f2de')]},lat=J_(t='jan',j=19,cor='8a7a5a',b=3,w=.42,h=.68,mold='f8f2de'),topo='balaustre'),
+# fim da General Glicério: a rodinha e as duas ruas de trás (Street View de 2018 a 2026)
+ dict(n='CB prédio das faixas de barro',rua=CB,m=[(-557.0,1092.2),(-555.8,1093.6),(-556.5,1093.7)],ret=1,cor='f2efe6',ter=[['vao',1],['vao',1.3],['vao',1]],**{'and':[J_(t='corrida',j=16,peit='b5623c',b=4,ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(h=4.4,cor='c9b88f',base='pedra',seg=[['gar',1.2,'5a4630'],['m',.25],['gar',2.6,'7a6238'],['m',.25],['por',.9,'5a2f22']])),
+ dict(n='CB prédio creme do muro de pedra',rua=CB,m=[(-605.5,1137.8),(-604.9,1139.2)],ret=1,cor='ebe7da',ter=[['vao',1]]*5,**{'and':[J_(t='jan',j=16,b=6,w=.55,ac=1)]},lat=J_(t='jan',j=16,b=5,w=.5,ac=1),mur=J_(h=4.2,cor='cdb88c',base='pedra',seg=[['gar',1.6,'3e342c'],['m',.5],['gar',1.6,'3e342c'],['m',.5],['gar',1.6,'3e342c'],['m',1]])),
+ dict(n='CB prédio em L branco e cinza',rua=CB,m=[(-641.8,1149.1),(-642.4,1149.8)],cor='f6f6f4',ter=[['vao',1]]*3,**{'and':[J_(t='corrida',j=16,peit='f6f6f4',b=4,ac=1)]},lat=J_(t='corrida',j=16,peit='f6f6f4',b=4,ac=1),mur=J_(h=4.2,cor='f4f4f2',seg=[['gar',1.5,'5f5240'],['m',.2],['gar',1.5,'5f5240'],['m',.2],['gar',1.5,'5f5240'],['m',.2]])),
+ dict(n='CB predinho dos pilares salmão',rua=CB,m=[(-688.5,1139.5),(-689.1,1141.6),(-691.0,1140.8)],ret=1,cor='ddd2c2',ter=[['vao',1,'c4735a'],['vao',1.4,'c4735a'],['vao',1,'c4735a']],**{'and':[J_(t='jan',j=16,b=4,w=.45,ac=1)]},lat=J_(t='jan',j=16,b=3),mur=J_(h=2.7,cor='e3dccd',seg=[['por',.7,'2f7a55'],['m',2.4],['por',.7,'2f7a55'],['m',1.4]])),
+ dict(n='OM prédio curvo',rua=OM,m=[(-720.4,1121.4),(-721.9,1114.9)],cor='f4f4f0',ter=[['vao',1],['vao',1]],**{'and':[J_(t='corrida',j=16,peit='f4f4f0',b=4,ac=1)]},lat=J_(t='corrida',j=16,peit='f4f4f0',b=4,ac=1)),
+ dict(n='OM casarão branco de janelas azuis',rua=OM,m=[(-743.4,1062.9),(-743.3,1061.0)],ret=1,cor='f3f3f1',ter=[['jan',1,18,'2450a8'],['jan',1,18,'2450a8'],['jan',1,18,'2450a8'],['porta',.7,'2450a8']],**{'and':[J_(t='jan',j=18,cor='2450a8',b=5,w=.5),J_(t='arco',j=18,cor='2450a8',b=5,w=.5),J_(t='jan',j=18,cor='2450a8',b=5,w=.5)]},lat=J_(t='jan',j=18,cor='2450a8',b=4,w=.45),topo='beiral',mur=J_(h=.5,cor='e6e6e2',grade=2.8,gc='2a4c9c',seg=[['m',4],['por',.8,'2a4c9c']])),
+ dict(n='OM prédio de azulejo bege',rua=OM,m=[(-746.6,1032.0),(-747.2,1031.9),(-749.5,1033.3)],ret=1,cor='d8c9a6',ter=[['garagem',1.6,'3c322a'],['garagem',1,'3c322a']],emb='7d4a3a',sobe=1,viga=['7d4a3a',.9],**{'and':[J_(ate=1,t='terraco',cor='d8c9a6'),J_(t='corrida',j=16,peit='d8c9a6',b=4,ac=1)]},lat=J_(t='jan',j=16,b=3)),
+ dict(n='OM prédio bege de jardineira',rua=OM,m=[(-744.8,960.3)],ret=1,cor='e6dcc6',ter=[['ripa',1.4,'5a4a34'],['ripa',.8,'5a4a34'],['vao',1.6]],viga=['efe8d6',.8],**{'and':[J_(t='varanda',b=3,pad=[1,1,1],par='efe8d6',j=16,cor='e6dcc6')]},lat=J_(t='jan',j=16,b=3)),
  dict(n='OM prédio das faixas de barro',rua='Rua Professor Ortiz Monteiro',m=[(-750.4,996.0),(-748.2,995.6)],ret=1,cor='f1efe9',ter=[['vao',1,'a8453a'],['ripa',1.2,'2f3134'],['vao',1,'a8453a']],viga=['a8453a',1.4],**{'and':[J_(t='varanda',b=4,pad=[1,0,1,0],par='f4f3ee',j=16,peit='a8453a')]},lat=J_(t='jan',j=16,b=5)),
 ]
 FICHAS+=[dict(n='Liceu ginásio',m=[(-557.5,-517.2)],ret=1,cor='f1f0ea',ter=[],lat=dict(t='ginasio'),**{'and':[dict(t='ginasio')]})]
@@ -196,10 +243,11 @@ def aplicar(J,e):
         return o
     ruas=[(LineString(und(r[6])),J['nomes'][r[2]] if r[2]>=0 else '') for r in J['ruas'] if r[0] in(0,4)]
     pds=[s for s,n in ruas if n=='Rua Pereira da Silva']
+    PAV=[(LineString(und(r[6])),r[1]) for r in J['ruas'] if r[0] in(0,4)]
     P=J['predios']; C=[]
     for b in P:
         q=und(b[2]); C.append(Polygon(q) if len(q)>2 else None)
-    fora=set(); novos=[]; fichas=[]
+    fora=set(); novos=[]; fichas=[]; sobras=[]
     for f in FICHAS:
         ids=[i for i,g in enumerate(C) if g is not None and i not in fora and P[i][3]>0 and any(math.hypot(g.centroid.x-m[0],g.centroid.y-m[1])<1.6 for m in f['m'])]
         if not ids: print('ficha sem prédio:',f['n']); continue
@@ -210,6 +258,11 @@ def aplicar(J,e):
             r=g.minimum_rotated_rectangle
             g=r if g.area/r.area>.6 else g.buffer(1.5,join_style=2).buffer(-1.5,join_style=2).simplify(1)
         else: g=g.simplify(.8)
+        # retângulo que avança sobre o asfalto volta para o contorno medido, já recortado pela rua
+        pv=unary_union([l.buffer(w_/2+.6,cap_style=2) for l,w_ in PAV if l.distance(g)<w_])
+        if not pv.is_empty and g.intersection(pv).area>2.5:
+            g=g.difference(pv); g=max(g.geoms,key=lambda k:k.area) if hasattr(g,'geoms') else g
+            g=Polygon(g.exterior).buffer(-.8,join_style=2).buffer(.8,join_style=2); g=max(g.geoms,key=lambda k:k.area) if hasattr(g,'geoms') else g; g=g.simplify(1); print('aparado na rua:',f['n'],round(g.area))
         big=max(ids,key=lambda i:C[i].area); b=P[big]; h=max(P[i][3] for i in ids)
         s=min([q for q,n in ruas if n==f['rua']] if 'rua' in f else pds,key=lambda s:s.distance(g)); pts=list(g.exterior.coords)[:-1]; best=None
         for i in range(len(pts)):
@@ -223,7 +276,7 @@ def aplicar(J,e):
             if best is None or sc<best[0]: best=(sc,mx,mz,d,nx,nz)
         if f['n'].startswith('660'):   # a quina dos fundos, na saída do condomínio, é aparada: o retângulo sobrava sobre a passagem
             v=list(g.exterior.coords)[:-1]; k=min(range(len(v)),key=lambda i:math.hypot(v[i][0]+469.3,v[i][1]+467.6)); p0,p1,p2=v[k-1],v[k],v[(k+1)%len(v)]
-            corta=lambda q:(p1[0]+(q[0]-p1[0])*2.6/math.hypot(q[0]-p1[0],q[1]-p1[1]),p1[1]+(q[1]-p1[1])*2.6/math.hypot(q[0]-p1[0],q[1]-p1[1]))
+            corta=lambda q:(lambda L_,t_:(p1[0]+(q[0]-p1[0])*t_/L_,p1[1]+(q[1]-p1[1])*t_/L_))(math.hypot(q[0]-p1[0],q[1]-p1[1]),11.5 if abs(q[1]-p1[1])<abs(q[0]-p1[0]) else 5)
             v[k:k+1]=[corta(p0),corta(p2)]; g=Polygon(v); pts=v
         if 'frente' in f:   # frente escolhida a dedo
             for q0,q1 in zip(pts,pts[1:]+pts[:1]):
@@ -235,12 +288,18 @@ def aplicar(J,e):
             print('frente',f['n'],best)
         if f['n'].startswith('Liceu 740'):   # o muro de pedra termina antes, deixando o recuo do canteiro ao lado do portão
             vq=list(g.exterior.coords)[:-1]; g=Polygon([(q[0]-.9*.9604,q[1]+.9*.2788) if (q[0]+528)*.9572-(q[1]+423.5)*.2895>-2 else q for q in vq]); pts=list(g.exterior.coords)[:-1]; 
-        fic={k:v for k,v in f.items() if k not in('m','ret','frente')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
+        fic={k:v for k,v in f.items() if k not in('m','ret','frente','engole')}; fic['fx']=round(best[1],1); fic['fz']=round(best[2],1); fic['nx'],fic['nz']=round(best[4],4),round(best[5],4); fic['g']=round(max(0,best[3]-8.0),1)
         n=[b[0] if b[0] in(5,6) else 0,max(1,round(h/10/3.05)),e(pts),h,1 if f.get('topo') in('telha','beiral') else 0,b[5],int(f['cor'],16),len(fichas)]
         if f.get('l'): n[1]=f['l']
         if f.get('al'): n[3]=f['al']
         if f.get('topo') in('telha','beiral'): n[0]=5
         novos.append(n); fichas.append(fic); fora|=set(ids)
+        if 'engole' in f:   # contorno do terreno que a prefeitura grava como prédio: sobra só o que fica fora do palácio
+            for i_,g_ in enumerate(C):
+                if g_ is not None and i_ not in fora and math.hypot(g_.centroid.x-f['engole'][0],g_.centroid.y-f['engole'][1])<2:
+                    fora.add(i_); r_=g_.difference(g.buffer(1.2)).buffer(-1.5,join_style=2).buffer(1.5,join_style=2)
+                    for q_ in getattr(r_,'geoms',[r_]):
+                        if q_.area>150: sobras.append([3,2,e(list(Polygon(q_.exterior).simplify(.6).exterior.coords)[:-1]),61,0,P[i_][5],int(f['cor'],16)]); print('anexo',f['n'],round(q_.area),[round(v) for v in q_.bounds])
     # contornos pequenos que sobram dentro dos novos retângulos (casa de máquinas, puxadinhos) saem
     # ---- jardim do Museu da República: caminhos largos de asfalto, os dois lagos ligados pelo rio (mapa do museu) e a saída dos portões ----
     dentro=lambda q:all(1203<x<1513 and -1112<z<-985 for x,z in q)
@@ -425,7 +484,7 @@ def aplicar(J,e):
         x=1606+_r.random()*50; z=-330+_r.random()*250; p=Point(x,z)
         if any(l.distance(p)<4.5 for l in AT_l) or any(k.distance(p)<3 for k in AT_x) or any(math.hypot(a[0]/2-x,a[1]/2-z)<6 for a in J['arv']): continue
         J['arv'].append([round(x*2),round(z*2),18+int(_r.random()*9),'c']); n+=1
-    J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos; J['arq']=fichas
+    J['predios']=[b for i,b in enumerate(P) if i not in fora]+novos+sobras; J['arq']=fichas
     # árvores que cairiam dentro dos prédios redesenhados
     J['arv']=[a for a in J['arv'] if not any(k.buffer(.8).contains(Point(a[0]/2,a[1]/2)) for k in G)]
     print('fichas de arquitetura',len(fichas),'prédios',len(J['predios']))

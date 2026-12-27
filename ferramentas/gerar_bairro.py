@@ -294,6 +294,44 @@ J={'v':2,'k':K,'fonte':'Ruas © colaboradores do OpenStreetMap (ODbL); prédios,
  'praca':{n:e(max([Polygon([u(p) for p in a['p']]) for a in A if a['n']==n and 'park' in a['k']],key=lambda g:g.area).exterior.coords[:-1]) for n in('Praça São Salvador','Largo do Machado','Praça do Choro')},
  'igreja':e([u(p) for b in B if b['n'].startswith('Igreja Matriz') for p in b['p'][:-1]])}
 import arq_dados; arq_dados.aplicar(J,e)
+# ---- vilas, becos e escadinhas do mapa que o contorno da prefeitura tapava: abre a passagem nos prédios baixos (nos altos, só quando raspa a quina) ----
+def _u(d):
+    x=z=0; o=[]
+    for i in range(0,len(d),2): x+=d[i]; z+=d[i+1]; o.append((x/10,z/10))
+    return o
+_pas=[(r['ls'],max(1.5,r['w']/2+.25)) for r in roads if r['k'] in(1,3,5) and not r.get('cond') and not r['n'].startswith('Galeria') and r['n']!='Catete 228']
+_mg=[(Polygon([(-600,-560),(-400,-560),(-400,-380),(-600,-380)]))]   # em volta de casa e do Liceu tudo foi desenhado à mão
+_bf=[l.buffer(w_,cap_style=2) for l,w_ in _pas]; _pt=STRtree(_bf); novo=[]; nab=nqu=0
+for b in J['predios']:
+    q=_u(b[2]); g=Polygon(q).buffer(0) if len(q)>2 else None
+    if g is None or g.is_empty or b[3]<0 or b[0] in(10,12) or any(m_.contains(g.centroid) for m_ in _mg): novo.append(b); continue
+    ii=[i for i in _pt.query(g) if _bf[i].intersects(g) and _pas[i][0].intersection(g).length>1]
+    if not ii: novo.append(b); continue
+    baixo=b[1]<=4; arq=len(b)>7 and b[7] is not None
+    d=g.difference(unary_union([_bf[i] for i in ii])); ps=[p for p in(d.geoms if hasattr(d,'geoms') else [d]) if p.geom_type=='Polygon' and not p.is_empty]
+    ps=[p for p in(q_.buffer(-.7,join_style=2).buffer(.7,join_style=2) for q_ in ps) for p in(p.geoms if hasattr(p,'geoms') else [p]) if p.area>14]
+    if not ps: novo.append(b); continue
+    ps.sort(key=lambda p:-p.area); tot=sum(p.area for p in ps)
+    if arq or not baixo:
+        if ps[0].area<g.area*.88: novo.append(b); continue
+        ps=ps[:1]; nqu+=1
+    elif tot<g.area*.45: novo.append(b); continue
+    else: nab+=1
+    for p in ps: novo.append(b[:2]+[e(list(Polygon(p.exterior).simplify(.3).exterior.coords)[:-1])]+b[3:])
+print('passagens abertas em',nab,'prédios baixos; quinas aparadas',nqu,'; prédios',len(J['predios']),'->',len(novo)); J['predios']=novo
+_pg=[Polygon(_u(b[2])).buffer(0) for b in novo if len(b[2])>5]; _pgT=STRtree(_pg)
+_ok=lambda c:all(_pg[i].distance(Point(c[0]/10,c[1]/10))>1.9 for i in _pgT.query(Point(c[0]/10,c[1]/10).buffer(2)))
+J['carros']+=[[round(x*10),1262,0] for x in(-661,-656.4,-651.8,-647.2)]   # vagas na ilha da rodinha da General Glicério
+_iso=0
+for b in J['predios']:   # quiosque e guarita soltos na calçada vinham com altura de prédio
+    if b[1]>=2 and b[3]>0 and len(b)<8 and len(b[2])>5:
+        g_=Polygon(_u(b[2])).buffer(0)
+        if g_.area<26 and all(_pg[i].distance(g_)>1.5 or _pg[i].equals(g_) or _pg[i].intersection(g_).area>g_.area*.5 and _pg[i].area<30 for i in _pgT.query(g_.buffer(2))): b[1]=1; b[3]=26; _iso+=1
+print('quiosques baixados',_iso)
+n_=len(J['carros']); J['carros']=[c for c in J['carros'] if _ok(c)]
+def _asf(x,z,f): return any(cb[k].distance(Point(x,z))<=0 and cb[k].exterior.distance(Point(x,z))>f for k in CT.query(Point(x,z)))
+m_=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_asf(a[0]/2,a[1]/2,-.1) or any(_pas[i][0].distance(Point(a[0]/2,a[1]/2))<.9 for i in _pt.query(Point(a[0]/2,a[1]/2))))]
+print('carros dentro de prédio',n_-len(J['carros']),'; árvores no asfalto ou no meio da passagem',m_-len(J['arv']))
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
 green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morphologyEx(green,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)); osmg=np.zeros_like(green)
