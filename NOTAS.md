@@ -384,3 +384,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## Terceira leva: Laranjeiras alta, Paulo VI, Itambi e vizinhas (28/12, 4h)
 - 46 fichas novas (Street View de 2024 a 2026). Total: 579. Na Rua Paulo VI aparecem os fundos dos prédios da Marquês de Abrantes atrás de um muro; os grafites do muro não foram copiados.
+
+## Quarta leva: Flamengo e Catete (28/12, 5h)
+- 44 fichas novas (Street View de 2024 a 2026): Senador Vergueiro, Praia do Flamengo, Barão do Flamengo, Corrêa Dutra, Andrade Pertence, Buarque de Macedo, Dois de Dezembro, Pedro Américo, Princesa Januária, Barão de Icaraí e sobrados do Catete. Total: 623.
