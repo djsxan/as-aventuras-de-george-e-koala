@@ -242,3 +242,12 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Inspiração: só ideias públicas (guias e a descrição de um projeto aberto de estudo). Nenhum código de jogo copiado; não usar código vazado.
 - Testes: /tmp/real/mec.py (13 cenários), gr.py, tour.py (transfer agora pede pulo).
 - Falta: transfer entre os dois quarters do norte ainda não é confiável.
+
+## Skate — rolamento, paredão de verdade e uma animação por manobra (27/12, 3h)
+- Tecla decidida pelo pai: grind fica no R (botão do skate no ar). NÃO usar setas para manobra.
+- Velocidade no bairro: teto 14,5 -> 19,5, arranque o dobro, atrito 0,28 -> 0,13, curva mais fechada (patch_69_rolamento.py). Aéreo = k*0,6+5 (até 15).
+- Paredão (SKP.pd): a transição do quarter continua quase em pé (76 graus) até 3,8 m, coping no topo com grind. skCola() mantém as rodas na parede. O impulso artificial de antes saiu. Pele própria (ARTE.pared): escorridos, marcas de roda, emendas e mural inventado que segue o ateliê.
+- Coping sudeste: agora amostrado a cada 12 cm onde a altura muda (antes afundava ao lado do paredão).
+- Manobras: skate.js, objeto MANOBRA, uma função por nome (flips, grabs, deslizes e especiais dos 3 jeitos de andar). Direção vale como aparece na tela; sem direção, alterna. Patins presos a cada pé. Folha de conferência: /tmp/real/man.py.
+- Transfer: voo travado (S.voo) para cair na outra rampa; pulo + frente até 11 de velocidade sobe no deck.
+- Falta: transfer entre os dois quarters do norte; Penguim ainda se enrola às vezes; mural nas costas do paredão.
