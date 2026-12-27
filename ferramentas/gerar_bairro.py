@@ -321,7 +321,7 @@ for b in J['predios']:
 print('passagens abertas em',nab,'prédios baixos; quinas aparadas',nqu,'; prédios',len(J['predios']),'->',len(novo)); J['predios']=novo
 _pg=[Polygon(_u(b[2])).buffer(0) for b in novo if len(b[2])>5]; _pgT=STRtree(_pg)
 _ok=lambda c:all(_pg[i].distance(Point(c[0]/10,c[1]/10))>1.9 for i in _pgT.query(Point(c[0]/10,c[1]/10).buffer(2)))
-J['carros']+=[[round(x*10),1262,0] for x in(-661,-656.4,-651.8,-647.2)]   # vagas na ilha da rodinha da General Glicério
+J['carros']+=[[round(x*10),11255,0] for x in(-661,-656.4,-651.8,-647.2)]   # vagas na ilha da rodinha da General Glicério
 _iso=0
 for b in J['predios']:   # quiosque e guarita soltos na calçada vinham com altura de prédio
     if b[1]>=2 and b[3]>0 and len(b)<8 and len(b[2])>5:
