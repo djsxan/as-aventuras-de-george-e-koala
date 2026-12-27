@@ -224,3 +224,12 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Grind testado com /tmp/real/gr.py: caixote->descida, corrimão nos dois sentidos, curb da cobra.
 
 - A cópia caneta.html do repositório ficou VAZIA de 26/12 06h até as 21h (a troca por regex gravou arquivo vazio). Agora é só copiar /home/claude/caneta/index.html por cima; não usar regex.
+
+## Pista — FORMA CONGELADA + polimento (27/12, 0h)
+- O pai aprovou: "A pista agora está perfeita". A FORMA NÃO MUDA MAIS sem ele pedir. Teste: node /tmp/real/hash.mjs (compara 346 mil alturas e os corrimãos com a referência; cópia em ferramentas/testes/forma_da_pista.mjs). Tem de dar "pontos diferentes 0".
+- Lista dele daqui em diante: polir texturas e módulos; mecânicas e otimização do skate; personalizar grafites/cores/estilo; outras pelúcias andando na pista.
+- Otimização: skPD com segmentos pré-calculados e sem hypot; skHM descarta peças longe (skCaixa). 4,2 -> 0,9 microssegundo por consulta, resultado idêntico.
+- Pintura: concreto numa tela guardada (pistaBase) e arte por cima (pistaPinta), 2048x4096 (1536x3072 no toque). ARTE = {est, pal, piso, metal, seed}, guardado em localStorage 'koala-pista-arte'. Estilos em DESENHO/CARIMBO (tudo inventado), PALETAS, PISOS, METAIS. Murinhos leste/oeste têm textura própria (ARTE.muro). Material pistaMat: granulado projetado pelos três lados e textura suavizada onde a rampa é em pé.
+- Ateliê: patch_66_atelie.py, tecla G ou botão "Pintar a pista", só aparece perto da pista. Só vale no aparelho de quem mudou (não vai para o outro jogador online).
+- Outras pelúcias: SKBOT.R (4 circuitos) e SKBOT.J (jeito de cada uma). Usam a mesma física e as mesmas manobras, sem som nem pontos; desviam, recuam quando ficam presas e, longe do circuito, trocam para o mais perto. Teste: /tmp/real/bots_run.py (90 s simulados).
+- Falta em mecânica: transfer entre os dois quarters do norte; subir de skate no deck do paredão.
