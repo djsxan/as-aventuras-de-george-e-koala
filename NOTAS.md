@@ -351,3 +351,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 29 fichas novas (Street View de 2019 a 2026): Ipiranga 18 (casas geminadas vermelhas e amarelas, sobrado dos cinco arcos, prédio azul arredondado), Gago Coutinho 7, Marquês de Abrantes 4. Total: 258. Sem nome de loja ou de hotel.
 - Palácio do Instituto dos Surdos com torreão e cúpula (`cupula=1`); proporção da cúpula estimada pela foto.
 - Não vistos (a vista da rua não abriu): pontas da Ipiranga e metade sul da Marquês de Abrantes; seguem no estilo automático.
+
+## Conde de Baependi, São Salvador e Cosme Velho (27/12, 22h)
+- 23 fichas novas (Street View de 2010 a 2026): Conde de Baependi 10, São Salvador 3, Cosme Velho 10. Total: 281.
+- Cosme Velho, trecho da Austregésilo: a foto é de 2010, pode ter mudado.
+- A casa de tijolos da praça da estação do trenzinho não foi casada com um prédio do mapa.
