@@ -346,3 +346,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 14 fichas novas na Rua Alice, da pracinha para cima (Street View de março de 2026). Bares e lojas sem nome; murais dos muros não copiados. Total: 229 fichas.
 - `gerar.py`: prédio genérico que entrava num prédio com ficha perde o pedaço repetido (39 casos; as paredes piscavam uma por cima da outra).
 - Atenção em `arq_dados.py`: `AL` é a Rua Sebastião de Lacerda; a Rua Alice é `RA`.
+
+## Ruas Ipiranga, Gago Coutinho e Marquês de Abrantes (27/12, 21h)
+- 29 fichas novas (Street View de 2019 a 2026): Ipiranga 18 (casas geminadas vermelhas e amarelas, sobrado dos cinco arcos, prédio azul arredondado), Gago Coutinho 7, Marquês de Abrantes 4. Total: 258. Sem nome de loja ou de hotel.
+- Palácio do Instituto dos Surdos com torreão e cúpula (`cupula=1`); proporção da cúpula estimada pela foto.
+- Não vistos (a vista da rua não abriu): pontas da Ipiranga e metade sul da Marquês de Abrantes; seguem no estilo automático.
