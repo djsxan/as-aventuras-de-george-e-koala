@@ -261,3 +261,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Fakie e Penguim em pé (27/12, 7h)
 - `S.fk` = andando de costas (só visual e pontos; a física segue a velocidade). No ar, segurar Q/E, vírgula/ponto ou LT/RT gira; um **toque** encaixa meia volta exata (`S.spT`) e na rampa isso anula a virada automática → desce de fakie. Quem não toca continua virando sozinho. Subir pouco e soltar o direcional também devolve de fakie. De costas, a próxima rampa devolve de frente; ollie 180 troca; desvira sozinho após 5 s no plano. `S.fs`/`S.fo` suavizam a troca.
 - Penguim agora é `ride: 'skate'` (azul com peixinhos), usa as manobras de skate. As de barriga ficaram no código sem uso; o especial Nevasca Total continua.
+
+## Embalo, passar direto e slides no coping (27/12, 8h)
+- **Freio depois do aéreo**: era a direção ainda apertada para a rampa virando freio. `S.tr` ignora essa direção até a pessoa mexer nela (máx. 4 s). Pouso do aéreo devolve um pouco mais do que levou (teto 21), menos arrasto acima de 15,5, bombeio vale com direção a favor OU pulo segurado.
+- **Passar direto** (`skPassa`): pulo segurado/solto na borda + direção para a frente = cruza para a rampa ou o chão do outro lado, mantendo velocidade (`S.voF`). Pulo até 0,4 s depois de sair também vale e aceita o deck. Soltar a direção na borda = aéreo alto. Quarter com deck curto: sem o segundo pulo continua vertical.
+- **Vão do norte** (`skVao`): quem sai pela lateral de um quarter voa até o outro.
+- **Slides** (só skate): direção para a rampa = Noseslide, para a pista = Tailslide; apertar R de novo troca para Nosebluntslide/Bluntslide (`SLT`; 50-50 e Nosegrind também trocam).
