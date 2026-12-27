@@ -371,3 +371,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Cada rua foi vista em um ou dois pontos; os prédios entre um ponto e outro continuam genéricos.
 - Cuidado: `base2` é `[cor, altura]`; `xadrez` é o quadriculado do clube e precisa de `cor` e `c2`.
 - `/tmp/real/rh.py saida.jpg x,z,rumo …` fotografa o jogo no mesmo rumo do Street View.
+
+## Mais doze ruas (28/12, 2h)
+- 40 fichas novas (Street View de 2021 a 2026): Marquesa de Santos, Gago Coutinho, Moura Brasil, Ribeiro de Almeida, Luiz Cantanhede, Barão de Icaraí, Cruz Lima, Marquês de Paraná, Fernando Osório, Belisário Távora, Cardoso Júnior e Almirante Salgado. Total: 461.
+- As pichações reais não foram copiadas. Na Cardoso Júnior os muros ficam mais baixos do que na rua.
