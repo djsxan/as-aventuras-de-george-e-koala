@@ -270,3 +270,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## Esc no menu de controles (27/12, 9h)
 - Esc fecha o "Como jogar"; abrir com H solta o mouse para o primeiro Esc já funcionar.
+
+## Fakie é o padrão e blunts corrigidos (27/12, 10h)
+- Sem girar, a rampa devolve de fakie; quem sobe de fakie volta de frente. Q/E, vírgula/ponto, LT/RT só giram: toque = 180 (desce de frente), segurar = 360, 540... Não há mais virada automática no aéreo. (Substitui a regra do toque das 7h.)
+- Bluntslide/Nosebluntslide: rodas em cima da borda, ponta (rabo ou bico) travada no lado da pista, a outra ponta para o alto por cima do deck; o corpo fica do lado da pista. Ao trocar, a pelúcia vira 180.
