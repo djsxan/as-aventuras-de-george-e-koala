@@ -392,3 +392,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 40 fichas novas (Street View de 2024 a 2026). Total: 663.
 - Casas de 1, 2 e 3 andares tinham herdado a altura do prédio de trás; agora `cap=1` limita a 5,6 / 9,2 / 12,8 m (valores estimados pela foto).
 - Varetas das grades passaram de caixas para chapinhas de duas faces. Com 294 fichas a mais, os triângulos por quadro ficaram iguais aos da versão das 23h (medido em três pontos).
+
+## Sexta leva: Laranjeiras alta e Cosme Velho (28/12, 7h)
+- 26 fichas novas. Total: 689. A pracinha Múcio Leão só tinha foto de 2013, à noite: as janelas brancas e a cor creme dos três blocos são aproximadas.
