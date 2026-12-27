@@ -387,3 +387,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## Quarta leva: Flamengo e Catete (28/12, 5h)
 - 44 fichas novas (Street View de 2024 a 2026): Senador Vergueiro, Praia do Flamengo, Barão do Flamengo, Corrêa Dutra, Andrade Pertence, Buarque de Macedo, Dois de Dezembro, Pedro Américo, Princesa Januária, Barão de Icaraí e sobrados do Catete. Total: 623.
+
+## Quinta leva: Laranjeiras e Paissandu; casas baixas na altura certa (28/12, 6h)
+- 40 fichas novas (Street View de 2024 a 2026). Total: 663.
+- Casas de 1, 2 e 3 andares tinham herdado a altura do prédio de trás; agora `cap=1` limita a 5,6 / 9,2 / 12,8 m (valores estimados pela foto).
+- Varetas das grades passaram de caixas para chapinhas de duas faces. Com 294 fichas a mais, os triângulos por quadro ficaram iguais aos da versão das 23h (medido em três pontos).
