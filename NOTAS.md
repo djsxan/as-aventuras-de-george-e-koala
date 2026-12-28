@@ -525,3 +525,12 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Filinto de Almeida: a casa creme estava no contorno errado; passou para o contorno grande, com a frente para a rua. O pedaço pequeno virou anexo amarelo.
 - 22 fichas novas: Belisário Távora (4), Teixeira Mendes (3), Cardoso Júnior (4), Laranjeiras (3), Estelita Lins (2), Almirante Salgado (3), Luiz Cantanhede (2), Filinto (anexo).
 - 7 muros novos: Teixeira Mendes 71 e 139, Estelita Lins 88, Almirante Salgado 79, 146 e 369, Luiz Cantanhede 129. Farmácia sem marca.
+
+## Tijolinho da base, três pontas de telha e Cardoso Júnior (28/12, nº 32)
+- `base2=['tijolo',h]`: base de tijolinho (conjunto da Efigênio de Sales e casa da Cardoso Júnior).
+- `topo='gemeos',pontas=3`: três pontas de telha (Teixeira Mendes 71). Sem `pontas` continua igual ao casarão da Leite Leal.
+- Muros: opção `bal` (balaustrada em cima, em um desenho só) e cor `salmao`.
+- 28 fichas novas: Cardoso Júnior (13), Alegrete (3), Belisário Távora (2), Teixeira Mendes (2), Sebastião de Lacerda (2), Laranjeiras (2), Almirante Salgado, Luiz Cantanhede, General Glicério e Ortiz Monteiro (1 cada).
+- 9 muros novos (o da Cardoso Júnior 705 em duas cores). Pichações e o cartaz da Laranjeiras não foram copiados.
+- General Glicério: a torre branca atrás das árvores ficou com 12 andares por estimativa (o mapa dizia 2; a foto corta o topo).
+- Cristóvão Barcelos −22.9413,−43.1911: segue sem foto.
