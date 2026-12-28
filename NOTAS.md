@@ -434,3 +434,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Castelinho do Flamengo e sacadas (28/12, 16h)
 - `castelinho.js`: torre oitavada com telhado em ponta, varandas de arco, galeria no alto, muro baixo de pedra com gradil, pelo Street View de 2024. As pichações não foram copiadas. Fundos e números de janelas são aproximados; não dá para entrar.
 - Sacadas dos prédios genéricos: quatro modelos (gradil escuro, gradil claro, alvenaria, vidro) no lugar da caixa lisa. Num dos três pontos medidos os triângulos por quadro subiram de 1,21 para 1,56 milhão antes de encurtar a distância de desenho; os outros dois não mudaram.
+
+## Oitava e nona levas de fachadas e empenas (28/12, 17h)
+- 58 fichas novas pelo Street View de 2024 a 2026: Praia do Flamengo, Paissandu, Praça José de Alencar, Ministro Tavares de Lira, Senador Vergueiro, Marquês de Abrantes, Machado de Assis, Dois de Dezembro, Buarque de Macedo, Senador Corrêa, Cardoso Júnior alta e Campo Belo. Total: 758. O casarão ao lado do terracota, na Cardoso Júnior, é amarelo e estava com a cor trocada.
+- Vários prédios da Paissandu estavam atrás das árvores na foto: só as cores e o térreo são seguros.
+- Empenas lisas (`t='liso'`) ganharam basculantes, ar-condicionado e cano de descida em posições inventadas.
+- Cinco fichas não acham prédio (duas são o mesmo prédio repetido no mapa).
