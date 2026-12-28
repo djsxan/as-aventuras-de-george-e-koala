@@ -519,3 +519,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Casas comuns da Cerro-Corá passaram ao estilo de comunidade (tijolo e pintadas), por sorteio, não casa por casa.
 - Embasamento de quem tem `base2` ou `tij` segue a mesma cor/tijolo até o chão.
 - 15 fichas novas e 4 muros. Senador Pedro Velho só tem uma foto (2018), então o casarão azul-cinza e o vizinho são aproximados.
+
+## Consertos e entorno da General Glicério (28/12, nº 31)
+- Efigênio de Sales: o conjunto de tijolinho tem 7 andares (base, vazio com colunas e cinco andares); a medida do mapa dizia 1. O prédio pêssego vizinho também subiu para 4. Chave nova `piso=1`: vale o número de andares da foto.
+- Filinto de Almeida: a casa creme estava no contorno errado; passou para o contorno grande, com a frente para a rua. O pedaço pequeno virou anexo amarelo.
+- 22 fichas novas: Belisário Távora (4), Teixeira Mendes (3), Cardoso Júnior (4), Laranjeiras (3), Estelita Lins (2), Almirante Salgado (3), Luiz Cantanhede (2), Filinto (anexo).
+- 7 muros novos: Teixeira Mendes 71 e 139, Estelita Lins 88, Almirante Salgado 79, 146 e 369, Luiz Cantanhede 129. Farmácia sem marca.
