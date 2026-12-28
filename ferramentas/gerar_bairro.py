@@ -170,7 +170,7 @@ for l in open(AQUI+'dados/edif.txt').read().split('\n'):
     lv=max(1,round(al/3.05)); infv=F
     if t=='A122': sty=12; al=-al
     elif any(pg.buffer(4).contains(p) for p in pal): sty=10
-    elif infv: sty=8 if (int(c.x*7+c.y*3)%10)<4 else 9
+    elif infv or (-1915<c.x<-1738 and 845<c.y<935): sty=8 if (int(c.x*7+c.y*3)%10)<4 else 9
     elif lv<=3:
         rect=pg.minimum_rotated_rectangle
         if red and pg.area/rect.area>.84: pg=rect

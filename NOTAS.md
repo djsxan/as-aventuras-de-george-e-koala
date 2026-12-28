@@ -512,3 +512,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Júlio Otoni: o prédio creme e amarelo ganhou o terraço de colunas, no 4º andar.
 - Casa térrea com ficha: altura máxima baixou de 5,6 para 4,8 u por não ter parede lisa sobrando em cima.
 - Tobias do Amaral não tem fotos no Street View: ficou com casas comuns. Pinturas de muro e comida das placas do restaurante não foram copiadas.
+
+## Tijolo aparente, Efigênio de Sales e Senador Pedro Velho (28/12, nº 30)
+- Camada 48 das fachadas: tijolo aparente sem janela; ficha com `tij=1` usa essa parede no lugar da cor.
+- Tijolo das casas de comunidade (camada 8) redesenhado: era grande demais, agora tem perto da metade do tamanho e massa mais escura.
+- Casas comuns da Cerro-Corá passaram ao estilo de comunidade (tijolo e pintadas), por sorteio, não casa por casa.
+- Embasamento de quem tem `base2` ou `tij` segue a mesma cor/tijolo até o chão.
+- 15 fichas novas e 4 muros. Senador Pedro Velho só tem uma foto (2018), então o casarão azul-cinza e o vizinho são aproximados.
