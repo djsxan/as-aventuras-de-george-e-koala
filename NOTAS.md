@@ -505,3 +505,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 11 muros novos; opções `flor` (buganvília), `pil` (pilaretes coloridos) e portão em arco (4º valor do vão).
 - Muro: árvore não impede mais o muro, só prédio; toco com menos de 6 u sai; a textura não estica na curva.
 - Grafites e murais da Alexandrino e da Alice não foram copiados.
+
+## Marechal Pires Ferreira, Cosme Velho e Cerro-Corá (28/12, nº 29)
+- 25 fichas novas: Marechal Pires Ferreira (11), Ascurra (2), Efigênio de Sales (3), Rua Cosme Velho (4), Cerro-Corá (5, fotos de 2014).
+- 8 muros novos: Cerro-Corá 538 e 618, Cosme Velho 538, 792 e 831, Marechal Pires Ferreira 77, Efigênio de Sales 175, Ascurra 46.
+- Júlio Otoni: o prédio creme e amarelo ganhou o terraço de colunas, no 4º andar.
+- Casa térrea com ficha: altura máxima baixou de 5,6 para 4,8 u por não ter parede lisa sobrando em cima.
+- Tobias do Amaral não tem fotos no Street View: ficou com casas comuns. Pinturas de muro e comida das placas do restaurante não foram copiadas.
