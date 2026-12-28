@@ -138,6 +138,10 @@ def dec10(g):
     x=y=0; o=[]
     for p in g.split(' '): a,b=p.split(','); x+=int(a); y+=int(b); o.append((x/10,y/10))
     return o
+# lotes que a planta da prefeitura grava com a altura da torre: na foto aérea são embasamento, pátio ou piscina, e as torres de dentro têm contorno próprio
+LOTE=[(-518,121,6489),(63,10,1338),(64,11,2012),(1386,-966,2286),(1133,186,3727),(1360,53,1584),(1354,402,2243),(1107,312,1339),(969,760,1375),(1010,250,1426),(897,620,2208),(723,143,1404),(371,1270,2304),(325,1261,2571),(403,1292,5703),(-125,247,2586),(-273,352,1468),(-87,-509,1614),(738,-766,20315),(735,-764,19368),(602,-588,2575),(527,-527,4939),(530,-527,4224),(498,-575,1561),(-458,111,3907),(-519,136,1787),(-241,27,1611),(696,-266,4343),(688,-289,1808),(1586,585,1481),(1546,605,1364),(1566,595,1416),(1440,674,2461),(1649,577,4912),(1171,939,4044)]
+LOTE2={738}   # contorno repetido do mesmo lote
+nlt=0
 for l in open(AQUI+'dados/edif.txt').read().split('\n'):
     t,al,ba,g=l.split('|'); al=int(al)/10; F=t.endswith('F')
     if al>12 and abs(al-int(ba)/10)<.05: al=5.5   # topo gravado como altura
@@ -146,6 +150,11 @@ for l in open(AQUI+'dados/edif.txt').read().split('\n'):
     if pg.geom_type!='Polygon' or pg.area<(9 if F else 14) or not pW.contains(pg.centroid): continue
     c=pg.centroid
     if t in('A113','A113F','A119','A116') and pg.area<26: continue
+    lt_=min((q for q in LOTE if abs(q[2]-pg.area)<q[2]*.12 and abs(q[0]-c.x)<5 and abs(q[1]-c.y)<5),key=lambda q:abs(q[2]-pg.area),default=None) if al>18 else None
+    if lt_:
+        nlt+=1
+        if lt_[0] in LOTE2: continue
+        al=7.2
     if any(r.intersects(pg) for r in res) or any(q.contains(c) for q in church): continue
     a0=pg.area; pg=cut(pg)
     if pg.is_empty or pg.area<a0*.35: continue
@@ -293,7 +302,7 @@ J={'v':2,'k':K,'fonte':'Ruas © colaboradores do OpenStreetMap (ODbL); prédios,
  'tunel':[e([u(p) for p in h['p']][:1]+[u(p) for p in h['p']][-1:]) for h in H if h['tun']=='yes' and h['t'] in('primary','trunk','motorway','secondary') and pW.intersects(LineString([u(p) for p in h['p']]))],
  'praca':{n:e(max([Polygon([u(p) for p in a['p']]) for a in A if a['n']==n and 'park' in a['k']],key=lambda g:g.area).exterior.coords[:-1]) for n in('Praça São Salvador','Largo do Machado','Praça do Choro')},
  'igreja':e([u(p) for b in B if b['n'].startswith('Igreja Matriz') for p in b['p'][:-1]])}
-import arq_dados; arq_dados.aplicar(J,e)
+print('lotes baixados',nlt,'de',len(LOTE)); import arq_dados; arq_dados.aplicar(J,e)
 # ---- vilas, becos e escadinhas do mapa que o contorno da prefeitura tapava: abre a passagem nos prédios baixos (nos altos, só quando raspa a quina) ----
 def _u(d):
     x=z=0; o=[]
@@ -301,7 +310,7 @@ def _u(d):
     return o
 _pas=[(r['ls'],max(1.5,r['w']/2+.25)) for r in roads if r['k'] in(1,3,5) and not r.get('cond') and not r['n'].startswith('Galeria') and r['n']!='Catete 228']
 # prédio genérico que entra num prédio com ficha perde o pedaço repetido (senão as duas paredes piscam uma por cima da outra)
-_fg=[Polygon(_u(b[2])).buffer(0) for b in J['predios'] if len(b)>7 and len(b[2])>5]; _fT=STRtree(_fg); _nv=[]; _cp=0
+_fg=[g_ for g_,b in((Polygon(_u(b[2])).buffer(0),b) for b in J['predios'] if len(b)>7 and len(b[2])>5) if not(g_.area>5000 and b[1]<4)]; _fT=STRtree(_fg); _nv=[]; _cp=0
 for b in J['predios']:
     if len(b)>7 or b[3]<0 or len(b[2])<6: _nv.append(b); continue
     g_=Polygon(_u(b[2])).buffer(0); ii=[i for i in _fT.query(g_) if _fg[i].intersection(g_).area>max(4,g_.area*.02)]
@@ -329,6 +338,8 @@ for b in J['predios']:
     else: nab+=1
     for p in ps: novo.append(b[:2]+[e(list(Polygon(p.exterior).simplify(.3).exterior.coords)[:-1])]+b[3:])
 print('passagens abertas em',nab,'prédios baixos; quinas aparadas',nqu,'; prédios',len(J['predios']),'->',len(novo)); J['predios']=novo
+for b in novo:   # dente de 4 m no meio da fachada partia a frente do prédio em duas
+    if len(b)>7 and b[7] is not None and J['arq'][b[7]]['n'].startswith('SV prédio verde-água de caixas'): b[2]=e([(1101,651),(1108,621),(1044,606),(1037,635)])
 _pg=[Polygon(_u(b[2])).buffer(0) for b in novo if len(b[2])>5]; _pgT=STRtree(_pg)
 _ok=lambda c:all(_pg[i].distance(Point(c[0]/10,c[1]/10))>1.9 for i in _pgT.query(Point(c[0]/10,c[1]/10).buffer(2)))
 J['carros']+=[[round(x*10),11255,0] for x in(-661,-656.4,-651.8,-647.2)]   # vagas na ilha da rodinha da General Glicério

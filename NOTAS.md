@@ -440,3 +440,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Vários prédios da Paissandu estavam atrás das árvores na foto: só as cores e o térreo são seguros.
 - Empenas lisas (`t='liso'`) ganharam basculantes, ar-condicionado e cano de descida em posições inventadas.
 - Cinco fichas não acham prédio (duas são o mesmo prédio repetido no mapa).
+
+## Lotes que viraram blocos maciços e mais fachadas (28/12, 18h)
+- Achado: a planta da prefeitura grava o contorno do lote inteiro (embasamento, pátio, piscina) com a altura da torre. Em 35 lotes o jogo erguia um bloco maciço do tamanho do terreno. Conferidos um a um na foto aérea, agora têm 2 andares e as torres de dentro ficam de pé sozinhas. O maior é o condomínio da Bento Lisboa (oito torres sobre uma galeria de lojas). A altura de 2 andares é estimada, não medida.
+- Os pátios e piscinas desses lotes aparecem como laje lisa.
+- Mais 49 fichas pelo Street View de 2021 a 2026 (total 807): Bento Lisboa, Ferreira Viana, Catete, Corrêa Dutra, Dois de Dezembro, Marquês de Paraná, Marquês de Abrantes, Senador Vergueiro, Largo do Machado, Pinheiro, Paulo VI.
+- gerar.py voltou a levar 1 minuto (a conferência de árvores dentro de prédio levava 5).
