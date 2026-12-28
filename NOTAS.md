@@ -430,3 +430,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Prédios genéricos: quatro térreos diferentes (garagem, gradil com jardim, pilotis, mármore com porta de madeira) e grão de reboco nas paredes.
 - Lojas: miolo pintado (quitanda, padaria, farmácia, livraria, roupas) e letreiro com nome comum. Nenhuma marca; o tipo de cada loja é sorteado, não é o que existe na rua.
 - `guanabara.js`: palácio amarelo com torreões de cúpula, escadaria dupla que dá para subir, mastros, gramados e palmeiras, pelo Street View de 2024. Antes estava branco e sem cúpulas. Lados, fundos e número de janelas são inventados; não dá para entrar.
+
+## Castelinho do Flamengo e sacadas (28/12, 16h)
+- `castelinho.js`: torre oitavada com telhado em ponta, varandas de arco, galeria no alto, muro baixo de pedra com gradil, pelo Street View de 2024. As pichações não foram copiadas. Fundos e números de janelas são aproximados; não dá para entrar.
+- Sacadas dos prédios genéricos: quatro modelos (gradil escuro, gradil claro, alvenaria, vidro) no lugar da caixa lisa. Num dos três pontos medidos os triângulos por quadro subiram de 1,21 para 1,56 milhão antes de encurtar a distância de desenho; os outros dois não mudaram.
