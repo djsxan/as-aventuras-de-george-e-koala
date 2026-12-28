@@ -2431,6 +2431,8 @@ function buildRoadField(J) {
     for (let q = 0; q < r.p.length - 1; q++) { const [ax, az] = r.p[q], [bx, bz] = r.p[q + 1], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1e-6;
       const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - rad - x0) / C)), i1 = Math.min(w - 1, Math.ceil((Math.max(ax, bx) + rad - x0) / C)), j0 = Math.max(0, Math.floor((Math.min(az, bz) - rad - z0) / C)), j1 = Math.min(h - 1, Math.ceil((Math.max(az, bz) + rad - z0) / C));
       for (let j = j0; j <= j1; j++) { const pz = z0 + (j + 0.5) * C - az; for (let i = i0; i <= i1; i++) { const px = x0 + (i + 0.5) * C - ax; let t = (px * dx + pz * dz) / L2; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - dx * t, ez = pz - dz * t, d = Math.sqrt(ex * ex + ez * ez) - hw, k = j * w + i; if (d < A[k]) { A[k] = d; if (isCar) cob[k] = r.k === 4 ? 255 : 0; else kind[k] = kv; } } } } }
+  // frestas de menos de dois passos entre duas pistas viram asfalto (senão sobram manchinhas de meio-fio)
+  { const o = car.slice(); for (let j = 3; j < h - 3; j++) for (let i = 3; i < w - 3; i++) { const k = j * w + i; if (o[k] < -0.35 || o[k] > 1.1) continue; for (const [a, b] of [[1, 0], [0, w], [1, w], [1, -w]]) { const s = a + b; if ((o[k + s] < -0.3 || o[k + 2 * s] < -0.3) && (o[k - s] < -0.3 || o[k - 2 * s] < -0.3) && o[k + 3 * s] < 0 && o[k - 3 * s] < 0) { car[k] = -0.9; break; } } } }
   Object.assign(RD, { w, h, x0, z0, car, path, kind, cob });
 }
 function faceRoad(x, z) { let best = 0, bd = 1e9; for (let a = 0; a < 32; a++) { const an = a / 32 * Math.PI * 2, sx = Math.sin(an), sz = Math.cos(an); for (let r = 0; r < 60; r += 1) if (roadD(x + sx * r, z + sz * r) < 0.5) { if (r < bd - 0.01) { bd = r; best = an; } break; } } return best; }

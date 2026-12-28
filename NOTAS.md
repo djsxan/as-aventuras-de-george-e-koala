@@ -411,3 +411,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Teste: `viawalk.py` percorre as pistas nos dois sentidos, a pé e de skate, por cima e por baixo, e um macaco em cima da laje.
 - Também: frontões curvos no Instituto dos Surdos, escadas e empenas na Leite Leal, janelas nos porões da Cardoso Júnior.
 - Às 10h o caminho guiado de seis missões tentava atravessar o paredão do túnel; às 11h o bloqueio ficou mais grosso e as 13 missões voltaram a ser alcançadas.
+
+## Rampas dos viadutos retas (28/12, 12h)
+- As rampas subiam 20 a 30% no pé e 5 a 7% no resto, e pareciam inchadas. Agora cada lado tem uma inclinação só (Noronha 4,5% e 6,5%; Jardel Filho 6% e 7,7%), com curva suave no alto e nos pés. O morro sob o Jardel Filho foi rebaixado onde empurrava a pista.
+- Frestas estreitas entre duas pistas viram asfalto (`buildRoadField`).
