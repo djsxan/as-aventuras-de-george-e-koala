@@ -416,7 +416,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - As rampas subiam 20 a 30% no pé e 5 a 7% no resto, e pareciam inchadas. Agora cada lado tem uma inclinação só (Noronha 4,5% e 6,5%; Jardel Filho 6% e 7,7%), com curva suave no alto e nos pés. O morro sob o Jardel Filho foi rebaixado onde empurrava a pista.
 - Frestas estreitas entre duas pistas viram asfalto (`buildRoadField`).
 
-## Clube Fluminense (28/12, 13h)
+## Clube Fluminense (28/12, 13h e 14h)
 - `fluminense.js` (fora), `flu_dentro.js` (dentro), `flu_missao.js` (três missões), `patch_85_fluminense.py`. Antes só havia um bloco genérico e um campo com árvores no meio.
 - Fora, pelo Street View de 2024 e a foto aérea: sede branca com varanda em curva, ala com janelão e marquise, gradil, muro de três cores, arquibancada coberta e arquibancada em curva. Dá para subir nas duas. O terreno do campo foi aplainado.
 - Inventado ou simplificado: alas e janelas de fundos, número de degraus, bancos, mastros, placa com o nome. O escudo do clube não foi usado.
