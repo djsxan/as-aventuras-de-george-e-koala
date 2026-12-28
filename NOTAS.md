@@ -487,3 +487,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `hera=[y0,y1]` na ficha cobre a frente do prédio de hera (Conde de Avelar 30).
 - 18 fichas novas: Estelita Lins, Conde de Avelar, Almirante Salgado, Alegrete, Praça David Ben Gurion, Mário Portela, Cardoso Júnior, Sebastião de Lacerda, Pires de Almeida. A pintura do muro da creche da Estelita Lins não foi copiada.
 - Arbustos dos jardinzinhos de frente não atravessam mais o muro.
+
+## Laranjeiras alta e General Glicério (28/12, nº 26)
+- 24 fichas novas: Estelita Lins, Luiz Cantanhede, Cristóvão Barcelos, Almirante Salgado, Cardoso Júnior, Stefan Zweig e Ortiz Monteiro.
+- Muros: tijolo velho com trepadeira (Alice, perto do 767) e chapisco (Almirante Salgado 195).
+- Prédio desenhado em ladeira: o embasamento que aparece embaixo (mais de 2,9 m) é de pedra, e não uma parede lisa da cor do prédio. A pedra é escolha minha.
+- Marquês de Pinedo: não sobrou prédio sem ficha à vista da rua.
