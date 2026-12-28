@@ -446,3 +446,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Os pátios e piscinas desses lotes aparecem como laje lisa.
 - Mais 49 fichas pelo Street View de 2021 a 2026 (total 807): Bento Lisboa, Ferreira Viana, Catete, Corrêa Dutra, Dois de Dezembro, Marquês de Paraná, Marquês de Abrantes, Senador Vergueiro, Largo do Machado, Pinheiro, Paulo VI.
 - gerar.py voltou a levar 1 minuto (a conferência de árvores dentro de prédio levava 5).
+- Fluminense: a linha-guia cortava a quina do muro ao lado do portão quando se vinha pelo leste; agora contorna pelo portão. O robô de teste passou a seguir o próximo ponto da linha ali, e não o seguinte.
