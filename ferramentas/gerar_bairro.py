@@ -361,7 +361,17 @@ green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morpholo
 for g_ in greens: cv2.fillPoly(osmg,[pt(list(g_.exterior.coords))],1) if g_.geom_type=='Polygon' else None
 rdm=np.zeros_like(green)
 for r in street: cv2.polylines(rdm,[pt(list(r['ls'].coords))],False,1,max(1,int(round((r['w']+7.4)/R))))
-green=(green&(1-(rdm&(1-osmg)))).astype(np.uint8); g2=cv2.GaussianBlur(cv2.medianBlur(green,3).astype(np.float32),(0,0),.9); p2=cv2.GaussianBlur(plaza.astype(np.float32),(0,0),1.0); s2=cv2.GaussianBlur(np.maximum(sand,water).astype(np.float32),(0,0),1.4)
+green=(green&(1-(rdm&(1-osmg)))).astype(np.uint8)
+# recuo dos prédios na cidade é piso, não gramado: copa de árvore vista de cima parecia grama. Mato do morro e parques ficam.
+bdm=np.zeros_like(green); rda=np.zeros_like(green)
+for p,l,s,al,red,rgb in out: cv2.fillPoly(bdm,[pt(list(p.exterior.coords))],1)
+for r in street: cv2.polylines(rda,[pt(list(r['ls'].coords))],False,1,max(1,int(round(r['w']/R))))
+dbd=ndi.distance_transform_edt(1-bdm)*R; drd=ndi.distance_transform_edt(1-rda)*R
+wd=cv2.dilate(wood,np.ones((3,3),np.uint8)); grandes=cv2.morphologyEx(green,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+grandes=cv2.dilate(grandes,np.ones((5,5),np.uint8))&green; alto=(ndi.zoom(hm,(rh/hm.shape[0],rw/hm.shape[1]),order=1)[:rh,:rw]>34*VS)
+livre=(osmg>0)|(wd>0)|alto|(gx>1230*K); g0_=green.sum()
+green=np.where(livre,green,grandes&((drd>16)|(dbd>13))&(dbd>3.2)).astype(np.uint8); print('verde de recuo que virou piso %d m2'%((int(g0_)-int(green.sum()))*R*R/K/K))
+g2=cv2.GaussianBlur(cv2.medianBlur(green,3).astype(np.float32),(0,0),.9); p2=cv2.GaussianBlur(plaza.astype(np.float32),(0,0),1.0); s2=cv2.GaussianBlur(np.maximum(sand,water).astype(np.float32),(0,0),1.4)
 cv2.imwrite(OUT+'bairro-chao.png',(np.round(np.dstack([s2,p2,g2])*8)*31.875).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,9])   # BGR -> R=verde G=praça B=areia
 
 # mapinha

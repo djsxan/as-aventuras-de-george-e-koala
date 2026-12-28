@@ -424,3 +424,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Bola com física própria (`fluBola`): anda, quica e conta gol. No jogo em dois aparelhos a bola não é sincronizada.
 - Missões: Gol das Laranjeiras, Ninho no gramado, Taças brilhando. O álbum passou de 13 para 16 figurinhas.
 - Testes: `fluwalk.py` (bola até o gol, portões, arquibancadas, macaco) e `flurun.py` (salas, taças, saída).
+
+## Revisão geral: chão, térreos, lojas e Palácio Guanabara (28/12, 15h)
+- Chão: o recuo dos prédios era pintado de grama porque a copa das árvores na foto aérea parece gramado. Agora é piso; parques, jardins do mapa e mato do morro continuam verdes. O gramado tem borda nítida com guia de concreto; no morro a borda é irregular.
+- Prédios genéricos: quatro térreos diferentes (garagem, gradil com jardim, pilotis, mármore com porta de madeira) e grão de reboco nas paredes.
+- Lojas: miolo pintado (quitanda, padaria, farmácia, livraria, roupas) e letreiro com nome comum. Nenhuma marca; o tipo de cada loja é sorteado, não é o que existe na rua.
+- `guanabara.js`: palácio amarelo com torreões de cúpula, escadaria dupla que dá para subir, mastros, gramados e palmeiras, pelo Street View de 2024. Antes estava branco e sem cúpulas. Lados, fundos e número de janelas são inventados; não dá para entrar.
