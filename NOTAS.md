@@ -402,3 +402,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Entrada do Instituto dos Surdos e sétima leva (28/12, 9h)
 - `nobre=1` na ficha: térreo em arcos com galeria de colunas brancas e terraço de balaústres em todas as paredes viradas para a rua. Usado no Instituto dos Surdos, com escadinha e guarita (Street View de 2024). As janelas de cima continuam retas; na foto as do meio têm frontão curvo.
 - Fichas novas na Leite Leal (casarões de tijolo rosado), Cantanhede, Marquês de Pinedo e Cardoso Júnior. Total: 700. O "casario laranja" antigo estava no prédio errado e foi trocado.
+
+## Viadutos da Pinheiro Machado e Túnel Santa Bárbara (28/12, 10h)
+- `v2/viaduto.js` + `patch_80_viaduto.py`. Viaduto Engenheiro Noronha (duas pistas, mureta no meio, postes duplos) sobe perto do Jardel Filho, passa por cima da Rua das Laranjeiras e desce até o Túnel Santa Bárbara. Viaduto Jardel Filho cruza por cima dele.
+- Traçado: OpenStreetMap. Alturas: altitudes das panorâmicas do Street View, arredondadas em metros; perto do Jardel Filho foram ajustadas para caber a passagem de um sob o outro.
+- Duas alturas no mesmo lugar: `VIA.y` (altura da pelúcia) decide se vale o chão ou a laje, em `cityH` e `cityBlocked`. Fora do `updateChar` vale sempre o chão.
+- Inventado ou simplificado: pintura colorida dos pilares (os grafites reais não foram copiados), número e posição dos pilares, desenho dos postes, lajes sem juntas. O túnel é só a boca: não dá para entrar.
+- Teste: `viawalk.py` percorre as pistas nos dois sentidos, a pé e de skate, por cima e por baixo, e um macaco em cima da laje.
+- Também: frontões curvos no Instituto dos Surdos, escadas e empenas na Leite Leal, janelas nos porões da Cardoso Júnior.
