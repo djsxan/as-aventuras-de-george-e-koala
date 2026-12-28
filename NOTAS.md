@@ -415,3 +415,12 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Rampas dos viadutos retas (28/12, 12h)
 - As rampas subiam 20 a 30% no pé e 5 a 7% no resto, e pareciam inchadas. Agora cada lado tem uma inclinação só (Noronha 4,5% e 6,5%; Jardel Filho 6% e 7,7%), com curva suave no alto e nos pés. O morro sob o Jardel Filho foi rebaixado onde empurrava a pista.
 - Frestas estreitas entre duas pistas viram asfalto (`buildRoadField`).
+
+## Clube Fluminense (28/12, 13h)
+- `fluminense.js` (fora), `flu_dentro.js` (dentro), `flu_missao.js` (três missões), `patch_85_fluminense.py`. Antes só havia um bloco genérico e um campo com árvores no meio.
+- Fora, pelo Street View de 2024 e a foto aérea: sede branca com varanda em curva, ala com janelão e marquise, gradil, muro de três cores, arquibancada coberta e arquibancada em curva. Dá para subir nas duas. O terreno do campo foi aplainado.
+- Inventado ou simplificado: alas e janelas de fundos, número de degraus, bancos, mastros, placa com o nome. O escudo do clube não foi usado.
+- Dentro (usa o mesmo sistema do museu, com `MUS.flu`): hall, sala de troféus, salão nobre, memória do estádio e vestiário. Só vi fotos de duas salas; planta, vitrais, taças, fotos antigas e móveis são inventados.
+- Bola com física própria (`fluBola`): anda, quica e conta gol. No jogo em dois aparelhos a bola não é sincronizada.
+- Missões: Gol das Laranjeiras, Ninho no gramado, Taças brilhando. O álbum passou de 13 para 16 figurinhas.
+- Testes: `fluwalk.py` (bola até o gol, portões, arquibancadas, macaco) e `flurun.py` (salas, taças, saída).
