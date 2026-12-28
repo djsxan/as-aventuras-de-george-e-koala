@@ -454,3 +454,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Lojas: 14 tipos (eram 6), com quatro miolos novos (café/restaurante, brinquedos, salão, flores). Loja vizinha a menos de 40 m não repete o tipo. O tipo segue sorteado, menos onde a ficha diz qual é (quinto campo de `loja`).
 - Os embasamentos de condomínio têm janelas e térreo comum em vez de parede cega.
 - 25 fichas novas do Street View (Buarque de Macedo, Ferreira Viana, Corrêa Dutra, Artur Bernardes, Pinheiro, Dois de Dezembro, Silveira Martins, Marquês de Abrantes). O bar da Artur Bernardes entrou só como sobrado azul, sem os personagens pintados.
+
+## Portões na cor da foto, lojas sem repetir de verdade e mais fachadas (28/12, 20h)
+- As garagens das fichas tinham cor de portão anotada desde o começo, mas o desenho ignorava e abria um vão cinza vazio. Agora são três portões (ripas deitadas, barras em pé, chapa de enrolar) na cor da ficha. `'aberta'` no quarto campo mantém o vão (oficina da Bento Lisboa).
+- Correção da 19h: a memória das lojas valia só dentro de cada prédio. Agora vale para a cidade, e as lojas de tipo conhecido contam primeiro.
+- Prédios genéricos de rua comercial: três térreos de lojas (era um só, repetido).
+- 27 fichas novas: Gabriela Mistral, Oswaldo Cruz, Senador Euzébio, Senador Vergueiro, Bento Lisboa, Machado de Assis. O mural da Machado de Assis não foi copiado.
