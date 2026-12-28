@@ -493,3 +493,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Muros: tijolo velho com trepadeira (Alice, perto do 767) e chapisco (Almirante Salgado 195).
 - Prédio desenhado em ladeira: o embasamento que aparece embaixo (mais de 2,9 m) é de pedra, e não uma parede lisa da cor do prédio. A pedra é escolha minha.
 - Marquês de Pinedo: não sobrou prédio sem ficha à vista da rua.
+
+## Rua Pires de Almeida, alto da Alice e Cosme Velho (28/12, nº 27)
+- 25 fichas novas: os dois lados da Rua Pires de Almeida (fotos de 2018, de um visitante; cor e venezianas conferidas, a posição exata das casas do meio é aproximada), Cosme Velho, Efigênio de Sales e Smith de Vasconcelos.
+- 12 muros novos: Alice 828, 1344 e 1538; Júlio Otoni 220 e 579 (seixo com portão verde); Efigênio de Sales 198 e 325; Cosme Velho 447; Ascurra 14; Filinto de Almeida 22 e 177; Smith de Vasconcelos 54. Pichações e murais não foram copiados.
+- Portão de muro só aparece onde há muro dos dois lados.
