@@ -465,3 +465,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Em prédio atravessado na rua, o retângulo era cortado pela calçada e a frente desenhada caía na quina de 5 a 7 m; o lado comprido ficava com cara de lateral. Nove fichas foram refeitas com o contorno medido e a parede comprida virada para a rua ("frente refeita" no gerar.py).
 - A pintura de base (`base2`) cobria os portões de garagem; agora para no batente.
 - 25 fichas novas: Paulo VI, Senador Vergueiro, Marquês de Abrantes (começo), Machado de Assis, Silveira Martins, Corrêa Dutra.
+
+## Varandas de vidro e bases que tampavam arcos (28/12, 22h)
+- `vid=1` na varanda: guarda-corpo de vidro transparente (malha própria por quadra, `C.G`), com corrimão e montantes. Ligado em seis prédios vistos com vidro na foto.
+- A pintura de base cobria arcos, vitrines e pilotis de 18 fichas (arco emparedado). Agora só pinta os pilares e o que é parede.
+- 22 fichas novas: Barão de Icaraí, Honório de Barros, Marquês de Paraná, Buarque de Macedo, Artur Bernardes, Ferreira Viana.
