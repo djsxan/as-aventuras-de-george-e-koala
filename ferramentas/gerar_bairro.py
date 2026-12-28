@@ -176,6 +176,7 @@ for l in open(AQUI+'dados/edif.txt').read().split('\n'):
         if red and pg.area/rect.area>.84: pg=rect
         sty=5 if (int(c.x)+int(c.y))%3 else 6
         if t=='A121' or pg.area>900: sty=12 if not red else 6
+        if lt_: sty=0   # embasamento: janelas e térreo de portaria, garagem ou loja, e não parede de galpão
     else:
         dm=abs(c.x/K+558)<190 and 560<c.y/K<1080
         sty=3 if dm else [0,0,1,1,2,4,1,0][(int(c.x*3+c.y*5))%8] if lv>5 else [2,2,4,0][(int(c.x*3+c.y*5))%4]
@@ -340,6 +341,49 @@ for b in J['predios']:
 print('passagens abertas em',nab,'prédios baixos; quinas aparadas',nqu,'; prédios',len(J['predios']),'->',len(novo)); J['predios']=novo
 for b in novo:   # dente de 4 m no meio da fachada partia a frente do prédio em duas
     if len(b)>7 and b[7] is not None and J['arq'][b[7]]['n'].startswith('SV prédio verde-água de caixas'): b[2]=e([(1101,651),(1108,621),(1044,606),(1037,635)])
+# duas fichas no mesmo lugar (a planta repete o contorno, com andares diferentes): a mais baixa perde o pedaço comum, senão as paredes piscam uma na outra
+_ix=[i for i,b in enumerate(novo) if len(b)>7 and b[7] is not None and len(b[2])>5 and not J['arq'][b[7]]['n'][0].isdigit() and not J['arq'][b[7]]['n'].startswith(('Liceu','casa','pr','condom'))]
+_ix=[i for i in _ix if not(lambda c:-620<c.x<-380 and -620<c.y<-330)(Polygon(_u(novo[i][2])).buffer(0).centroid)]
+_gx={i:Polygon(_u(novo[i][2])).buffer(0) for i in _ix}; _mt=set(); _apr=[]
+for k_,i in enumerate(_ix):
+    for j in _ix[k_+1:]:
+        if i in _mt or j in _mt or not _gx[i].intersects(_gx[j]): continue
+        ar=_gx[i].intersection(_gx[j]).area; mn=min(_gx[i].area,_gx[j].area)
+        if ar<max(10,mn*.1) or max(_gx[i].area,_gx[j].area)>9000: continue
+        lo,hi=(i,j) if (novo[i][1],_gx[i].area)<(novo[j][1],_gx[j].area) else (j,i)
+        frente=lambda q,g_:g_.exterior.distance(Point(J['arq'][novo[q][7]]['fx'],J['arq'][novo[q][7]]['fz']))<1.2
+        ok_=False
+        for a_,b_ in((lo,hi),(hi,lo)):
+            d_=_gx[a_].difference(_gx[b_].buffer(.08,join_style=2)).buffer(-1,join_style=2).buffer(1,join_style=2)
+            d_=max(d_.geoms,key=lambda q:q.area) if hasattr(d_,'geoms') and len(d_.geoms) else d_
+            if d_.is_empty or d_.geom_type!='Polygon' or d_.area<_gx[a_].area*.3: continue
+            d_=Polygon(d_.exterior).simplify(.3)
+            if not frente(a_,d_): continue
+            _gx[a_]=d_; novo[a_][2]=e(list(d_.exterior.coords)[:-1]); ok_=True; _apr.append(J['arq'][novo[a_][7]]['n']); break
+        if not ok_: # um cabe no outro: fica o maior; em empate de tamanho, o mais alto
+            fora_=i if _gx[i].area<_gx[j].area else j; _mt.add(fora_); _apr.append('SAI '+J['arq'][novo[fora_][7]]['n']+' <- '+J['arq'][novo[j if fora_==i else i][7]]['n'])
+novo[:]=[b for i,b in enumerate(novo) if i not in _mt]
+print('fichas sobrepostas acertadas',len(_apr)); [print('  ',q) for q in _apr]
+# a planta desenha o mesmo prédio em camadas (contorno geral, corpo, caixa d'água), uma dentro da outra: a de dentro que não passa da altura da de fora sai; a que passa fica um tico recuada e com a mesma cor
+_gi=[i for i,b in enumerate(novo) if not(len(b)>7 and b[7] is not None) and b[3]>0 and len(b[2])>5 and b[0] not in(8,9,10)]
+_gp={i:Polygon(_u(novo[i][2])).buffer(0) for i in _gi}; _gi=[i for i in _gi if _gp[i].area>9 and not any(m_.contains(_gp[i].centroid) for m_ in _mg)]
+_gi.sort(key=lambda i:-_gp[i].area); _gT=STRtree([_gp[i] for i in _gi]); _foi=set(); _pai={}; _n1=_n2=0
+for k_,i in enumerate(_gi):
+    maes=[_gi[q] for q in sorted(_gT.query(_gp[i])) if q<k_ and _gi[q] not in _foi and _gp[_gi[q]].intersection(_gp[i]).area>_gp[i].area*.86]
+    if not maes: continue
+    if any(novo[m_][3]>=novo[i][3]-9 for m_ in maes): _foi.add(i); _n1+=1; continue
+    m_=maes[0]; _pai[i]=_pai.get(m_,m_); d_=_gp[i].buffer(-.18,join_style=2)
+    if d_.geom_type=='Polygon' and d_.area>8: novo[i][2]=e(list(d_.exterior.simplify(.05).coords)[:-1]); _n2+=1
+_WC=[0xe9e4d6,0xeed6a4,0xdfe6e6,0xb9d0dc,0xece8dc,0xd9c6a2,0xf4eddd,0xc7d6b8,0xe4b48c,0xd6cfc0,0xe2d8c4,0xe8d9a8]
+for i,m_ in _pai.items():
+    if i in _foi or novo[m_][1]<4: continue   # embasamento baixo tem cara própria
+    c_=novo[m_][6] if len(novo[m_])>6 and novo[m_][6] else _WC[int(abs(math.sin(_gp[m_].centroid.x*3.1+_gp[m_].centroid.y*1.7))*997)%len(_WC)]
+    for q in(i,m_):
+        if len(novo[q])>6: novo[q][6]=c_
+        else: novo[q].append(c_)
+        if q==i: novo[q][0]=novo[m_][0]
+novo[:]=[b for i,b in enumerate(novo) if i not in _foi]
+print('camadas repetidas fora',_n1,'recuadas',_n2,'prédios',len(novo))
 _pg=[Polygon(_u(b[2])).buffer(0) for b in novo if len(b[2])>5]; _pgT=STRtree(_pg)
 _ok=lambda c:all(_pg[i].distance(Point(c[0]/10,c[1]/10))>1.9 for i in _pgT.query(Point(c[0]/10,c[1]/10).buffer(2)))
 J['carros']+=[[round(x*10),11255,0] for x in(-661,-656.4,-651.8,-647.2)]   # vagas na ilha da rodinha da General Glicério

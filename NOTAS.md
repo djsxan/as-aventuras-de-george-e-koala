@@ -447,3 +447,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Mais 49 fichas pelo Street View de 2021 a 2026 (total 807): Bento Lisboa, Ferreira Viana, Catete, Corrêa Dutra, Dois de Dezembro, Marquês de Paraná, Marquês de Abrantes, Senador Vergueiro, Largo do Machado, Pinheiro, Paulo VI.
 - gerar.py voltou a levar 1 minuto (a conferência de árvores dentro de prédio levava 5).
 - Fluminense: a linha-guia cortava a quina do muro ao lado do portão quando se vinha pelo leste; agora contorna pelo portão. O robô de teste passou a seguir o próximo ponto da linha ali, e não o seguinte.
+
+## Paredes que piscavam, lojas e mais fachadas (28/12, 19h)
+- A planta da prefeitura desenha o mesmo prédio em camadas (contorno geral, corpo, caixa d'água) e o jogo erguia todas, cada uma de uma cor, com paredes no mesmo plano. 2.122 camadas escondidas saíram e 935 que passam da altura da de fora foram recuadas 18 cm e pintadas da mesma cor. De 10.890 para 8.769 volumes.
+- 44 casos de duas fichas no mesmo lugar: a mais baixa perde o pedaço comum; quando uma cabia inteira na outra, ficou a maior (umas quinze fichas saíram).
+- Lojas: 14 tipos (eram 6), com quatro miolos novos (café/restaurante, brinquedos, salão, flores). Loja vizinha a menos de 40 m não repete o tipo. O tipo segue sorteado, menos onde a ficha diz qual é (quinto campo de `loja`).
+- Os embasamentos de condomínio têm janelas e térreo comum em vez de parede cega.
+- 25 fichas novas do Street View (Buarque de Macedo, Ferreira Viana, Corrêa Dutra, Artur Bernardes, Pinheiro, Dois de Dezembro, Silveira Martins, Marquês de Abrantes). O bar da Artur Bernardes entrou só como sobrado azul, sem os personagens pintados.
