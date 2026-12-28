@@ -470,3 +470,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `vid=1` na varanda: guarda-corpo de vidro transparente (malha própria por quadra, `C.G`), com corrimão e montantes. Ligado em seis prédios vistos com vidro na foto.
 - A pintura de base cobria arcos, vitrines e pilotis de 18 fichas (arco emparedado). Agora só pinta os pilares e o que é parede.
 - 22 fichas novas: Barão de Icaraí, Honório de Barros, Marquês de Paraná, Buarque de Macedo, Artur Bernardes, Ferreira Viana.
+
+## Janelas com vida e mais fachadas (28/12, 23h)
+- As janelas dos prédios desenhados eram todas o mesmo desenho. Entraram cinco variações sorteadas pela posição (camadas 43 a 47): cortina, persiana pela metade, folha aberta com o cômodo atrás; e a janela em fita com cortinas ou persianas. O que aparece em cada janela é inventado.
+- 22 fichas novas em Laranjeiras (91 e vizinhos, Eugênio Hussek), Conde de Baependi (torres amarelas de faixas vermelhas), Almirante Tamandaré, São Salvador, Fernando Osório e Senador Vergueiro.
+- Rua Alice 452 (muro de pedra) e Cardoso Júnior 365 (muro de hera): só mato e muro na foto, sem ficha. Grafite da Almirante Tamandaré não copiado.
