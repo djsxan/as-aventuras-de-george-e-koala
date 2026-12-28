@@ -481,3 +481,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 23 fichas novas: Soares Cabral, Moura Brasil, Álvaro Chaves, Benjamin Sodré, Sebastião de Lacerda, Pereira da Silva, Engenheiro Alfredo Modrach e trechos da Rua das Laranjeiras. Uma (Moura Brasil, portões de madeira) não achou prédio.
 - Mais dez fachadas voltaram para a parede comprida que dá para a rua (limite passou de 9 para 14 m) e cinco que tinham ficado num pedaço curto depois dos recortes.
 - Muros de pedra e de hera (Ribeiro de Almeida, Alfredo Modrach) vistos e não desenhados. Murais não copiados.
+
+## Muros de pedra e de hera (28/12, nº 25)
+- `muros.js`: seis muros vistos no Street View, seguindo a calçada: arrimo de pedra com trepadeira (Ribeiro de Almeida; Alice, perto do 452), muro coberto de hera (Cardoso Júnior 365; Alice 691, com três portões), mureta chapiscada com mato (Almirante Salgado) e muro branco alto (Alfredo Modrach). Comprimento e altura são estimados pela foto. Param quando encontram prédio ou outra rua; são sólidos.
+- `hera=[y0,y1]` na ficha cobre a frente do prédio de hera (Conde de Avelar 30).
+- 18 fichas novas: Estelita Lins, Conde de Avelar, Almirante Salgado, Alegrete, Praça David Ben Gurion, Mário Portela, Cardoso Júnior, Sebastião de Lacerda, Pires de Almeida. A pintura do muro da creche da Estelita Lins não foi copiada.
+- Arbustos dos jardinzinhos de frente não atravessam mais o muro.
