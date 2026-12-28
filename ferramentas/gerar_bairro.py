@@ -384,6 +384,25 @@ for i,m_ in _pai.items():
         if q==i: novo[q][0]=novo[m_][0]
 novo[:]=[b for i,b in enumerate(novo) if i not in _foi]
 print('camadas repetidas fora',_n1,'recuadas',_n2,'prédios',len(novo))
+# depois dos recortes, a frente pode ter sobrado num pedaço curto da parede: passa para o pedaço mais comprido que olha para o mesmo lado
+_nf=0
+for b in novo:
+    if not(len(b)>7 and b[7] is not None) or len(b[2])<6: continue
+    f_=J['arq'][b[7]]
+    if f_['n'][0].isdigit() or f_['n'].startswith(('Liceu','casa','pr','condom','Museu')) or 'nx' not in f_: continue
+    q=_u(b[2]); g_=Polygon(q).buffer(0); L_=[]
+    for a_,c_ in zip(q,q[1:]+q[:1]):
+        l_=math.hypot(c_[0]-a_[0],c_[1]-a_[1])
+        if l_<2: continue
+        mx,mz=(a_[0]+c_[0])/2,(a_[1]+c_[1])/2; nx,nz=(c_[1]-a_[1])/l_,-(c_[0]-a_[0])/l_
+        if g_.contains(Point(mx+nx*.3,mz+nz*.3)): nx,nz=-nx,-nz
+        L_.append((math.hypot(mx-f_['fx'],mz-f_['fz']),l_,mx,mz,nx,nz))
+    if not L_: continue
+    at=min(L_); bons=[k for k in L_ if k[4]*f_['nx']+k[5]*f_['nz']>.9 and abs((k[2]-f_['fx'])*f_['nx']+(k[3]-f_['fz'])*f_['nz'])<7]
+    if not bons: continue
+    me=max(bons,key=lambda k:k[1])
+    if at[1]<9 and me[1]>max(8,at[1]*1.5):
+        _nf+=1; print('  frente no pedaço comprido:',f_['n'],round(at[1],1),'->',round(me[1],1)); f_['fx'],f_['fz'],f_['nx'],f_['nz']=round(me[2],1),round(me[3],1),round(me[4],4),round(me[5],4)
 _pg=[Polygon(_u(b[2])).buffer(0) for b in novo if len(b[2])>5]; _pgT=STRtree(_pg)
 _ok=lambda c:all(_pg[i].distance(Point(c[0]/10,c[1]/10))>1.9 for i in _pgT.query(Point(c[0]/10,c[1]/10).buffer(2)))
 J['carros']+=[[round(x*10),11255,0] for x in(-661,-656.4,-651.8,-647.2)]   # vagas na ilha da rodinha da General Glicério

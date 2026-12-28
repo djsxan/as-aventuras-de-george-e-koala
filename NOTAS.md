@@ -475,3 +475,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - As janelas dos prédios desenhados eram todas o mesmo desenho. Entraram cinco variações sorteadas pela posição (camadas 43 a 47): cortina, persiana pela metade, folha aberta com o cômodo atrás; e a janela em fita com cortinas ou persianas. O que aparece em cada janela é inventado.
 - 22 fichas novas em Laranjeiras (91 e vizinhos, Eugênio Hussek), Conde de Baependi (torres amarelas de faixas vermelhas), Almirante Tamandaré, São Salvador, Fernando Osório e Senador Vergueiro.
 - Rua Alice 452 (muro de pedra) e Cardoso Júnior 365 (muro de hera): só mato e muro na foto, sem ficha. Grafite da Almirante Tamandaré não copiado.
+
+## Laranjeiras em volta do Fluminense (28/12, nº 24)
+- A partir daqui a versão do dia leva número, e não hora (as horas tinham passado do relógio).
+- 23 fichas novas: Soares Cabral, Moura Brasil, Álvaro Chaves, Benjamin Sodré, Sebastião de Lacerda, Pereira da Silva, Engenheiro Alfredo Modrach e trechos da Rua das Laranjeiras. Uma (Moura Brasil, portões de madeira) não achou prédio.
+- Mais dez fachadas voltaram para a parede comprida que dá para a rua (limite passou de 9 para 14 m) e cinco que tinham ficado num pedaço curto depois dos recortes.
+- Muros de pedra e de hera (Ribeiro de Almeida, Alfredo Modrach) vistos e não desenhados. Murais não copiados.
