@@ -534,3 +534,5 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 9 muros novos (o da Cardoso Júnior 705 em duas cores). Pichações e o cartaz da Laranjeiras não foram copiados.
 - General Glicério: a torre branca atrás das árvores ficou com 12 andares por estimativa (o mapa dizia 2; a foto corta o topo).
 - Cristóvão Barcelos −22.9413,−43.1911: segue sem foto.
+- Teste das missões: uma parada em 1 de 80 trajetos (perto de x=190, na Laranjeiras), não repetiu em 63 tentativas. O teste agora guarda a posição completa quando alguém para.
+- Triângulos por quadro nos três pontos de medida: 1,61 / 2,79 / 2,87 milhões (eram 1,18 / 2,27 / 2,32 no nº 25). Próxima versão: aliviar.
