@@ -628,3 +628,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Entrada pela Rua do Russel, entre o prédio 344 e o palacete rosa (conferido no Street View). Limite do mapa aberto até lá (`base_50.json` guarda árvores e carros da cidade de antes).
 - Estimado: comprimento e inclinação da rampa, a forma e as cores das cabines, as estações por dentro e o tempo da viagem.
 - Fachadas: Rua do Russel (10) e Barão de Guaratiba (14).
+
+## 29/12 · nº 52: vovó no bondinho
+- Missão `bondinho` (18ª): em `bonde.js`, `bvUpd` leva a vovó em 4 fases (rua, plataforma, cabine, caminho até a igreja pela escada dos fundos). Ela só anda com um jogador a menos de 7 unidades. Teto da cabine e das estações subiu 1,2 para caber gente.
+- Corrigido um degrau falso de 3,7 no portão dos fundos do Outeiro (`outH`, v >= -0,9).
+- leva70: 23 fachadas (Barão de Guaratiba, Orlando Rangel, Constantino Coelho, Ladeira da Glória). Janelas j=2, 3 e 5 são folhas de "prédio de longe": não usar em casas (trocadas nas levas 68 e 69).
