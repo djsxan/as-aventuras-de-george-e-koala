@@ -610,3 +610,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - leva65: 38 fichas nas ladeiras e a escola de janelões arredondados do Catete.
 - 10 muros novos em `muros.js` (hera, pedra e chapisco) e o muro pintado da escola na Barão de Guaratiba (`patch_99_guaratiba.py`, com os desenhos próprios do `muroPint`, sem copiar grafites).
 - Nas vistas do `vv.py` a altura da câmera é relativa ao chão.
+
+## Ladeiras abertas ao passeio e o Outeiro da Glória (29/12, nº 48)
+- Descoberta: Pedro Américo, Mendes Campos, alto da Bento Lisboa, Ladeira da Glória e pedaços da Barão de Guaratiba e da Tavares Bastos estavam fora de `J.limite` (só dava para ver de longe). `POLY` em `gerar.py` foi ampliado; sempre conferir o limite antes de enfeitar rua nova.
+- `outeiro.js` + `patch_99b_outeiro.py`: igreja do Outeiro (nave e sacristia octogonais, torre, adro de lajes deitado no terreno, mureta). Os dois prédios do mapa foram retirados em `arq_dados.py` (`fora`). Árvores do adro retiradas em `gerar.py`. Entrou na viagem rápida.
+- leva66: 34 fichas nas ladeiras e na Bento Lisboa.
+- `/tmp/real/js_run.py` roda um .js dentro do jogo; o teste de descida (`desc.js`) desce cada ladeira de skate.
