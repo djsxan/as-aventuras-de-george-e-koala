@@ -587,3 +587,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Gago Coutinho, Catete e Bento Lisboa (29/12, nº 42)
 - arq.js: `["arco",1,"cor"]` no térreo põe uma porta colorida em arco (sem cor continua o vão recuado).
 - leva58: 30 fichas (Gago Coutinho 4, Machado de Assis 2, Martins Ribeiro 2, Senador Vergueiro 2, Esteves Júnior 2, Barão do Flamengo 4, Paissandu 2, Dois de Dezembro 4, Bento Lisboa 5, Catete 3). Lojas com nomes genéricos.
+
+## Catete, Corrêa Dutra e Ferreira Viana (29/12, nº 43)
+- leva59: fichas do Catete, Corrêa Dutra, Ferreira Viana, Buarque de Macedo e Artur Bernardes. O portão de ferro entre os sobrados do Catete entrou no lugar da casinha amarela inventada. `frente=(x,z)` resolve frente calculada para a rua errada.
