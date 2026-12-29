@@ -577,3 +577,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Muros pintados e mais 25 fachadas (29/12, nº 40)
 - `muro_pintado.js` + `patch_93_mural.py`: `muroPint(a, b, alt, k0, grade)` faz um muro com quadros desenhados por mim (sol, pipas, flores, koala, pato, árvore, peixes, casinhas). Nada copiado dos murais e grafites de verdade. Usado no muro da escola da Muniz Barreto e na esquina com a Marquês de Olinda.
 - leva56: 25 fichas (Muniz Barreto 1, Coelho Neto 2, Esteves Júnior 3, Jornalista Orlando Dantas 3, Marquês de Pinedo 3, Marechal Bento Manuel 1, Oswaldo Cruz 5, Cruz Lima 3, São Salvador 4).
+- Guia: `flowMur` faz a rota desviar de muretas no bairro todo, e `flowPath` segue exatamente a conta do mapa de distâncias (antes podia mandar para uma casinha vizinha errada e travar perto do Liceu). O robô de teste agora só corta caminho quando a linha está livre.
