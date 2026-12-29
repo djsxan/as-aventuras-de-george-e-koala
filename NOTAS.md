@@ -546,3 +546,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 19 fichas novas: Mundo Novo (12) e Cardoso Júnior (7), com o armazém azul da esquina sem letreiro.
 - 7 muros novos: Mundo Novo 434, 482, 825, 1125, 1352 (paredão com balaustrada) e 1377; Cardoso Júnior 400. O da Mundo Novo 980 não coube.
 - Conserto: os balaústres eram escondidos pela distância até o primeiro muro; agora cada muro tem o seu grupo.
+
+## Escada de ferro, enfeites da casa verde e resto da Mundo Novo (28/12, nº 35)
+- Muros: opção `esc` (escada de ferro com patamar e porta no alto), usada na Mundo Novo 825. É só visual e sólida: não dá para subir.
+- Janelas: opção `orn` (frisos brancos em leque entre as janelas), usada na casa verde da Cardoso Júnior.
+- 11 fichas novas: Mundo Novo (9) e Marechal Espiridião Rosa (2). 4 muros: Espiridião Rosa 25 e 40, Mundo Novo 944 e 1380. Os da Mundo Novo 894, 901 e 1400 não couberam (casa colada na calçada no mapa).
+- Rua Jaguá: sem Street View.
