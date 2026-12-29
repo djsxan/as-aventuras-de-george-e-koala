@@ -616,3 +616,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `outeiro.js` + `patch_99b_outeiro.py`: igreja do Outeiro (nave e sacristia octogonais, torre, adro de lajes deitado no terreno, mureta). Os dois prédios do mapa foram retirados em `arq_dados.py` (`fora`). Árvores do adro retiradas em `gerar.py`. Entrou na viagem rápida.
 - leva66: 34 fichas nas ladeiras e na Bento Lisboa.
 - `/tmp/real/js_run.py` roda um .js dentro do jogo; o teste de descida (`desc.js`) desce cada ladeira de skate.
+- Ao ampliar `POLY`: (1) árvores e carros da área antiga vêm de `osm/base_47.json`, senão o sorteio muda a cidade toda; (2) o canto novo do limite precisa cair num múltiplo inteiro do antigo (x,5), senão a grade do guia das missões desalinha e trava em passagem estreita.
