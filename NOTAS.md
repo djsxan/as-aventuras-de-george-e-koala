@@ -557,3 +557,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `assuncao.js` + `patch_89_assuncao.py`: parquinho entre a Rua Assunção e o caminho de dentro, visto na foto de 2026: areia, alambrado, escorrega azul e balanços amarelos (mexem). Gangorra, posição dos bancos e crianças são escolha minha. As aberturas da cerca ficam do lado de dentro.
 - 20 fichas novas: Mundo Novo (1), Almirante Benjamin Sodré (2), Leite Leal (6), Soares Cabral (2), Sebastião de Lacerda (5), Assunção (2), Marquês de Olinda (2).
 - 3 muros: Mundo Novo 148, 602 e 1130.
+
+## Escorrega de verdade e área de passeio maior (29/12, nº 37)
+- CORREÇÃO: na nº 36 a pracinha da Assunção ficou FORA do limite de passeio (`limite`): dava para ver, não para entrar. `gerar.py` agora soma um pedaço ao POLY (Assunção, Bambina, Marquês de Olinda até z≈1370). WIDE cortado na borda do relevo. Antes de construir um lugar novo, conferir com `L.contains`.
+- `escorrega()` / `updateEscorregas()` / `slideEsc()` em assuncao.js: a pé, andando para a escadinha, o bichinho sobe e desce sentado. Três: Assunção, General Glicério/Salvador (salvador.js) e Parque Guinle (guinle.js; a prancha de lá estava inclinada ao contrário, corrigido).
+- Pracinha pela foto de 2026: manilha de concreto, quadrinha pintada, lixeira laranja, parede creme comprida, árvores. Posições estimadas.
+- 21 fichas: Assunção (8), Bambina (7), Marquês de Olinda (6) (leva53).
