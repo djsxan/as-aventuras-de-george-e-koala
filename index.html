@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 46</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 47</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -3533,7 +3533,7 @@ function buildLandmarks(D, SP, lakes) {
   buildBoticario(spot);
   for (const [k, n, s] of [['guanabara', 'Palácio Guanabara', 'cúpulas, escadaria e palmeiras'], ['catete', 'Museu da República', 'no Palácio do Catete'], ['laranjeirasPal', 'Palácio Laranjeiras', 'no alto do Parque Guinle']]) { const [x, z] = L[k]; for (let r = 14; r < 60; r += 3) { let ok = false; for (const a of [0, 0.5, -0.5, 1.1, -1.1]) { const px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r; if (!cityBlocked(px, pz) && !cityBlocked(px - 3, pz) && !cityBlocked(px + 3, pz) && roadD(px, pz) > 1) { placaLugar(px, pz, n, s, '#6b5a3c'); ok = true; break; } } if (ok) break; } spot(x, z, 40, n, k === 'catete' ? 'Catete' : 'Laranjeiras'); }
   // Pereirão, no alto da Pereira da Silva: casas de tijolinho subindo o morro, caixas d'água, pipas e o Morrinho
-  buildGlicerio(J); buildFluminense(J, portalCity); buildTel(portalCity); buildJardimPinheiro(); buildIgrejaCatete(); buildGuanabara(); buildCastelinho(); buildMuros(J); buildAssuncao(); buildMucio(); buildPortaoCatete(); muroPint([381.7, 1081.3], [354.5, 1123], 3.6, 0, 0x2f56a8); muroPint([287.8, 1209.2], [293.5, 1183.8], 3.4, 3); muroPint([274.8, 1206.7], [287.6, 1209.6], 3.4, 7); buildMuseu(spot, lakes); { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
+  buildGlicerio(J); buildFluminense(J, portalCity); buildTel(portalCity); buildJardimPinheiro(); buildIgrejaCatete(); muroPint([1248.6, -1249.5], [1240.4, -1284], 3.2, 2); buildGuanabara(); buildCastelinho(); buildMuros(J); buildAssuncao(); buildMucio(); buildPortaoCatete(); muroPint([381.7, 1081.3], [354.5, 1123], 3.6, 0, 0x2f56a8); muroPint([287.8, 1209.2], [293.5, 1183.8], 3.4, 3); muroPint([274.8, 1206.7], [287.6, 1209.6], 3.4, 7); buildMuseu(spot, lakes); { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
   // Aterro e praia
   spot(900, 98, 40, 'Rua Paissandu', 'a rua das palmeiras-imperiais'); spot(1372, -520, 30, 'Castelinho do Flamengo', 'a casa da torre pontuda');
   // Instituto dos Surdos: mureta de pedra com gradil de ferro na rua, portão aberto entre pilares de granito e jardim na frente
@@ -4248,6 +4248,16 @@ const MUROS = [
   { x: -861, z: 329, h: 135, a: -15, b: 13, alt: 4.4, t: 'chapisco', hera: 1, topo: 0 }, // Almirante Salgado, 186
   { x: -824, z: 323, h: 52, a: -15, b: 8, alt: 2.4, t: 'pedra', hera: 0, topo: 1, vao: [[1.5, 1.7, '2f7a6a']] }, // Almirante Salgado, 253
   { x: -575, z: 266, h: 5, a: 1, b: 14, alt: 3.4, t: 'verde', hera: 0.5, topo: 0 }, // Mário Portela, 89
+  { x: 1458, z: -1455, h: 333, a: -16, b: 14, alt: 3, t: 'pedra', hera: 1, topo: 1 }, // Ladeira da Glória, 135
+  { x: 1172, z: -1354, h: 357, a: -16, b: 16, alt: 3.4, t: 'chapisco', hera: 0, topo: 1 }, // Barão de Guaratiba, 30
+  { x: 1226, z: -1314, h: 55, a: -14, b: 16, alt: 4.8, t: 'pedra', hera: 0.35, topo: 1 }, // Barão de Guaratiba, 43
+  { x: 1399, z: -1338, h: 180, a: -14, b: 14, alt: 3.4, t: 'pedra', hera: 0, topo: 1, vao: [[-7, 7, 'a8adb0'], [1.6, 1.7, '6a4a30']] }, // Barão de Guaratiba, 228
+  { x: 1353, z: -1277, h: 81, a: -14, b: 14, alt: 5.8, t: 'pedra', hera: 1, topo: 1 }, // Barão de Guaratiba, 142
+  { x: 1353, z: -1203, h: 254, a: 5, b: 13, alt: 2.8, t: 'creme', hera: 0, topo: 1 }, // Barão de Guaratiba, 109
+  { x: 694, z: -1094, h: 109, a: -10, b: 16, alt: 3.2, t: 'chapisco', hera: 0.15, topo: 1 }, // Tavares Bastos, 95
+  { x: 736, z: -1066, h: 248, a: 5, b: 16, alt: 3.4, t: 'chapisco', hera: 0, topo: 1, vao: [[7, 1.6, '26262a'], [12.6, 4, 'e4e4e0']] }, // Tavares Bastos, 79
+  { x: 645, z: -1018, h: 234, a: -16, b: 16, alt: 5.6, t: 'chapisco', hera: 1, topo: 1, vao: [[-10.5, 3.4, '2f7a48']] }, // Tavares Bastos, 116
+  { x: 1435, z: -1395, h: 5, a: -16, b: 14, alt: 2.8, t: 'chapisco', hera: 0.45, topo: 1 }, // Goitacazes, 112
   { x: -872, z: 348, h: 310, a: -2, b: 14, alt: 2.8, t: 'chapisco', hera: 0.25, topo: 1 }, // Almirante Salgado, 195
   { x: -332, z: -334, h: 155, a: -2, b: 14, alt: 4.6, t: 'branco', hera: 0, topo: 1 } // Engenheiro Alfredo Modrach, 227
 ];

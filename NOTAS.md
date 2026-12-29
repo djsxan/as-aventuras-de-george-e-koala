@@ -605,3 +605,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Catete alto, Pedro Américo e a igreja de pedra (29/12, nº 46)
 - `igreja_catete.js` + `patch_98_igreja.py`: igreja da Rua do Catete, ao lado do colégio (rosácea, galeria, três portas, muro com portão verde aberto do lado esquerdo). Nome oficial não confirmado: no jogo é "Igreja de pedra do Catete". O corpo de trás é o prédio do mapa rebaixado (`altx=84`) mais a nave.
 - leva64: 44 fichas (Catete, Pedro Américo, Andrade Pertence, Carlos de Sá, Silveira Martins).
+
+## Barão de Guaratiba, Ladeira da Glória e Tavares Bastos (29/12, nº 47)
+- leva65: 38 fichas nas ladeiras e a escola de janelões arredondados do Catete.
+- 10 muros novos em `muros.js` (hera, pedra e chapisco) e o muro pintado da escola na Barão de Guaratiba (`patch_99_guaratiba.py`, com os desenhos próprios do `muroPint`, sem copiar grafites).
+- Nas vistas do `vv.py` a altura da câmera é relativa ao chão.
