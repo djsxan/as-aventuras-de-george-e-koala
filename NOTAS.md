@@ -590,3 +590,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## Catete, Corrêa Dutra e Ferreira Viana (29/12, nº 43)
 - leva59: fichas do Catete, Corrêa Dutra, Ferreira Viana, Buarque de Macedo e Artur Bernardes. O portão de ferro entre os sobrados do Catete entrou no lugar da casinha amarela inventada. `frente=(x,z)` resolve frente calculada para a rua errada.
+- `portao.js` + `patch_95_portao.py`: o portão com toldinho do Catete, posto na frente da ficha lisa.
