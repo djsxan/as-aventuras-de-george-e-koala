@@ -583,3 +583,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `mucio.js` + `patch_94_mucio.py`: pracinha entre a Praça Múcio Leão e a Pires de Almeida, pela foto panorâmica de 2020: dois balanços, duas gangorras em cavalete vermelho, escorrega verde-água, coreto azul, canteiro de tijolo com a árvore grande, bancos e alambrado verdes. Tudo de brincar. Distâncias entre os brinquedos estimadas.
 - leva57: 19 fichas (praça 2, Mário Portela 9, Alice 8). Atenção: em arq_dados `AL` = Sebastião de Lacerda; Rua Alice é `RA`.
 - 8 muros na Alice, Almirante Salgado e Mário Portela.
+
+## Gago Coutinho, Catete e Bento Lisboa (29/12, nº 42)
+- arq.js: `["arco",1,"cor"]` no térreo põe uma porta colorida em arco (sem cor continua o vão recuado).
+- leva58: 30 fichas (Gago Coutinho 4, Machado de Assis 2, Martins Ribeiro 2, Senador Vergueiro 2, Esteves Júnior 2, Barão do Flamengo 4, Paissandu 2, Dois de Dezembro 4, Bento Lisboa 5, Catete 3). Lojas com nomes genéricos.
