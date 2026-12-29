@@ -591,3 +591,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Catete, Corrêa Dutra e Ferreira Viana (29/12, nº 43)
 - leva59: fichas do Catete, Corrêa Dutra, Ferreira Viana, Buarque de Macedo e Artur Bernardes. O portão de ferro entre os sobrados do Catete entrou no lugar da casinha amarela inventada. `frente=(x,z)` resolve frente calculada para a rua errada.
 - `portao.js` + `patch_95_portao.py`: o portão com toldinho do Catete, posto na frente da ficha lisa.
+
+## Museu das Comunicações, o antigo Oi Futuro (29/12, nº 44)
+- `tel_dentro.js` + `patch_96_tel.py`: Rua Dois de Dezembro, 63. Fachada verde de 1918 na ficha (`altx` = altura em decímetros); por dentro (TLX=9000) entrada com claraboia, gabinete de telefones, estação telefônica, telefone gigante (12 teclas no chão, visor, luzinhas) e espelho de pixels. Entrada pelo círculo na passagem lateral. A planta interna é inventada a partir de descrições; nada de logotipo nem do mural da passagem.
+- Missão nova `alo` (17 no total): atender seis telefones. Dentro do museu, `telUpd` conclui a missão na hora.
+- Cúpula do palacete da Artur Bernardes dentro de `buildTel`.
+- leva60/61: museu + 19 fichas (Buarque de Macedo 14, Dois de Dezembro 5).
