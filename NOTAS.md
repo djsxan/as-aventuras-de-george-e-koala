@@ -622,3 +622,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `outeiro.js`: `outH` soma ao terreno a altura do adro (T=41,2) e das três escadas (`OUT.E`); o terreno de baixo não muda. Muro caiado com pilastras, nicho, portões abertos, bancos; saída dos fundos para a Ladeira da Glória. Desenho simplificado das fotos: a largura e a inclinação das escadas são estimadas.
 - 3 muros novos na Ladeira da Glória. leva67: 32 fichas (Ladeira da Glória, Mendes Campos, começo da Rua do Catete, Pedro Américo).
 - `/tmp/real/sobe.js` anda pelas três escadas.
+
+## 29/12 · nº 51: o bondinho do Outeiro da Glória anda
+- `bonde.js` + `patch_99c_bonde.py`: plano inclinado com duas cabines (azul e amarela) que se revezam. Quem fica 1,4 s dentro da cabine parada viaja 9 s até a outra estação, com os amigos que estiverem perto. `FUN` tem as medidas, `funH` o chão das plataformas, `funCava` abre o barranco para a rampa, `funBarra` segura quem chega na beira com a cabine longe.
+- Entrada pela Rua do Russel, entre o prédio 344 e o palacete rosa (conferido no Street View). Limite do mapa aberto até lá (`base_50.json` guarda árvores e carros da cidade de antes).
+- Estimado: comprimento e inclinação da rampa, a forma e as cores das cabines, as estações por dentro e o tempo da viagem.
+- Fachadas: Rua do Russel (10) e Barão de Guaratiba (14).

@@ -14,7 +14,7 @@ import os; os.makedirs(OUT,exist_ok=True)
 u=lambda p:(p[0]*K,p[1]*K)
 POLYm=[(-1700,740),(-1640,560),(-1480,330),(-1400,140),(-1330,60),(-1040,0),(-960,-160),(-860,-420),(-800,-600),(-560,-640),(-330,-540),(-60,-560),(240,-640),(430,-560),(640,-780),(760,-1010),(960,-1150),(1300,-1260),(1700,-1330),(1840,-1330),(1720,-950),(1590,-520),(1590,60),(1790,130),(1900,330),(1840,640),(1560,940),(1180,1100),(900,980),(620,1030),(420,1080),(230,930),(60,1000),(-150,1030),(-350,1110),(-640,1180),(-820,1010),(-930,830),(-1100,840),(-1300,910),(-1500,850)]
 POLY=Polygon([u(p) for p in POLYm]).union(Polygon([(-125,1060),(-125,1300),(-70,1352),(150,1372),(300,1330),(430,1265),(430,1100)])); assert POLY.geom_type=='Polygon';  # 29/12: pracinha da Assunção, Bambina e Marquês de Olinda entram na área de passeio
-POLY=POLY.union(Polygon([(440,-600),(420,-740),(436,-890),(490,-985),(535,-1080),(640,-1092),(700,-1125),(770,-1200),(830,-1300),(930,-1400),(1000,-1500),(1030,-1689.5),(1335,-1689.5),(1348,-1570),(1400,-1482),(1500,-1492),(1540,-1400),(1104,-1100),(900,-850),(760,-600),(560,-560)])); POLY=Polygon(POLY.exterior);  # 29/12 nº 48: Catete alto, Pedro Américo, Barão de Guaratiba, Ladeira da Glória e Tavares Bastos entram na área de passeio
+POLY=POLY.union(Polygon([(440,-600),(420,-740),(436,-890),(490,-985),(535,-1080),(640,-1092),(700,-1125),(770,-1200),(830,-1300),(930,-1400),(1000,-1500),(1030,-1689.5),(1425,-1689.5),(1440,-1590),(1520,-1510),(1560,-1470),(1540,-1400),(1104,-1100),(900,-850),(760,-600),(560,-560)])); POLY=Polygon(POLY.exterior);  # 29/12 nº 48: Catete alto, Pedro Américo, Barão de Guaratiba, Ladeira da Glória e Tavares Bastos entram na área de passeio
 WIDE=POLY.buffer(170).intersection(box(-2355,-1715,2355,1512)); pP=prep(POLY); pW=prep(WIDE)
 X0,Z0,X1,Z1=-2360,-1720,2360,1520      # área com relevo
 # ---------- ruas ----------
@@ -305,7 +305,7 @@ J={'v':2,'k':K,'fonte':'Ruas © colaboradores do OpenStreetMap (ODbL); prédios,
  'tunel':[e([u(p) for p in h['p']][:1]+[u(p) for p in h['p']][-1:]) for h in H if h['tun']=='yes' and h['t'] in('primary','trunk','motorway','secondary') and pW.intersects(LineString([u(p) for p in h['p']]))],
  'praca':{n:e(max([Polygon([u(p) for p in a['p']]) for a in A if a['n']==n and 'park' in a['k']],key=lambda g:g.area).exterior.coords[:-1]) for n in('Praça São Salvador','Largo do Machado','Praça do Choro')},
  'igreja':e([u(p) for b in B if b['n'].startswith('Igreja Matriz') for p in b['p'][:-1]])}
-print('lotes baixados',nlt,'de',len(LOTE)); import arq_dados; arq_dados.aplicar(J,e); J['predios']=[b_ for b_ in J['predios'] if not(1262<b_[2][0]/10<1288 and -1651<b_[2][1]/10<-1607)]  # a igreja do Outeiro vem pronta de outeiro.js
+print('lotes baixados',nlt,'de',len(LOTE)); import arq_dados; arq_dados.aplicar(J,e); J['predios']=[b_ for b_ in J['predios'] if not(1262<b_[2][0]/10<1288 and -1651<b_[2][1]/10<-1607) and not(1344<b_[2][0]/10<1364 and -1618<b_[2][1]/10<-1604 and b_[3]==48)]  # a igreja do Outeiro vem pronta de outeiro.js
 # ---- vilas, becos e escadinhas do mapa que o contorno da prefeitura tapava: abre a passagem nos prédios baixos (nos altos, só quando raspa a quina) ----
 def _u(d):
     x=z=0; o=[]
@@ -435,13 +435,14 @@ J["arv"]=[a for a in J["arv"] if not(1257<a[0]/2<1306 and -1662<a[1]/2<-1602)] #
 m_=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_asf(a[0]/2,a[1]/2,-.1) or any(_pas[i][0].distance(Point(a[0]/2,a[1]/2))<.9 for i in _pt.query(Point(a[0]/2,a[1]/2))))]
 print('carros dentro de prédio',n_-len(J['carros']),'; árvores no asfalto ou no meio da passagem',m_-len(J['arv']))
 # árvores e carros: na cidade de antes ficam exatamente onde estavam (o sorteio não pode mudar quando a área cresce); o sorteio novo vale só no pedaço novo
-_b=json.load(open(AQUI+'dados/base_47.json')); _x=_z=0; _lp=[]
+_b=json.load(open(AQUI+'dados/base_50.json')); _x=_z=0; _lp=[]
 for _i in range(0,len(_b['limite']),2): _x+=_b['limite'][_i]; _z+=_b['limite'][_i+1]; _lp.append((_x/10,_z/10))
 _L0=Polygon(_lp).buffer(0); _E=prep(POLY.difference(_L0.buffer(3))); _N0=prep(POLY.buffer(170).difference(_L0.buffer(170)))
 for _k,_d in(('arv',2),('carros',10)):
     _q=lambda a:Point(a[0]/_d,a[1]/_d)
     J[_k]=[a for a in _b[_k] if not _E.contains(_q(a))]+[a for a in J[_k] if _E.contains(_q(a)) or _N0.contains(_q(a)) and not _E.contains(_q(a)) and _q(a).y<-600]; print(_k,len(J[_k]))
 J['carros']=[a for a in J['carros'] if math.hypot(a[0]/10-1289,a[1]/10+1590)>8]  # pé da escada dos fundos do Outeiro
+J['arv']=[a for a in J['arv'] if not(1300<a[0]/2<1368 and abs((a[0]/2-1314.6)*.4062+(a[1]/2+1593.9)*.9138)<7)]  # faixa do bondinho
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
 green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morphologyEx(green,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)); osmg=np.zeros_like(green)
