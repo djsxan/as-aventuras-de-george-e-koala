@@ -617,3 +617,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - leva66: 34 fichas nas ladeiras e na Bento Lisboa.
 - `/tmp/real/js_run.py` roda um .js dentro do jogo; o teste de descida (`desc.js`) desce cada ladeira de skate.
 - Ao ampliar `POLY`: (1) árvores e carros da área antiga vêm de `osm/base_47.json`, senão o sorteio muda a cidade toda; (2) o canto novo do limite precisa cair num múltiplo inteiro do antigo (x,5), senão a grade do guia das missões desalinha e trava em passagem estreita.
+
+## Adro plano, muro e escadarias do Outeiro (29/12, nº 50)
+- `outeiro.js`: `outH` soma ao terreno a altura do adro (T=41,2) e das três escadas (`OUT.E`); o terreno de baixo não muda. Muro caiado com pilastras, nicho, portões abertos, bancos; saída dos fundos para a Ladeira da Glória. Desenho simplificado das fotos: a largura e a inclinação das escadas são estimadas.
+- 3 muros novos na Ladeira da Glória. leva67: 32 fichas (Ladeira da Glória, Mendes Campos, começo da Rua do Catete, Pedro Américo).
+- `/tmp/real/sobe.js` anda pelas três escadas.

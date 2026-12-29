@@ -430,6 +430,7 @@ J['imperiais']=_im; print('palmeiras-imperiais da Paissandu',len(_im))
 n_=len(J['carros']); J['carros']=[c for c in J['carros'] if _ok(c)]
 def _asf(x,z,f): return any(cb[k].distance(Point(x,z))<=0 and cb[k].exterior.distance(Point(x,z))>f for k in CT.query(Point(x,z)))
 J['arv']=[a for a in J['arv'] if not(1106<a[0]/2<1123 and -1249<a[1]/2<-1229)] # na frente da igreja do Catete
+J["arv"]=[a for a in J["arv"] if not((1282<a[0]/2<1293 and -1606<a[1]/2<-1587) or (1241<a[0]/2<1266 and -1664<a[1]/2<-1650) or (1296<a[0]/2<1306 and -1660<a[1]/2<-1645))]
 J["arv"]=[a for a in J["arv"] if not(1257<a[0]/2<1306 and -1662<a[1]/2<-1602)] # adro do Outeiro da Glória
 m_=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_asf(a[0]/2,a[1]/2,-.1) or any(_pas[i][0].distance(Point(a[0]/2,a[1]/2))<.9 for i in _pt.query(Point(a[0]/2,a[1]/2))))]
 print('carros dentro de prédio',n_-len(J['carros']),'; árvores no asfalto ou no meio da passagem',m_-len(J['arv']))
@@ -440,6 +441,7 @@ _L0=Polygon(_lp).buffer(0); _E=prep(POLY.difference(_L0.buffer(3))); _N0=prep(PO
 for _k,_d in(('arv',2),('carros',10)):
     _q=lambda a:Point(a[0]/_d,a[1]/_d)
     J[_k]=[a for a in _b[_k] if not _E.contains(_q(a))]+[a for a in J[_k] if _E.contains(_q(a)) or _N0.contains(_q(a)) and not _E.contains(_q(a)) and _q(a).y<-600]; print(_k,len(J[_k]))
+J['carros']=[a for a in J['carros'] if math.hypot(a[0]/10-1289,a[1]/10+1590)>8]  # pé da escada dos fundos do Outeiro
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
 green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morphologyEx(green,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)); osmg=np.zeros_like(green)
