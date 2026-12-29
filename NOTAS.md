@@ -578,3 +578,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `muro_pintado.js` + `patch_93_mural.py`: `muroPint(a, b, alt, k0, grade)` faz um muro com quadros desenhados por mim (sol, pipas, flores, koala, pato, árvore, peixes, casinhas). Nada copiado dos murais e grafites de verdade. Usado no muro da escola da Muniz Barreto e na esquina com a Marquês de Olinda.
 - leva56: 25 fichas (Muniz Barreto 1, Coelho Neto 2, Esteves Júnior 3, Jornalista Orlando Dantas 3, Marquês de Pinedo 3, Marechal Bento Manuel 1, Oswaldo Cruz 5, Cruz Lima 3, São Salvador 4).
 - Guia: `flowMur` faz a rota desviar de muretas no bairro todo, e `flowPath` segue exatamente a conta do mapa de distâncias (antes podia mandar para uma casinha vizinha errada e travar perto do Liceu). O robô de teste agora só corta caminho quando a linha está livre.
+
+## Praça Múcio Leão e a parte alta de Laranjeiras (29/12, nº 41)
+- `mucio.js` + `patch_94_mucio.py`: pracinha entre a Praça Múcio Leão e a Pires de Almeida, pela foto panorâmica de 2020: dois balanços, duas gangorras em cavalete vermelho, escorrega verde-água, coreto azul, canteiro de tijolo com a árvore grande, bancos e alambrado verdes. Tudo de brincar. Distâncias entre os brinquedos estimadas.
+- leva57: 19 fichas (praça 2, Mário Portela 9, Alice 8). Atenção: em arq_dados `AL` = Sebastião de Lacerda; Rua Alice é `RA`.
+- 8 muros na Alice, Almirante Salgado e Mário Portela.
