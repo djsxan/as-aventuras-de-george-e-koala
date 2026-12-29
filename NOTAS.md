@@ -536,3 +536,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Cristóvão Barcelos −22.9413,−43.1911: segue sem foto.
 - Teste das missões: uma parada em 1 de 80 trajetos (perto de x=190, na Laranjeiras), não repetiu em 63 tentativas. O teste agora guarda a posição completa quando alguém para.
 - Triângulos por quadro nos três pontos de medida: 1,61 / 2,79 / 2,87 milhões (eram 1,18 / 2,27 / 2,32 no nº 25). Próxima versão: aliviar.
+
+## Mais leve, e Cardoso Júnior (28/12, nº 33)
+- Moitas dos muros: 1.368 bolas da cidade toda eram desenhadas em todo quadro (duas vezes, por causa da sombra). Agora vão por quarteirão, com três faixas de distância. Portões, pilaretes e balaustrada só aparecem perto.
+- Fachadas: `separa()` põe os triângulos finos (altura < 0,5 e < 0,25 u) no fim da lista; quarteirão a mais de 430 u desenha sem os mais finos, a mais de 650 u sem os dois grupos (`nivel`, `setDrawRange` em cityView). Comparado lado a lado em duas vistas do alto: não se nota.
+- 14 fichas novas: Cardoso Júnior (12) e Conde de Avelar (2). 6 muros novos: Cardoso Júnior 182, 369 e 406; Conde de Avelar 29 e 56; Mundo Novo 1255. O muro da Cardoso Júnior 196 não coube.
