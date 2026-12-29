@@ -601,3 +601,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## Praia do Flamengo, Corrêa Dutra, Pinheiro e Largo do Machado (29/12, nº 45)
 - leva62 (28 fichas): Praia do Flamengo, Ferreira Viana, Corrêa Dutra, Almirante Tamandaré, Rua do Pinheiro. leva63 (27): Laranjeiras no Largo, Marquesa de Santos, Gago Coutinho, Bento Lisboa, Andrade Pertence.
 - `jardim_pinheiro.js` + `patch_97_jardim.py`: garagem de ripas com hera na Rua do Pinheiro (posição do muro tirada da distância à rua na foto; desenho das ripas genérico).
+
+## Catete alto, Pedro Américo e a igreja de pedra (29/12, nº 46)
+- `igreja_catete.js` + `patch_98_igreja.py`: igreja da Rua do Catete, ao lado do colégio (rosácea, galeria, três portas, muro com portão verde aberto do lado esquerdo). Nome oficial não confirmado: no jogo é "Igreja de pedra do Catete". O corpo de trás é o prédio do mapa rebaixado (`altx=84`) mais a nave.
+- leva64: 44 fichas (Catete, Pedro Américo, Andrade Pertence, Carlos de Sá, Silveira Martins).

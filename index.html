@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 45</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 46</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -3533,7 +3533,7 @@ function buildLandmarks(D, SP, lakes) {
   buildBoticario(spot);
   for (const [k, n, s] of [['guanabara', 'Palácio Guanabara', 'cúpulas, escadaria e palmeiras'], ['catete', 'Museu da República', 'no Palácio do Catete'], ['laranjeirasPal', 'Palácio Laranjeiras', 'no alto do Parque Guinle']]) { const [x, z] = L[k]; for (let r = 14; r < 60; r += 3) { let ok = false; for (const a of [0, 0.5, -0.5, 1.1, -1.1]) { const px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r; if (!cityBlocked(px, pz) && !cityBlocked(px - 3, pz) && !cityBlocked(px + 3, pz) && roadD(px, pz) > 1) { placaLugar(px, pz, n, s, '#6b5a3c'); ok = true; break; } } if (ok) break; } spot(x, z, 40, n, k === 'catete' ? 'Catete' : 'Laranjeiras'); }
   // Pereirão, no alto da Pereira da Silva: casas de tijolinho subindo o morro, caixas d'água, pipas e o Morrinho
-  buildGlicerio(J); buildFluminense(J, portalCity); buildTel(portalCity); buildJardimPinheiro(); buildGuanabara(); buildCastelinho(); buildMuros(J); buildAssuncao(); buildMucio(); buildPortaoCatete(); muroPint([381.7, 1081.3], [354.5, 1123], 3.6, 0, 0x2f56a8); muroPint([287.8, 1209.2], [293.5, 1183.8], 3.4, 3); muroPint([274.8, 1206.7], [287.6, 1209.6], 3.4, 7); buildMuseu(spot, lakes); { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
+  buildGlicerio(J); buildFluminense(J, portalCity); buildTel(portalCity); buildJardimPinheiro(); buildIgrejaCatete(); buildGuanabara(); buildCastelinho(); buildMuros(J); buildAssuncao(); buildMucio(); buildPortaoCatete(); muroPint([381.7, 1081.3], [354.5, 1123], 3.6, 0, 0x2f56a8); muroPint([287.8, 1209.2], [293.5, 1183.8], 3.4, 3); muroPint([274.8, 1206.7], [287.6, 1209.6], 3.4, 7); buildMuseu(spot, lakes); { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
   // Aterro e praia
   spot(900, 98, 40, 'Rua Paissandu', 'a rua das palmeiras-imperiais'); spot(1372, -520, 30, 'Castelinho do Flamengo', 'a casa da torre pontuda');
   // Instituto dos Surdos: mureta de pedra com gradil de ferro na rua, portão aberto entre pilares de granito e jardim na frente
@@ -4543,6 +4543,30 @@ function buildJardimPinheiro() {
   for (let k = 0; k < 26; k++) { const x = -L / 2 + 2 + r() * (L - 4), s = 0.7 + r() * 0.9; ps.push([sph(s, 8), V[k % 3], x, H + s * 0.6, -1 - r() * 4, 0, 0, 0, 1, 0.75, 1]); }
   for (const x of [-31, -15, 2, 17, 32]) ps.push([rbox(4.4, 0.4, 1, 0.08, 1), 0xb8b4aa, x, 0.2, 1.2], ...[-1.4, 0, 1.4].map(d => [sph(0.62, 8), V[(x + d) & 1 ? 0 : 1], x + d, 0.7, 1.2, 0, 0, 0, 1, 0.8, 0.8]));
   nearCull(mesh(fuse(ps), VC(), 0, 0, 0, g), 420, mx, mz, L / 2); occRect(mx - nx * (D / 2 - 0.3), mz - nz * (D / 2 - 0.3), L, D + 1, g.rotation.y, 1); }
+
+// ---------- igreja de pedra do Catete: fachada de três corpos, rosácea, galeria de colunas e portão verde na calçada ----------
+function buildIgrejaCatete() {
+  const nx = -0.995, nz = 0.0995, x = 1122.6, z = -1238, y = Math.min(cityH(1121, -1229), cityH(1121, -1247)), g = grp(x, y, z, cityG), ps = [], P = Math.PI, S = 0x9a8c74, SE = 0x84765e, C = 0xe2dac6, E = 0x2b2622, MD = 0x4a2f22, TE = 0xb0603e; g.rotation.y = Math.atan2(nx, nz);
+  const sh = (p, d, cor, zz) => { const s = new THREE.Shape(); p.forEach(([a, b], i) => i ? s.lineTo(a, b) : s.moveTo(a, b)); ps.push([new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), cor, 0, 0, zz]); };
+  sh([[-10.1, -1.5], [-10.1, 9.4], [-5.4, 12.4], [-5.4, 16.4], [0, 21], [5.4, 16.4], [5.4, 12.4], [10.1, 9.4], [10.1, -1.5]], 1, S, 0);
+  sh([[-5.2, 8], [-5.2, 16.1], [0, 20.4], [5.2, 16.1], [5.2, 8]], 32, 0xd8d2c4, -32.2);
+  const incl = (x0, y0, x1, y1, zz, w, h, d, cor) => { const l = Math.hypot(x1 - x0, y1 - y0); ps.push([bx(l + 0.3, h, d), cor, (x0 + x1) / 2, (y0 + y1) / 2 + h / 2, zz, 0, 0, Math.atan2(y1 - y0, x1 - x0)]); };
+  incl(-5.8, 16.1, 0, 21, 0.6, 0, 0.5, 1.7, SE); incl(0, 21, 5.8, 16.1, 0.6, 0, 0.5, 1.7, SE); incl(-10.5, 9.2, -5.4, 12.4, 0.6, 0, 0.45, 1.6, SE); incl(5.4, 12.4, 10.5, 9.2, 0.6, 0, 0.45, 1.6, SE);
+  incl(-5.9, 15.6, 0, 20.4, -16.3, 0, 0.3, 32, TE); incl(0, 20.4, 5.9, 15.6, -16.3, 0, 0.3, 32, TE);
+  for (const s of [-1, 1]) { ps.push([bx(0.9, 17.6, 0.5), SE, s * 5.1, 7.3, 1.15], [bx(0.8, 10.6, 0.4), SE, s * 9.7, 3.9, 1.1]); for (let k = 0; k < 5; k++) ps.push([bx(0.28, 0.9, 0.34), SE, s * (0.7 + k * 0.95), 19.3 - k * 0.81, 1.1]); for (let k = 0; k < 4; k++) ps.push([bx(0.28, 0.7, 0.3), SE, s * (6.2 + k * 1), 10.9 - k * 0.63, 1.1]); }
+  const rosa = (cx, cy0, r, n) => { ps.push([new THREE.TorusGeometry(r, r * 0.16, 8, 36), C, cx, cy0, 1.08], [new THREE.CircleGeometry(r * 0.98, 30), C, cx, cy0, 1.06], [new THREE.TorusGeometry(r * 0.8, r * 0.05, 6, 30), S, cx, cy0, 1.1]); for (let k = 0; k < n; k++) { const a = k / n * 2 * P; ps.push([cy(r * 0.13, r * 0.05, r * 0.5, 8), E, cx - Math.sin(a) * r * 0.44, cy0 + Math.cos(a) * r * 0.44, 1.09, 0, 0, a, 1, 1, 0.25]); } ps.push([cy(r * 0.12, r * 0.12, 0.08, 12), E, cx, cy0, 1.1, P / 2]); };
+  rosa(0, 15.2, 2.1, 12); rosa(-7.6, 8.2, 1.15, 8); rosa(7.6, 8.2, 1.15, 8);
+  ps.push([bx(9.6, 0.4, 1), SE, 0, 9.6, 1.2], [bx(9.4, 2.4, 0.06), 0x4a4034, 0, 11, 1.03], [bx(9.6, 0.4, 0.9), SE, 0, 12.4, 1.2]); for (let k = 0; k < 9; k++) ps.push([cy(0.15, 0.17, 2.1, 9), C, -4.2 + k * 1.05, 10.9, 1.35], [bx(0.44, 0.24, 0.44), C, -4.2 + k * 1.05, 12.05, 1.35], [bx(0.44, 0.2, 0.44), C, -4.2 + k * 1.05, 9.9, 1.35]);
+  const porta = (cx, w, h, anel) => { for (let k = 0; k < anel; k++) { const r = w / 2 + 0.2 + k * 0.42, zz = 1.05 + k * 0.1; ps.push([new THREE.TorusGeometry(r, 0.21, 7, 24, P), k % 2 ? S : SE, cx, h, zz], ...[-1, 1].map(s => [cy(0.2, 0.2, h, 9), k % 2 ? C : SE, cx + s * r, h / 2, zz])); } ps.push([bx(w, h, 0.1), MD, cx, h / 2, 1.04], [new THREE.CircleGeometry(w / 2, 20, 0, P), MD, cx, h, 1.085], [bx(0.1, h + w / 2 - 0.1, 0.06), E, cx, (h + w / 2) / 2, 1.1], ...[-1, 1].flatMap(s => [0.25, 0.6].map(q => [bx(w * 0.32, h * 0.26, 0.05), 0x5f4030, cx + s * w / 4, h * q + 0.2, 1.1]))); };
+  porta(0, 2.7, 4.6, 4); porta(-7.6, 1.9, 4, 2); porta(7.6, 1.9, 4, 2);
+  ps.push([bx(5.8, 0.24, 2.6), 0xb8b0a0, 0, 0.1, 2.1], [bx(5, 0.24, 1.8), 0xc4bcac, 0, 0.32, 1.8], [bx(0.28, 2.4, 0.28), SE, 0, 22.6, 0.5], [bx(1.5, 0.28, 0.28), SE, 0, 23, 0.5]);
+  // muro baixo, pilares e portões verdes
+  const MZ = 7.6, pil = [-10.4, -6.2, -2.4, 2.4, 6.2, 10.4], VD = 0x2f8a52; for (const q of pil) ps.push([bx(1, 3.4, 1), 0xa8a8a6, q, 1.2, MZ], [bx(1.16, 0.2, 1.16), 0xbcbcba, q, 2.96, MZ], [bx(0.3, 1.1, 0.04), 0xd8b04a, q, 1.9, MZ + 0.52]);
+  const grade = (a, b, y0, zz = MZ, ry = 0) => { const l = b - a, m = (a + b) / 2, n = Math.round(l / 0.34); const q = (u, v, w, h) => ps.push([bx(w, h, 0.07), VD, ry ? a + u * Math.cos(ry) : m - l / 2 + u, v, ry ? zz - u * Math.sin(ry) : zz, 0, ry]); q(l / 2, y0 + 0.1, l, 0.1); q(l / 2, 2.6, l, 0.1); for (let k = 1; k < n; k++) q(k * l / n, (y0 + 2.6) / 2, 0.05, 2.5 - y0); };
+  for (const [a, b] of [[-5.7, -2.9], [-1.9, 1.9], [2.9, 5.7]]) { ps.push([bx(b - a, 1.5, 0.5), 0xa8a8a6, (a + b) / 2, 0.45, MZ]); grade(a, b, 1.3); } grade(6.7, 9.9, 0.1); grade(-9.9, -6.7, 0.1, MZ, 1.35);
+  nearCull(mesh(fuse(ps), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }), 0, 0, 0, g), 520, x, z, 18);
+  const w = (u, v) => [x + nx * v + nz * u * 1, z + nz * v - nx * u]; { const [a, b] = w(2, MZ); occRect(a, b, 17, 1.5, g.rotation.y, 1); } { const [a, b] = w(-10.4, MZ); occRect(a, b, 1.1, 1.1, g.rotation.y, 1); } { const [a, b] = w(0, 0.6); occRect(a, b, 20.4, 1.2, g.rotation.y, 1); }
+  CSPOTS.push({ x: x - 8, z, r: 22, name: 'Igreja de pedra do Catete', sub: 'a da rosácea grande' }); }
 
 function buildPereirao(cx, cz, D) { // casas medidas pela prefeitura e caminhos do mapa aberto; escadas, lajes, mirante e Morrinho montados aqui
   const J = D.j, rr = seeded(1234), P = [0xf3d36b, 0xf29e8e, 0x9fd1e8, 0xa8dba8, 0xf6f1e7, 0xe9a46a, 0xc7b3e6, 0xf7c6d9, 0x7fd1c2], TIJ = 0xc46a43, [mx, mz] = J.lugares.morrinho;

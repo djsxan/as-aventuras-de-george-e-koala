@@ -428,6 +428,7 @@ for l in (_pl.geoms if hasattr(_pl,'geoms') else [_pl]):
 J['imperiais']=_im; print('palmeiras-imperiais da Paissandu',len(_im))
 n_=len(J['carros']); J['carros']=[c for c in J['carros'] if _ok(c)]
 def _asf(x,z,f): return any(cb[k].distance(Point(x,z))<=0 and cb[k].exterior.distance(Point(x,z))>f for k in CT.query(Point(x,z)))
+J['arv']=[a for a in J['arv'] if not(1106<a[0]/2<1123 and -1249<a[1]/2<-1229)] # na frente da igreja do Catete
 m_=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_asf(a[0]/2,a[1]/2,-.1) or any(_pas[i][0].distance(Point(a[0]/2,a[1]/2))<.9 for i in _pt.query(Point(a[0]/2,a[1]/2))))]
 print('carros dentro de prédio',n_-len(J['carros']),'; árvores no asfalto ou no meio da passagem',m_-len(J['arv']))
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
