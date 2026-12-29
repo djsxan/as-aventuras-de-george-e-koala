@@ -563,3 +563,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `escorrega()` / `updateEscorregas()` / `slideEsc()` em assuncao.js: a pé, andando para a escadinha, o bichinho sobe e desce sentado. Três: Assunção, General Glicério/Salvador (salvador.js) e Parque Guinle (guinle.js; a prancha de lá estava inclinada ao contrário, corrigido).
 - Pracinha pela foto de 2026: manilha de concreto, quadrinha pintada, lixeira laranja, parede creme comprida, árvores. Posições estimadas.
 - 21 fichas: Assunção (8), Bambina (7), Marquês de Olinda (6) (leva53).
+- `patch_90_caminho.py`: o guia das missões agora tem andares (chão e cada viaduto). Antes, quem estava em cima do Viaduto Noronha recebia seta para atravessar a mureta e ficava dando voltas (era o "PAROU em 190" da nº 32). Conferido com 4 destinos saindo de cima da pista.
