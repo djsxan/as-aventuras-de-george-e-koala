@@ -573,3 +573,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `patch_92_gangorras.py`: `gangorra(par,x,y,z,ry,L,cor,corA)` cria a tábua que se mexe e registra em `CITY_tmp.gangs`. Quatro: Guinle, São Salvador, parquinho da Alice, Assunção. A pé, chegando na ponta, senta; um amigo senta na outra; se for o outro jogador, o amigo cede. Direcional empurra mais forte; pulo desce.
 - Balanço do Guinle virou de verdade (escala 0,88). Capim não nasce mais na areia do Guinle e da São Salvador.
 - 14 fichas (leva55): 13 na Marquês de Olinda e o canto da Muniz Barreto. As bases dos condomínios estão com altura estimada.
+
+## Muros pintados e mais 25 fachadas (29/12, nº 40)
+- `muro_pintado.js` + `patch_93_mural.py`: `muroPint(a, b, alt, k0, grade)` faz um muro com quadros desenhados por mim (sol, pipas, flores, koala, pato, árvore, peixes, casinhas). Nada copiado dos murais e grafites de verdade. Usado no muro da escola da Muniz Barreto e na esquina com a Marquês de Olinda.
+- leva56: 25 fichas (Muniz Barreto 1, Coelho Neto 2, Esteves Júnior 3, Jornalista Orlando Dantas 3, Marquês de Pinedo 3, Marechal Bento Manuel 1, Oswaldo Cruz 5, Cruz Lima 3, São Salvador 4).
