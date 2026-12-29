@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 37</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 38</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -1389,7 +1389,7 @@ function moveAndCollide(p, dt) {
 function updateChar(c, inp, dt) { VIA.y = MODE === 'city' && VIA.on && !MUS.on ? c.pos.y : null; updateChar1(c, inp, dt); VIA.y = null; }
 function updateChar1(c, inp, dt) {
   c.suckCd = Math.max(0, (c.suckCd || 0) - dt);
-  if (c.suck || c.rag || c.splash || c.slide || c.hop) { charSpecial(c, dt); return; }
+  c.inpS = inp; if (c.suck || c.rag || c.splash || c.slide || c.hop) { charSpecial(c, dt); return; }
   const kit = c.kit, mate = partnerOf(c), human = !!c.controller; skatePre(c, inp, dt);
   c.powerCd -= dt; c.flapT -= dt;
   if (inp.skate) { c.skating = !c.skating; c.board.visible = c.skating; if (human) { SFX.skate(); hint(c, c.skating ? ({ skate: 'Skate! Segure e solte o pulo; no ar, o poder faz manobra', patins: 'Patins! Segure e solte o pulo; no ar, o poder faz manobra', barriga: 'Deslizando de barriga, igual pinguim de verdade!' })[c.ride] : 'A pé', 1.6); } }
@@ -2090,7 +2090,7 @@ function charSpecial(c, dt) { // aspirado, rolando molenga, caindo na água ou e
       burst('star', V(c.pos.x, c.pos.y + 1, c.pos.z), 8, 1, 0.8, 0.3, 1); }
     return;
   }
-  if (c.slide && c.slide.E) { slideEsc(c, dt); return; }
+  if (c.slide && c.slide.E) { slideEsc(c, dt); return; } if (c.slide && c.slide.W) { slideBalanco(c, dt, c.inpS); return; }
   if (c.slide) {
     const s = c.slide; s.t += dt; const u = Math.min(1, s.t / 1.15); c.pos.set(LV.slideX, 7.3 - 6.75 * u, -194 - 14 * u); c.yaw = Math.PI; c.vel.set(0, 0, 0);
     root.position.copy(c.pos); root.rotation.y = c.yaw; bd.rotation.set(-0.5, 0, 0); bd.position.set(0, 0, 0); kit.arms.forEach(a => a.rotation.set(0, 0, a.userData.s * 2.6)); kit.legs.forEach(l => l.rotation.set(-1.2, 0, 0));
@@ -4238,6 +4238,8 @@ const MUROS = [
   { x: 84, z: 1104, h: 190, a: 4, b: 18, alt: 3.6, t: 'pedra', hera: 0.6, topo: 1 }, // Mundo Novo, 148
   { x: -186, z: 1136, h: 195, a: -15, b: 15, alt: 2.3, t: 'pedra', hera: 0.3, topo: 1 }, // Mundo Novo, 602
   { x: 63, z: 1028, h: 196, a: -14, b: 5, alt: 3.6, t: 'branco', hera: 0, topo: 0, vao: [[-4.5, 2.2, '3a3d42'], [-1.5, 2.2, '3a3d42']] }, // Mundo Novo, 1130
+  { x: 276, z: 1280, h: 103, a: -26, b: 26, alt: 3, t: 'pedra', hera: 0.25, topo: 0 }, // Muniz Barreto, muro do clube
+  { x: 305, z: 1185, h: 299, a: -9, b: 14, alt: 3, t: 'salmao', hera: 0, topo: 0, vao: [[-7, 4, '6a3230']] }, // Muniz Barreto, muro colorido
   { x: -872, z: 348, h: 310, a: -2, b: 14, alt: 2.8, t: 'chapisco', hera: 0.25, topo: 1 }, // Almirante Salgado, 195
   { x: -332, z: -334, h: 155, a: -2, b: 14, alt: 4.6, t: 'branco', hera: 0, topo: 1 } // Engenheiro Alfredo Modrach, 227
 ];
@@ -4297,7 +4299,14 @@ function buildMuros(J) {
 function naAssuncao(x, z, m = 0) { const X = x, Z = z - 1227, u = -0.652 * X + 0.758 * Z, v = -0.758 * X - 0.652 * Z; return v > 7 - m && v < 14 + m && ((u > -17 - m && u < 21 + m) || (u > -38 - m && u < -22 + m)); }
 // ---------- Escorregas de verdade: chegando a pé na escadinha, o bichinho sobe e desce sentado ----------
 function escorrega(pe, topo, H, ini, fim, chao) { const y = (p) => cityH(p[0], p[1]), h = y(topo); (CITY_tmp.escs = CITY_tmp.escs || []).push({ x: pe[0], z: pe[1], P: [V(pe[0], y(pe), pe[1]), V(topo[0], h + H, topo[1]), V(ini[0], h + H, ini[1]), V(fim[0], h + 0.35, fim[1]), V(chao[0], y(chao) + 0.1, chao[1])], T: [0.95, 0.35, 0.85, 0.2] }); }
-function updateEscorregas() { for (const E of CITY_tmp.escs || []) for (const pl of players) { const c = pl.char; if (c.slide || c.skating || c.sitting || !c.onGround || c.hugT > 0 || c.danceT > 0 || !freeChar(c) || (c.escCd || 0) > performance.now() || Math.hypot(c.pos.x - E.x, c.pos.z - E.z) > 1.15 || Math.abs(c.pos.y - E.P[0].y) > 1.2) continue; const dx = E.P[1].x - E.x, dz = E.P[1].z - E.z, sp = Math.hypot(c.vel.x, c.vel.z); if (sp < 0.8 || (c.vel.x * dx + c.vel.z * dz) / (sp * Math.hypot(dx, dz)) < 0.35) continue; c.slide = { E, k: 0, t: 0, from: c.pos.clone() }; c.sitting = false; SFX.jump(); } }
+function updateBalancos() { for (const w of CITY_tmp.swings || []) { const ja = w.userData.quem; if (ja && !(ja.slide && ja.slide.auto)) continue; const p = w.userData.pos || (w.userData.pos = w.parent.localToWorld(V(w.position.x, w.position.y - 3.4, 0))); for (const pl of players) { const c = pl.char; if (c.slide || c.skating || c.sitting || !c.onGround || c.hugT > 0 || c.danceT > 0 || !freeChar(c) || (c.escCd || 0) > performance.now() || Math.hypot(c.pos.x - p.x, c.pos.z - p.z) > 1.1 || Math.abs(c.pos.y - p.y) > 2.4 || Math.hypot(c.vel.x, c.vel.z) < 0.8) continue; const e = w.parent.matrixWorld.elements, l = Math.hypot(e[8], e[10]), nx = e[8] / l, nz = e[10] / l, f = c.vel.x * nx + c.vel.z * nz >= 0 ? 1 : -1; if (ja) balancoSai(ja, 1); w.userData.quem = c; c.slide = { W: w, f, nx, nz, a: w.rotation.x, v: 0, t: 0 }; { const w2 = CITY_tmp.swings.find(o => o !== w && o.parent === w.parent && !o.userData.quem), am = w2 && chars.filter(o => !o.controller && !o.skating && freeChar(o) && Math.hypot(o.pos.x - c.pos.x, o.pos.z - c.pos.z) < 14)[0]; if (am) { am.sitting = false; am.danceT = 0; w2.userData.quem = am; am.slide = { W: w2, f, nx, nz, a: w2.rotation.x, v: 0, t: 0, auto: c }; } } SFX.jump(); hint(c, `Balanço! O direcional dá embalo, ${pl.label.jump || 'o pulo'} desce.`, 3); break; } } }
+function slideBalanco(c, dt, inp) { const s = c.slide, w = s.W, kit = c.kit, bd = kit.body; s.t += dt; const E = 0.5 * s.v * s.v + 4.2 * (1 - Math.cos(s.a)), emb = !s.auto && inp && Math.hypot(inp.x, inp.z) > 0.3, alvo = 4.2 * (1 - Math.cos(emb ? 1.05 : 0.5));
+  s.v += (-4.2 * Math.sin(s.a) + (E < alvo ? (Math.sign(s.v) || s.f) * (emb ? 1.3 : 0.7) : -s.v * 0.35)) * dt; s.a = clamp(s.a + s.v * dt, -1.15, 1.15); w.rotation.x = s.a; w.updateWorldMatrix(true, false); const p = w.localToWorld(V(0, -3.3, 0)), q = w.localToWorld(V(0, 0, 0)); c.pos.copy(p); c.vel.set(0, 0, 0); c.onGround = true; c.jumps = 0; c.yaw = Math.atan2(s.nx * s.f, s.nz * s.f);
+  kit.root.position.copy(p); kit.root.rotation.y = c.yaw; const inc = -s.a * s.f; bd.position.set(0, -kit.sitDrop, 0); bd.rotation.set(inc, 0, 0); kit.head.rotation.set(0, 0, 0); const vai = clamp(-s.v * s.f * 0.5, -0.6, 0.6); kit.legs.forEach(l => l.rotation.set(-1.1 - vai * 0.7, 0, 0)); kit.arms.forEach(a => a.rotation.set(-0.3, 0, a.userData.s * 2.5));
+  if (Math.abs(s.a) > 0.8 && Math.random() < dt * 10) spawn('star', V(p.x + rnd(0.8), p.y + 0.5, p.z + rnd(0.8)), V(0, 1, 0), 0.5, 0.22);
+  if (s.auto ? !(s.auto.slide && s.auto.slide.W) || s.auto.controller === null || c.controller : !c.controller || s.t > 0.35 && inp && inp.jump) balancoSai(c, s.auto ? 0.6 : 1); }
+function balancoSai(c, m) { const s = c.slide, w = s.W, p = w.localToWorld(V(0, -3.3, 0)), q = w.localToWorld(V(0, 0, 0)), k = (3.4 + Math.min(3, Math.abs(s.v) * 1.6)) * m; let g = s.f; for (const h of [s.f, -s.f]) if (!cityBlockedR(q.x + s.nx * h * 2.4, q.z + s.nz * h * 2.4)) { g = h; break; } w.userData.quem = null; c.slide = null; c.escCd = performance.now() + 1500; c.pos.set(q.x + s.nx * g * 1.2, Math.max(p.y, cityH(q.x, q.z)) + 0.3, q.z + s.nz * g * 1.2); c.vel.set(s.nx * g * k, 6 * m, s.nz * g * k); c.onGround = false; c.jumps = 1; c.kit.body.rotation.set(0, 0, 0); if (c.controller) { SFX.trick(); burst('star', c.pos, 6, 1.4, 0.8, 0.3, 1.2); } }
+function updateEscorregas() { updateBalancos(); for (const E of CITY_tmp.escs || []) for (const pl of players) { const c = pl.char; if (c.slide || c.skating || c.sitting || !c.onGround || c.hugT > 0 || c.danceT > 0 || !freeChar(c) || (c.escCd || 0) > performance.now() || Math.hypot(c.pos.x - E.x, c.pos.z - E.z) > 1.15 || Math.abs(c.pos.y - E.P[0].y) > 1.2) continue; const dx = E.P[1].x - E.x, dz = E.P[1].z - E.z, sp = Math.hypot(c.vel.x, c.vel.z); if (sp < 0.8 || (c.vel.x * dx + c.vel.z * dz) / (sp * Math.hypot(dx, dz)) < 0.35) continue; c.slide = { E, k: 0, t: 0, from: c.pos.clone() }; c.sitting = false; SFX.jump(); } }
 function slideEsc(c, dt) { const s = c.slide, E = s.E, P = E.P, kit = c.kit, bd = kit.body, t = performance.now() / 1000; s.t += dt; if (s.t > E.T[s.k]) { s.t -= E.T[s.k]; s.k++; if (s.k === 2) { hint(c, 'Uhuuu!', 1); SFX.trick(); } }
   const dz = P[4].z - P[2].z, dx = P[4].x - P[2].x, L = Math.hypot(dx, dz) || 1; if (s.k > 3) { c.slide = null; c.escCd = performance.now() + 700; c.pos.copy(P[4]); c.vel.set(dx / L * 3, 2.5, dz / L * 3); c.onGround = false; c.jumps = 1; bd.rotation.set(0, 0, 0); burst('star', c.pos, 6, 1.4, 0.8, 0.3, 1.2); return; }
   const u = s.t / E.T[s.k], a = s.k ? P[s.k] : s.from, sob = s.k === 0, sent = s.k > 0; c.pos.lerpVectors(a, P[s.k + 1], s.k === 2 ? u * (0.55 + 0.45 * u) : u); c.vel.set(0, 0, 0); c.yaw = Math.atan2(dx, dz); c.onGround = true; c.jumps = 0;
@@ -5131,7 +5140,7 @@ function updateCity(dt) {
   const t = performance.now() / 1000; CT.value = t;
   if (CITY_tmp.seaTex) { CITY_tmp.seaTex.offset.set(t * 0.006, t * 0.004); CITY_tmp.lakeTex.offset.set(t * 0.012, -t * 0.03); }
   if (CITY_tmp.flag) CITY_tmp.flag.rotation.y = Math.sin(t * 2) * 0.25; for (const k of CITY_tmp.kites || []) { k.g.position.y = k.y + Math.sin(t * 0.9 + k.ph) * 1.6; k.g.rotation.z = Math.sin(t * 1.3 + k.ph) * 0.35; } if (CITY_tmp.heart) CITY_tmp.heart.position.y = 8.2 + Math.sin(t * 2) * 0.2;
-  updateEscorregas(); (CITY_tmp.swings || []).forEach((s, i) => { s.rotation.x = Math.sin(t * 1.7 + i * 1.4) * 0.35; });
+  updateEscorregas(); for (const w of CITY_tmp.swings || []) if (w.userData.quem && (!w.userData.quem.slide || w.userData.quem.slide.W !== w)) w.userData.quem = null; (CITY_tmp.swings || []).forEach((s, i) => { if (!s.userData.quem) s.rotation.x = Math.sin(t * 1.7 + i * 1.4) * 0.35; });
   for (const k of CITY_tmp.ducks || []) { k.a += dt * 0.16; const a = k.a, x = k.x + Math.cos(a) * k.r, z = k.z + Math.sin(a) * k.r * 1.5; k.g.position.x = x; k.g.position.z = z; k.g.rotation.y = Math.atan2(-Math.sin(a) * k.r, Math.cos(a) * k.r * 1.5); }
   for (const j of CITY_tmp.jets || []) if (players.some(pl => Math.hypot(pl.char.pos.x - j.x, pl.char.pos.z - j.z) < 60) && Math.random() < dt * 40) spawn('drop', V(j.x, j.y, j.z), V(rnd(2.4), 3.6, rnd(2.4)), 1.1, 0.16, 9);
   for (const H of CITY_tmp.people || []) { if (!H.g.visible) continue; H.t += dt; H.arms.forEach((a, i) => { a.rotation.z = a.userData.s * 0.1 + Math.sin(H.t * 1.2 + i) * 0.03; }); H.head.rotation.y = Math.sin(H.t * 0.5) * 0.35; H.k.position.y = Math.abs(Math.sin(H.t * (H.mood === 'happy' ? 3.2 : 0))) * 0.08; if (H.mood === 'happy' && Math.random() < dt * 0.35) spawn('note', V(H.g.position.x, H.g.position.y + 5.4, H.g.position.z), V(rnd(0.6), 1.2, 0), 1.5, 0.45); }
@@ -5147,6 +5156,7 @@ function cityHint(pl) {
   if (MUS.on) return musHint(pl);
   const c = pl.char;
   for (const P of CITY_PORTALS) if (Math.hypot(c.pos.x - P.x, c.pos.z - P.z) < 7) return `${P.label}. ${players.length === 1 ? 'Fique no círculo brilhante.' : P.sub}`;
+  if (c.slide && c.slide.W) return `Balançando! ${pl.label.jump || 'O pulo'} desce.`; for (const w of CITY_tmp.swings || []) { const p = w.userData.pos; if (p && !c.slide && Math.hypot(c.pos.x - p.x, c.pos.z - p.z) < 3) return c.skating ? 'Um balanço! Guarde o skate para brincar.' : 'Um balanço! Chegue no assento para sentar.'; }
   for (const E of CITY_tmp.escs || []) if (!c.slide && Math.hypot(c.pos.x - E.x, c.pos.z - E.z) < 5) return c.skating ? 'Um escorrega! Guarde o skate para brincar.' : 'Um escorrega! Suba pela escadinha.';
   if (!c.skating) { const g = Math.hypot(terrainH(c.pos.x + 2, c.pos.z) - terrainH(c.pos.x - 2, c.pos.z), terrainH(c.pos.x, c.pos.z + 2) - terrainH(c.pos.x, c.pos.z - 2)) / 4; if (g > 0.13 && roadD(c.pos.x, c.pos.z) < 0) return `Que ladeira! Aperte ${pl.label.skate} e desça de skate.`; if (Math.abs(c.pos.x - SK.x) < 24 && Math.abs(c.pos.z - SK.z) < 52) return `Pista de skate! Aperte ${pl.label.skate} para andar.`; }
   if (c.skating && c.sk && (c.skTip = (c.skTip || 0) + 1) < 1500) { const L = pl.label, sg = L.skate === 'R' ? ['Espaço', 'Q', 'E'] : ['Enter', ',', '.']; return isTouch ? 'Segure Pular e solte. No ar: Poder = flip, segurar Poder = grab, Giro = 360.' : [`Segure ${sg[0]} e solte para pular alto.`, `No ar: toque ${L.power} para flip, segure ${L.power} para grab.`, `${sg[1]} e ${sg[2]} giram no ar e dão equilíbrio no corrimão.`][Math.floor(c.skTip / 500)]; }

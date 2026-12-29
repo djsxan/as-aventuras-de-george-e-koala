@@ -564,3 +564,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Pracinha pela foto de 2026: manilha de concreto, quadrinha pintada, lixeira laranja, parede creme comprida, árvores. Posições estimadas.
 - 21 fichas: Assunção (8), Bambina (7), Marquês de Olinda (6) (leva53).
 - `patch_90_caminho.py`: o guia das missões agora tem andares (chão e cada viaduto). Antes, quem estava em cima do Viaduto Noronha recebia seta para atravessar a mureta e ficava dando voltas (era o "PAROU em 190" da nº 32). Conferido com 4 destinos saindo de cima da pista.
+
+## Balanços de verdade, Muniz Barreto e Bambina (29/12, nº 38)
+- `patch_91_balancos.py`: a pé, chegando no assento (`CITY_tmp.swings`, dois na São Salvador e dois na Assunção), o bichinho senta. Direcional dá embalo, pulo desce. Um amigo que segue o jogador senta no balanço do lado e cede o lugar se o outro jogador quiser. O do Parque Guinle ainda é parado.
+- 13 fichas (leva54): Muniz Barreto (4), Bambina (6), Marquês de Olinda (3). Dois muros na Muniz Barreto; os grafites de lá não foram copiados.
