@@ -541,3 +541,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Moitas dos muros: 1.368 bolas da cidade toda eram desenhadas em todo quadro (duas vezes, por causa da sombra). Agora vão por quarteirão, com três faixas de distância. Portões, pilaretes e balaustrada só aparecem perto.
 - Fachadas: `separa()` põe os triângulos finos (altura < 0,5 e < 0,25 u) no fim da lista; quarteirão a mais de 430 u desenha sem os mais finos, a mais de 650 u sem os dois grupos (`nivel`, `setDrawRange` em cityView). Comparado lado a lado em duas vistas do alto: não se nota.
 - 14 fichas novas: Cardoso Júnior (12) e Conde de Avelar (2). 6 muros novos: Cardoso Júnior 182, 369 e 406; Conde de Avelar 29 e 56; Mundo Novo 1255. O muro da Cardoso Júnior 196 não coube.
+
+## Mundo Novo e fim da Cardoso Júnior (28/12, nº 34)
+- 19 fichas novas: Mundo Novo (12) e Cardoso Júnior (7), com o armazém azul da esquina sem letreiro.
+- 7 muros novos: Mundo Novo 434, 482, 825, 1125, 1352 (paredão com balaustrada) e 1377; Cardoso Júnior 400. O da Mundo Novo 980 não coube.
+- Conserto: os balaústres eram escondidos pela distância até o primeiro muro; agora cada muro tem o seu grupo.
