@@ -552,3 +552,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Janelas: opção `orn` (frisos brancos em leque entre as janelas), usada na casa verde da Cardoso Júnior.
 - 11 fichas novas: Mundo Novo (9) e Marechal Espiridião Rosa (2). 4 muros: Espiridião Rosa 25 e 40, Mundo Novo 944 e 1380. Os da Mundo Novo 894, 901 e 1400 não couberam (casa colada na calçada no mapa).
 - Rua Jaguá: sem Street View.
+
+## Pracinha da Rua Assunção e mais seis ruas (28/12, nº 36)
+- `assuncao.js` + `patch_89_assuncao.py`: parquinho entre a Rua Assunção e o caminho de dentro, visto na foto de 2026: areia, alambrado, escorrega azul e balanços amarelos (mexem). Gangorra, posição dos bancos e crianças são escolha minha. As aberturas da cerca ficam do lado de dentro.
+- 20 fichas novas: Mundo Novo (1), Almirante Benjamin Sodré (2), Leite Leal (6), Soares Cabral (2), Sebastião de Lacerda (5), Assunção (2), Marquês de Olinda (2).
+- 3 muros: Mundo Novo 148, 602 e 1130.

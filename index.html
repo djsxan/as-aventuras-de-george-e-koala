@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 28/12 · nº 35</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 28/12 · nº 36</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -3531,7 +3531,7 @@ function buildLandmarks(D, SP, lakes) {
   buildBoticario(spot);
   for (const [k, n, s] of [['guanabara', 'Palácio Guanabara', 'cúpulas, escadaria e palmeiras'], ['catete', 'Museu da República', 'no Palácio do Catete'], ['laranjeirasPal', 'Palácio Laranjeiras', 'no alto do Parque Guinle']]) { const [x, z] = L[k]; for (let r = 14; r < 60; r += 3) { let ok = false; for (const a of [0, 0.5, -0.5, 1.1, -1.1]) { const px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r; if (!cityBlocked(px, pz) && !cityBlocked(px - 3, pz) && !cityBlocked(px + 3, pz) && roadD(px, pz) > 1) { placaLugar(px, pz, n, s, '#6b5a3c'); ok = true; break; } } if (ok) break; } spot(x, z, 40, n, k === 'catete' ? 'Catete' : 'Laranjeiras'); }
   // Pereirão, no alto da Pereira da Silva: casas de tijolinho subindo o morro, caixas d'água, pipas e o Morrinho
-  buildGlicerio(J); buildFluminense(J, portalCity); buildGuanabara(); buildCastelinho(); buildMuros(J); buildMuseu(spot, lakes); { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
+  buildGlicerio(J); buildFluminense(J, portalCity); buildGuanabara(); buildCastelinho(); buildMuros(J); buildAssuncao(); buildMuseu(spot, lakes); { const [cx, cz] = L.pereirao; buildPereirao(cx, cz, D); spot(cx, cz, 72, 'Pereirão', 'no alto da Pereira da Silva'); }
   // Aterro e praia
   spot(900, 98, 40, 'Rua Paissandu', 'a rua das palmeiras-imperiais'); spot(1372, -520, 30, 'Castelinho do Flamengo', 'a casa da torre pontuda');
   // Instituto dos Surdos: mureta de pedra com gradil de ferro na rua, portão aberto entre pilares de granito e jardim na frente
@@ -4233,6 +4233,9 @@ const MUROS = [
   { x: -469, z: 1001, h: 156, a: -16, b: 0, alt: 3.6, t: 'chapisco', hera: 1, topo: 1 }, // Marechal Espiridião Rosa, 25
   { x: -199, z: 929, h: 331, a: -17, b: 2, alt: 4, t: 'pedra', hera: 0.5, topo: 1 }, // Mundo Novo, 944
   { x: -307, z: 1001, h: 355, a: -7, b: 13, alt: 2.9, t: 'chapisco', hera: 1, topo: 1, vao: [[0.5, 1.7, '6a5a48']] }, // Mundo Novo, 1380
+  { x: 84, z: 1104, h: 190, a: 4, b: 18, alt: 3.6, t: 'pedra', hera: 0.6, topo: 1 }, // Mundo Novo, 148
+  { x: -186, z: 1136, h: 195, a: -15, b: 15, alt: 2.3, t: 'pedra', hera: 0.3, topo: 1 }, // Mundo Novo, 602
+  { x: 63, z: 1028, h: 196, a: -14, b: 5, alt: 3.6, t: 'branco', hera: 0, topo: 0, vao: [[-4.5, 2.2, '3a3d42'], [-1.5, 2.2, '3a3d42']] }, // Mundo Novo, 1130
   { x: -872, z: 348, h: 310, a: -2, b: 14, alt: 2.8, t: 'chapisco', hera: 0.25, topo: 1 }, // Almirante Salgado, 195
   { x: -332, z: -334, h: 155, a: -2, b: 14, alt: 4.6, t: 'branco', hera: 0, topo: 1 } // Engenheiro Alfredo Modrach, 227
 ];
@@ -4287,6 +4290,26 @@ function buildMuros(J) {
   for (const [B2, mt] of [[B, M.cheia[0]], [BF, M.flor[0]]]) { const mat = new THREE.MeshStandardMaterial({ map: mt, roughness: 0.95 }), cel = new Map(), o = new THREE.Object3D(); B2.forEach((q, i) => { const k = Math.floor(q[0] / 50) + ',' + Math.floor(q[2] / 50); (cel.get(k) || cel.set(k, []).get(k)).push([...q, i]); });
     for (const L of cel.values()) { const cx = L.reduce((a, q) => a + q[0], 0) / L.length, cz = L.reduce((a, q) => a + q[2], 0) / L.length; for (const [g, r0, r1] of [[g2, 0, 95], [g1, 95, 300]]) { const im = new THREE.InstancedMesh(g, mat, L.length); L.forEach(([x, y, z, r, i], k) => { o.position.set(x, y, z); o.scale.setScalar(r); o.rotation.y = i * 1.7; o.updateMatrix(); im.setMatrixAt(k, o.matrix); }); im.castShadow = !r0; im.receiveShadow = true; im.computeBoundingSphere(); im.matrixAutoUpdate = false; cityG.add(im); CITY_tmp.near.push({ o: im, r: r1, r0, x: cx, z: cz, rad: 0 }); } } }
   return feitos;
+}
+
+// ---------- Pracinha da Rua Assunção: faixa de areia cercada de alambrado, escorrega azul, balanços amarelos, gangorra e bancos de concreto ----------
+function buildAssuncao() {
+  const C = [0, 1227], ct = -0.652, st = -0.758, th = Math.atan2(st, ct), at = (u, v) => [C[0] + ct * u + st * v, C[1] - st * u + ct * v], G = obj(C[0], C[1], th, 380), y0 = G.position.y, hy = (u, v) => cityH(...at(u, v)) - y0, U0 = -17, U1 = 21, V0 = 7.1, V1 = 13.2;
+  const are = canvasTex((c, w, h) => { const r = seeded(19); c.fillStyle = '#d8c49a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { c.fillStyle = ['rgba(170,140,95,.25)', 'rgba(255,246,222,.35)'][i % 2]; c.fillRect(r() * w, r() * h, 2, 2); } }, 256, 256); are.wrapS = are.wrapT = THREE.RepeatWrapping; are.anisotropy = 8;
+  { const P = [], U = [], I = [], nu = 26, nv = 5; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = U0 + (U1 - U0) * i / nu, v = V0 + (V1 - V0) * j / nv, p = at(u, v); P.push(p[0], cityH(p[0], p[1]) + 0.1, p[1]); U.push(u / 6, v / 6); if (i < nu && j < nv) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, a + 1, b + 1, a, b + 1, b); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); const m = mesh(g, new THREE.MeshStandardMaterial({ map: are, roughness: 0.95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -2 }), 0, 0, 0, cityG); m.castShadow = false; nearCull(m, 380, C[0], C[1]); }
+  const ps = [], F = 0x2f4a40, K = 0xb9b4a8;
+  // alambrado baixo: postes, dois canos e arames cruzados; aberturas nas duas pontas do lado da calçada de dentro
+  const cerca = (u0, v0, u1, v1) => { const L = Math.hypot(u1 - u0, v1 - v0), n = Math.max(1, Math.round(L / 2.4)), du = (u1 - u0) / n, dv = (v1 - v0) / n, al = Math.abs(du) > Math.abs(dv), l = L / n; for (let k = 0; k <= n; k++) { const u = u0 + du * k, v = v0 + dv * k; ps.push([cy(0.07, 0.07, 1.7, 7), F, u, hy(u, v) + 0.8, v]); } for (let k = 0; k < n; k++) { const u = u0 + du * (k + 0.5), v = v0 + dv * (k + 0.5), a = hy(u0 + du * k, v0 + dv * k), b = hy(u0 + du * (k + 1), v0 + dv * (k + 1)), h = (a + b) / 2, inc = Math.atan2(b - a, l), ry = al ? 0 : -Math.PI / 2 * Math.sign(dv); const s = al ? Math.sign(du) : 1; for (const q of [0.22, 1.6]) ps.push([bx(l + 0.04, 0.07, 0.07), F, u, h + q, v, 0, ry, inc * s]); for (let j = 0; j < 6; j++) for (const e of [-1, 1]) ps.push([bx(0.022, 1.45, 0.022), 0x8c9a94, u + (al ? (j - 2.5) * l / 6 : 0), h + 0.92, v + (al ? 0 : (j - 2.5) * l / 6), al ? 0 : e * 0.28, 0, al ? e * 0.28 : 0]); const p = at(u, v); occRect(p[0], p[1], al ? l : 0.4, al ? 0.4 : l, th, 1); } };
+  cerca(U0, V0, U1, V0); cerca(U0, V0, U0, V1); cerca(U1, V0, U1, V1); cerca(U0, V1, U0 + 3.2, V1); cerca(U0 + 6, V1, U1 - 6, V1); cerca(U1 - 3.2, V1, U1, V1);
+  // escorrega azul de fibra com escadinha
+  { const u = 13, v = 10.2, h = hy(u, v), A = 0x2f6fae, A2 = 0x255a90; ps.push([bx(1.6, 0.12, 1.3), A2, u, h + 2.35, v], ...[-0.7, 0.7].flatMap(a => [-0.55, 0.55].map(b => [cy(0.07, 0.07, 2.4, 7), 0xd9b23a, u + a, h + 1.2, v + b])), ...[-0.62, 0.62].map(b => [bx(1.6, 0.7, 0.07), A, u, h + 2.75, v + b]), ...[0, 1, 2, 3, 4].map(k => [bx(0.14, 0.08, 1.05), 0xd9b23a, u + 0.95 + (4 - k) * 0.17, h + 0.35 + k * 0.45, v]), ...[-0.55, 0.55].map(b => [bx(0.08, 2.6, 0.08), 0xd9b23a, u + 1.3, h + 1.2, v + b, 0, 0, 0.35]), [bx(4.5, 0.1, 1), A, u - 2.75, h + 1.28, v, 0, 0, 0.5], ...[-0.52, 0.52].map(b => [bx(4.5, 0.42, 0.09), A2, u - 2.75, h + 1.46, v + b, 0, 0, 0.5]), [bx(0.9, 0.1, 1), A, u - 5, h + 0.24, v]); const p = at(u + 0.3, v); occRect(p[0], p[1], 2.6, 1.5, th, 1); }
+  // gangorra vermelha
+  { const u = -11.5, v = 10.2, h = hy(u, v); ps.push([rbox(4.8, 0.2, 0.5, 0.06, 1), 0xc0483a, u, h + 0.95, v, 0, 0, 0.18], [new THREE.CylinderGeometry(0.18, 0.5, 0.9, 4), 0xd9b23a, u, h + 0.45, v], ...[-1.95, 1.95].map(q => [cy(0.05, 0.05, 0.6, 6), 0xd9b23a, u + q, h + 1.3 + q * 0.18, v])); const p = at(u, v); occCircle(p[0], p[1], 0.6, 1); }
+  // bancos de concreto do lado de dentro
+  for (const u of [-5, 3, 11]) { const v = V1 + 1.2, h = hy(u, v), p = at(u, v); ps.push([rbox(3.2, 0.16, 0.75, 0.05, 1), K, u, h + 0.85, v], ...[-1.1, 1.1].map(q => [bx(0.3, 0.85, 0.6), 0xa39e92, u + q, h + 0.42, v])); occRect(p[0], p[1], 3.2, 0.8, th, 1); }
+  { const m = mesh(fuse(ps), VC(), 0, 0, 0, G); m.geometry.computeBoundingSphere(); }
+  { const u = 2, v = 10.2, bl = grp(u, hy(u, v), v, G); mesh(fuse([...[-3, 3].flatMap(s => [[cy(0.1, 0.12, 5, 8), 0xd9b23a, s, 2.35, 0.9, -0.36], [cy(0.1, 0.12, 5, 8), 0xd9b23a, s, 2.35, -0.9, 0.36]]), [cy(0.11, 0.11, 6.4, 8), 0xe3c455, 0, 4.7, 0, 0, 0, Math.PI / 2]]), VC(), 0, 0, 0, bl); for (const s of [-1.5, 1.5]) { const w = grp(s, 4.7, 0, bl); put('cadeirinha', () => [[cy(0.025, 0.025, 3.4, 5), 0x555a5e, -0.45, -1.7, 0], [cy(0.025, 0.025, 3.4, 5), 0x555a5e, 0.45, -1.7, 0], [rbox(1.1, 0.12, 0.55, 0.05), 0x3f7fbf, 0, -3.4, 0]], 0, 0, 0, w); (CITY_tmp.swings = CITY_tmp.swings || []).push(w); } for (const s of [-3, 3]) { const p = at(u + s, v); occRect(p[0], p[1], 0.4, 2.2, th, 1); } }
+  for (const [u, v, r] of [[8.5, 11.6, 2], [-8, 11.8, -1], [-2.6, 11.4, 1]]) gente(...at(u, v), r, { h: 3.5 }); gente(...at(3, V1 + 2.6), th + Math.PI, {});
 }
 
 function buildPereirao(cx, cz, D) { // casas medidas pela prefeitura e caminhos do mapa aberto; escadas, lajes, mirante e Morrinho montados aqui
