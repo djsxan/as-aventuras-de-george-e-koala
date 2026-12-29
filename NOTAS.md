@@ -597,3 +597,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Missão nova `alo` (17 no total): atender seis telefones. Dentro do museu, `telUpd` conclui a missão na hora.
 - Cúpula do palacete da Artur Bernardes dentro de `buildTel`.
 - leva60/61: museu + 19 fichas (Buarque de Macedo 14, Dois de Dezembro 5).
+
+## Praia do Flamengo, Corrêa Dutra, Pinheiro e Largo do Machado (29/12, nº 45)
+- leva62 (28 fichas): Praia do Flamengo, Ferreira Viana, Corrêa Dutra, Almirante Tamandaré, Rua do Pinheiro. leva63 (27): Laranjeiras no Largo, Marquesa de Santos, Gago Coutinho, Bento Lisboa, Andrade Pertence.
+- `jardim_pinheiro.js` + `patch_97_jardim.py`: garagem de ripas com hera na Rua do Pinheiro (posição do muro tirada da distância à rua na foto; desenho das ripas genérico).
