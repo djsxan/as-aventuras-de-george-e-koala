@@ -651,3 +651,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Missão `regata` (19ª): 6 bandeirinhas no gramado do tanque; no fim `TQ.reg` dispara a corrida dos seis barcos.
 - `buildPontaSul`: pavilhão de concreto com arcos e abóbadas (o prédio do mapa saiu em `gerar.py`), Monumento a Estácio de Sá com muretas e bandeiras, parquinho da Praça Cuauhtémoc (`parquinho()`, mesma função do Parque das Crianças).
 - Árvores dentro d'água: filtro por distância do mar em `gerar.py` e por altura (< 1,7) no jogo.
+- Seguindo a seta de uma missão, passar perto de outra não a começa mais na hora: precisa ficar 2,4 s ao lado.
