@@ -658,3 +658,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## 30/12 · nº 58: Avenida Oswaldo Cruz e ponta da Rui Barbosa
 - leva74: 32 fachadas, com os dois casarões amarelos da ponta. Ficaram de fora os prédios do lado da Praça Nicarágua virados para dentro (1145..1190, 975..1075), sem foto boa.
+
+## nº 59 (30/12)
+- Praia de Botafogo (Praça Nicarágua → Marquês de Olinda) e prédios atrás da Praça Nicarágua: 30 fichas (leva75), a partir de 14 panoramas.
+- `casarao.js`: varanda de colunas, terraço com balaustrada e torreão no casarão amarelo da Rui Barbosa; sacada no vizinho. Colunas colidem; a árvore que caía dentro da varanda saiu (gerar.py).
+- Altura de telhado no mundo: FLOOR + (altura−3)·1,42 (não altura·1,15).
+- Simplificado: auditório branco vira caixa baixa; torres sem escadarias de entrada; número exato de colunas estimado pela foto.

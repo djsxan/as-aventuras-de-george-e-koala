@@ -473,6 +473,7 @@ for a in J['arv']:
 print('aterro: árvores tiradas dos campos',_n-len(J['arv']),'coqueiros',_nc)
 for x0_,z0_,x1_,z1_,w_ in((1572,-934,1572,-884,24),(1821,-1096,1829,-1082,40),(1793,-812,1796,-804,22),(1571,-733,1575,-731,32),(1530,-652,1542,-630,36),(1528,-778,1535,-762,26),(1650,-516,1652,-510,14),(1571,-64,1566,-24,22),(1888,-1226,1892,-1216,20),(1912,-1238,1918,-1230,14),(1948,-1406,1952,-1398,14),(1724,198,1748,216,42),(1670,142,1676,146,22),(1614,490,1620,497,32)):
     J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])   # terra batida
+J['arv']=[t for t in J['arv'] if not(-2<(t[0]/2-1363)*.6875-(t[1]/2-1088.3)*.7262<69 and -1<(t[0]/2-1363)*.7262+(t[1]/2-1088.3)*.6875<6.4)]  # varanda do casarão
 assert max(r[1] for r in J['ruas'])<60,'rua ou caminho largo demais: cobre os parques de pedra'
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
