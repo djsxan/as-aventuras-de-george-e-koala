@@ -695,4 +695,11 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## nº 67 (30/12)
 - 34 fichas (leva82) e 9 muros: Cerro-Corá, Belisário Távora, Marechal Espiridião Rosa, Luiz Cantanhede, Alice (fim), Alcias Athayde, Stefan Zweig, Smith de Vasconcelos, Olinto de Oliveira.
-- Árvores a menos de 2,4 u da parede de um prédio saem (atravessavam varandas).
+- Árvores a menos de 2,4 u da parede (atravessavam varandas): 1.272 afastadas, 195 tiradas por falta de espaço.
+
+## 30/12 · nº 68 — Cardoso Júnior, Paissandu e arredores
+- 41 fachadas novas a partir do Street View (leva83): Cardoso Júnior (9), Paissandu (16), Senador Euzébio (4), São Salvador (3), Visconde do Cruzeiro (3), Esteves Júnior (2), Conde de Baependi (2), Martins Ribeiro (2).
+- 6 muros: Cardoso Júnior 412, 223, 280, 334, paredão de pedra em frente ao 120, e Conde de Avelar 15.
+- Pracinha da Cardoso Júnior (`pracinha_cj.js`, `patch_99g_pracinha.py`): escorregador, balanço, arco de trepar, bancos, 6 aparelhos de ginástica, amendoeiras. Referência: uma foto de visitante de 2020; posição exata de cada brinquedo é aproximada. Placa com bolinhas coloridas é inventada.
+- Inclinações com giro: usar Euler 'YXZ' reordenado para 'XYZ' (senão a peça tomba para o lado errado).
+- Não reproduzido: mural pintado perto do 438 (arte de terceiros). O paredão real é mais alto e tem casas em cima.
