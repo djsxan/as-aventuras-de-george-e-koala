@@ -642,3 +642,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Defeito corrigido (nº 51 a 53): a calçada larga da frente das fichas usa a distância até a rua (`g`), e fichas cuja rua não tem nome no mapa caíam numa rua a 1,6 km. Saíam "caminhos" de 1.600 de largura que cobriam de pedra os parques. Agora: ficha sem `rua` usa a rua mais próxima, `g` é limitado a 42 na calçada e `gerar.py` para se algum caminho passar de 60.
 - Praça em frente à Rua do Russel: gramado (`_RUS`), centro de pedra (`_RUP`) e 31 árvores novas.
 - leva72: 18 fachadas (Rua do Russel, começo da Praia do Flamengo, Silveira Martins, Ladeira da Glória, Ladeira de Nossa Senhora).
+
+## 30/12 · nº 55: Aterro conferido pela foto aérea
+- `aterro2.js` + `patch_99d_aterro2.py`: alambrados com vãos em volta dos 8 campos (5 cercas), traves, refletores, tabelas nas quadras de cimento, Tanque dos barquinhos (`TQ`, `updateBarcos`) e Parque das Crianças (muro do buraco redondo, pórtico, gaiola, balanço, gangorra e escorrega que funcionam). Dois lugares novos na viagem rápida.
+- `gerar.py`: tira as árvores de dentro dos campos (149), troca por coqueiros perto da areia (322), quadras do Aterro viram `cinza_basketball`, sai o campo de grama que estava na areia, e 13 manchas de terra batida (caminhos k=5 largos).

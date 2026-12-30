@@ -450,6 +450,27 @@ for _ in range(9000):   # copas fechadas da praça do Russel
     _nv.append((_x,_z)); J['arv'].append([round(_x*2),round(_z*2),_rr.choice([17,19,20,22]),_rr.choice('ffgg')])
 print('praça do Russel: árvores novas',len(_nv)-_n0,'já havia',_n0)
 J['arv']=[a for a in J['arv'] if not(1300<a[0]/2<1368 and abs((a[0]/2-1314.6)*.4062+(a[1]/2+1593.9)*.9138)<7)]  # faixa do bondinho
+# Aterro pela foto aérea (30/12): campos sem árvore dentro, quadras de cimento, terra batida, coqueiros na beira da praia
+def _und(c):
+    p=[];x=z=0
+    for i in range(0,len(c),2): x+=c[i]/10; z+=c[i+1]/10; p.append((x,z))
+    return p
+_q2=[]
+for sp_,c_ in J['quadras']:
+    p_=_und(c_); mx_=sum(p[0] for p in p_)/len(p_); mz_=sum(p[1] for p in p_)/len(p_)
+    if sp_=='soccer' and ((1780<mx_<1850 and -815<mz_<-725) or (1550<mx_<1586 and -70<mz_<-20)): continue   # na foto é areia da praia e campo de terra
+    if mx_>1620 and -900<mz_<-540 and sp_ in('soccer','basketball'): sp_='cinza_basketball'
+    _q2.append([sp_,c_])
+J['quadras']=_q2
+_pit=prep(unary_union([Polygon(_und(c_)).buffer(0) for sp_,c_ in _q2 if len(c_)>7]).buffer(2.6)); _tq=Polygon([(1748,-1034),(1802,-1020),(1797,-948),(1740,-962)]); _pc=Point(1536,-641).buffer(17)
+_n=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_pit.contains(Point(a[0]/2,a[1]/2)) or _tq.contains(Point(a[0]/2,a[1]/2)) or _pc.contains(Point(a[0]/2,a[1]/2)))]
+_ds=ndi.distance_transform_edt(1-sand)*R; _rc=_rm.Random(30); _nc=0
+for a in J['arv']:
+    x_,z_=a[0]/2,a[1]/2
+    if x_>1580 and -1300<z_<140 and _ds[min(rh-1,max(0,int((z_-Z0)/R))),min(rw-1,max(0,int((x_-X0)/R)))]<46 and _rc.random()<.72: a[2]=_rc.choice([18,20,21,23]); a[3]='c'; _nc+=1
+print('aterro: árvores tiradas dos campos',_n-len(J['arv']),'coqueiros',_nc)
+for x0_,z0_,x1_,z1_,w_ in((1572,-934,1572,-884,24),(1821,-1096,1829,-1082,40),(1793,-812,1796,-804,22),(1571,-733,1575,-731,32),(1530,-652,1542,-630,36),(1528,-778,1535,-762,26),(1650,-516,1652,-510,14),(1571,-64,1566,-24,22),(1888,-1226,1892,-1216,20),(1912,-1238,1918,-1230,14),(1948,-1406,1952,-1398,14),(1724,198,1748,216,42),(1670,142,1676,146,22)):
+    J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])   # terra batida
 assert max(r[1] for r in J['ruas'])<60,'rua ou caminho largo demais: cobre os parques de pedra'
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
