@@ -684,3 +684,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## nº 64 (30/12)
 - Mapa do bairro (tecla M): o canvas era esticado pela altura da lista (align-items: stretch) e ficava deformado. Agora mantém a proporção, corta no limite do bairro e afasta ícones que se sobrepõem.
 - 32 fichas (leva80) e 9 muros: Júlio Otoni, Campo Belo, João Coqueiro, General Mariante, Moura Brasil, Eugênio Hussek, Moacir Reis, Pinto da Rocha e arredores.
+
+## nº 65 (30/12)
+- Ciclovia Mané Garrincha: 3,4 → 6,3 u (na imagem de satélite tem ~5 m), asfalto cinza com bordas claras e tracejado amarelo no parque inteiro.
+- Aterro: ~1.000 moitas sem tronco (tipo 'm') trocadas por árvores; novo tipo 'a' (amendoeira). Entorno da pista de skate refeito pelo satélite: bosque ao norte e ao sul, figueira a leste, coqueiros maiores e terra batida. A pista em si não mudou.

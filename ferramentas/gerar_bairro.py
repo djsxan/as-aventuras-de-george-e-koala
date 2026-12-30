@@ -474,6 +474,42 @@ print('aterro: árvores tiradas dos campos',_n-len(J['arv']),'coqueiros',_nc)
 for x0_,z0_,x1_,z1_,w_ in((1572,-934,1572,-884,24),(1821,-1096,1829,-1082,40),(1793,-812,1796,-804,22),(1571,-733,1575,-731,32),(1530,-652,1542,-630,36),(1528,-778,1535,-762,26),(1650,-516,1652,-510,14),(1571,-64,1566,-24,22),(1888,-1226,1892,-1216,20),(1912,-1238,1918,-1230,14),(1948,-1406,1952,-1398,14),(1724,198,1748,216,42),(1670,142,1676,146,22),(1614,490,1620,497,32)):
     J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])   # terra batida
 J['arv']=[t for t in J['arv'] if not(-2<(t[0]/2-1363)*.6875-(t[1]/2-1088.3)*.7262<69 and -1<(t[0]/2-1363)*.7262+(t[1]/2-1088.3)*.6875<6.4)]  # varanda do casarão
+# --- ciclovia do Aterro com a largura de verdade (uns 5 m) e árvores com tronco no lugar das moitas ---
+_cv=[r for r in J['ruas'] if r[3]=='cycleway' and r[2]>=0 and 'Garrincha' in J['nomes'][r[2]]]
+for r in _cv: r[1]=6
+def _pts(c):
+    x=z=0;o=[]
+    for i in range(0,len(c),2): x+=c[i];z+=c[i+1];o.append((x/10,z/10))
+    return o
+_cl=unary_union([LineString(_pts(r[6])) for r in _cv]).buffer(4.6)
+_vias=unary_union([LineString(_pts(r[6])).buffer(r[1]/2+1.8) for r in J['ruas'] if r[0]!=2 and max(q[0] for q in _pts(r[6]))>1480 and len(r[6])>3])
+_ra=_rm.Random(65); _nova=[]; _nm=0
+_SX,_SZ=1846.3,-1215
+def _emPista(x,z): return abs(x-_SX)<31 and abs(z-_SZ)<57
+for a_ in J['arv']:
+    x_,z_=a_[0]/2,a_[1]/2
+    if x_>1480 and z_<640:
+        if _cl.contains(Point(x_,z_)): continue
+        if 1778<x_<1900 and -1300<z_<-1100 and a_[3]!='c': continue      # em volta da pista: refeito abaixo
+        if a_[3]=='m':
+            _nm+=1
+            if _ra.random()<.42 or _vias.contains(Point(x_,z_)): continue
+            _nova.append([a_[0],a_[1],_ra.choice([20,22,24,26,28]),'a' if _ra.random()<.85 else 'f']); continue
+        if a_[3]=='c' and abs(x_-_SX)<130 and abs(z_-_SZ)<150: a_=[a_[0],a_[1],_ra.choice([25,27,29,31]),'c']
+    _nova.append(a_)
+# copiado da imagem de satélite: amendoeiras em volta, a figueira grande a leste e o bosque ao sul
+_ps=[]
+def _planta(x0,x1,z0,z1,sp,n,tipos,tam):
+    for _ in range(n*40):
+        if n<=0: return
+        x_,z_=_ra.uniform(x0,x1),_ra.uniform(z0,z1); q_=Point(x_,z_)
+        if _emPista(x_,z_) or _cl.contains(q_) or _vias.contains(q_) or any(math.hypot(x_-u,z_-v)<sp for u,v in _ps): continue
+        _ps.append((x_,z_)); _nova.append([round(x_*2),round(z_*2),_ra.choice(tam),_ra.choice(tipos)]); n-=1
+_ps.append((1888,-1228)); _nova.append([3776,-2456,34,'f'])
+_planta(1822,1884,-1294,-1273,8,14,'a',[28,30,32,34]); _planta(1879,1894,-1262,-1168,9,8,'a',[27,30,33]); _planta(1799,1815,-1262,-1168,7,13,'a',[21,24,27])
+_planta(1812,1862,-1157,-1104,8.5,20,'aaaf',[30,33,36]); _planta(1864,1914,-1165,-1104,9,18,'aaaf',[30,33,36]); _planta(1782,1810,-1165,-1104,9,9,'aaf',[29,32,35])
+print('moitas do Aterro trocadas',_nm,'árvores em volta da pista',len(_ps)); J['arv']=_nova
+for x0_,z0_,x1_,z1_,w_ in((1818,-1264,1818,-1160,7),(1879,-1266,1880,-1160,11),(1820,-1269,1876,-1269,9),(1816,-1158,1884,-1158,11),(1884,-1212,1906,-1206,14)): J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])
 J['arv']+=[[1830,1552,15,'c'],[1831,1566,17,'c']]  # palmeiras da capela gótica
 def _cen(b):
     x=z=0;o=[]

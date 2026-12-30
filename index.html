@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 64</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 65</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -3136,8 +3136,10 @@ function buildAterro(spot, J) {
   const cal = J.ruas.find(r => r.t === 'footway' && r.p.length > 20 && near(r, [1661.5, -178], 8)), cic = J.ruas.find(r => r.t === 'cycleway' && r.p.length > 60);
   const CAL = cal ? fino(cal.p, 5).filter(p => p[1] > -700 && p[1] < 150) : [], CIC = cic ? fino(cic.p, 4).filter(p => p[1] > -700 && p[1] < 150) : [];
   if (CAL.length > 2) { faixa(CAL, 8.6, pm((g, w, h) => { asf(g, w, h, '#8f8f8c'); g.fillStyle = '#c9c6bc'; g.fillRect(0, 0, 5, h); g.fillRect(w - 5, 0, 5, h); }, 128, 128), 0.1, 9); }
-  // --- ciclovia: asfalto com borda branca e tracejado amarelo; um trecho pintado de vermelho ---
-  if (CIC.length > 2) { const cm = (base) => pm((g, w, h) => { asf(g, w, h, base); g.fillStyle = '#f1f0ea'; g.fillRect(4, 0, 5, h); g.fillRect(w - 9, 0, 5, h); g.fillStyle = '#f0c53a'; g.fillRect(w / 2 - 2, 0, 4, h * 0.45); }, 128, 128); const red = (p) => p[1] > -222 && p[1] < -192, A = CIC.filter(p => p[1] <= -222), R = CIC.filter(red), B = CIC.filter(p => p[1] >= -192); const gm = cm('#77777a'); if (A.length > 1) faixa(A, 4.6, gm, 0.11, 6); if (R.length > 1) faixa(R, 4.6, cm('#b8483c'), 0.11, 6); if (B.length > 1) faixa(B, 4.6, gm, 0.11, 6); }
+  // --- ciclovia: asfalto cinza com bordas claras e tracejado amarelo, por todo o parque; um trecho pintado de vermelho ---
+  { const cm = (base) => pm((g, w, h) => { asf(g, w, h, base); g.fillStyle = '#b9b5aa'; g.fillRect(0, 0, 7, h); g.fillRect(w - 7, 0, 7, h); g.fillStyle = '#efeee8'; g.fillRect(13, 0, 5, h); g.fillRect(w - 18, 0, 5, h); g.fillStyle = '#e2b83c'; g.fillRect(w / 2 - 3, 0, 6, h * 0.34); }, 256, 256), gm = cm('#6f7073'), rm = cm('#b8483c');
+    for (const r of J.ruas) { if (r.t !== 'cycleway' || !/Garrincha/.test(r.n)) continue; let run = [], cor = 0; const solta = () => { if (run.length > 1) for (let i = 0; i < run.length - 1; i += 60) faixa(run.slice(i, i + 61), 6.3, cor ? rm : gm, 0.11, 9); run = []; };
+      for (const p of fino(r.p, 3)) { const ok = CITY_tmp.inPoly(p[0], p[1]) && roadD(p[0], p[1]) > 0.4, c = p[1] > -222 && p[1] < -192 && p[0] < 1700 ? 1 : 0; if (!ok) { solta(); continue; } if (c !== cor && run.length) { const u = run[run.length - 1]; solta(); run.push(u); } cor = c; run.push(p); } solta(); } }
   // lado do mar: para cada ponto do calçadão, o vetor que aponta para a areia
   const mar = (i) => { const a = CAL[Math.max(0, i - 1)], b = CAL[Math.min(CAL.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; if (n[0] < 0) n = [-n[0], -n[1]]; return n; }, emZ = (z) => { let bi = 0, bd = 1e9; CAL.forEach((p, i) => { const d = Math.abs(p[1] - z); if (d < bd) { bd = d; bi = i; } }); return bi; };
   // --- postes altos de refletores na beira da areia ---
@@ -3272,6 +3274,7 @@ function buildCity(D) {
   const BR = [[0.4, 4, 0.6], [2.3, 3.6, 0.7], [4.2, 4.2, 0.62], [5.4, 3, 0.4]];
   const T = { g: { tr: trunkGeo(0.36, 0.55, 7.6, BR), ty: 10.6, cr: crownGeo(58, 3.0, [4.9, 3.6, 4.9], 5, 2), lo: crownGeo(22, 5, [4.9, 3.6, 4.9], 5, 1, 0.68), cols: [0x6da84a, 0x82b84f, 0x5a9444, 0x93c25a, 0x659f55] },
     f: { tr: trunkGeo(0.85, 1.25, 8, [[0.2, 6, 0.8], [1.6, 5.6, 0.85], [2.9, 6, 0.8], [4.3, 5.8, 0.85], [5.5, 5, 0.6]], 11), ty: 12, cr: crownGeo(84, 3.4, [7.8, 4.4, 7.8], 9, 2), lo: crownGeo(28, 6.4, [7.8, 4.4, 7.8], 9, 1, 0.7), cols: [0x558c42, 0x639a49, 0x4c803d] },
+    a: { tr: trunkGeo(0.2, 0.34, 6.2, [[0.3, 3.6, 0.72], [2.2, 3.4, 0.78], [4.1, 3.7, 0.7], [5.4, 3, 0.55]]), ty: 8.3, cr: crownGeo(72, 3.1, [6.1, 3.9, 6.1], 31, 2), lo: crownGeo(24, 5.4, [6.1, 3.9, 6.1], 31, 1, 0.68), cols: [0x6c9f3f, 0x7fae48, 0x5c8f3a, 0x8fb653, 0x628f42] },
     y: { tr: trunkGeo(0.32, 0.5, 7.4, BR), ty: 10.2, cr: crownGeo(54, 2.8, [4.4, 3.3, 4.4], 13, 2, 0.6), lo: crownGeo(14, 4.9, [4.4, 3.3, 4.4], 13, 1, 0.8), cols: [0xffc21e, 0xffd044] },
     p: { tr: trunkGeo(0.32, 0.5, 7.4, BR), ty: 10.2, cr: crownGeo(54, 2.8, [4.4, 3.3, 4.4], 17, 2, 0.6), lo: crownGeo(14, 4.9, [4.4, 3.3, 4.4], 17, 1, 0.8), cols: [0xf77fc0, 0xe86fc8] },
     m: { ty: 5.2, cr: crownGeo(46, 4.2, [5.4, 4.8, 5.4], 21, 1, 0.7), lo: crownGeo(15, 6.2, [5.4, 4.8, 5.4], 21, 1, 0.7), cols: [0x528c40, 0x679f49, 0x47803b, 0x7bb052, 0x5b9048] } };
