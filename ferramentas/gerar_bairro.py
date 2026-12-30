@@ -527,8 +527,22 @@ J['arv']=_nv2; print('moitas da cidade trocadas',_nb,'tiradas',_ns)
 def _pol(b_):
     o=_pts(b_[2]); return Polygon(o).buffer(0) if len(o)>2 else None
 _pp=[q for q in (_pol(b_) for b_ in J['predios']) if q is not None and not q.is_empty]; _tp=_STR(_pp); _n0=len(J['arv'])
-J['arv']=[a_ for a_ in J['arv'] if not _lm.contains(Point(a_[0]/2,a_[1]/2)) or a_[3]=='m' or Point(a_[0]/2,a_[1]/2).distance(_pp[_tp.nearest(Point(a_[0]/2,a_[1]/2))])>2.4]
-print('árvores coladas em prédio, tiradas',_n0-len(J['arv']))
+_rw=[(l,r[1]/2) for l,r in zip([LineString(_pts(r[6])) for r in J['ruas'] if len(r[6])>3],[r for r in J['ruas'] if len(r[6])>3])]; _tw=_STR([l for l,_ in _rw]); _mv=0; _nv3=[]
+def _dp(q): return q.distance(_pp[_tp.nearest(q)])
+def _livre(q): return _dp(q)>2.5 and all(_rw[n][0].distance(q)>_rw[n][1]+.5 for n in _tw.query(q.buffer(12)))
+for a_ in J['arv']:
+    q_=Point(a_[0]/2,a_[1]/2)
+    if a_[3]=='m' or not _lm.contains(q_) or _dp(q_)>2.4: _nv3.append(a_); continue
+    ach=None
+    for d_ in(1,2,3,4,5.5):
+        for t_ in range(12):
+            c_=Point(round((q_.x+d_*math.cos(t_*math.pi/6))*2)/2,round((q_.y+d_*math.sin(t_*math.pi/6))*2)/2)
+            if _livre(c_): ach=c_; break
+        if ach: break
+    if ach: _mv+=1; _nv3.append([round(ach.x*2),round(ach.y*2),a_[2],a_[3]])
+    elif _dp(q_)>1.4: _nv3.append(a_)
+J['arv']=_nv3
+print('árvores coladas em prédio: afastadas',_mv,'tiradas',_n0-len(J['arv']))
 J['arv']+=[[1830,1552,15,'c'],[1831,1566,17,'c']]  # palmeiras da capela gótica
 def _cen(b):
     x=z=0;o=[]
