@@ -655,3 +655,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 
 ## 30/12 · nº 57: Avenida Rui Barbosa
 - leva73: 47 fachadas na curva do Morro da Viúva (Rui Barbosa e pontas da Oswaldo Cruz). No mapa oficial vários prédios têm corpo e embasamento separados, ou dois contornos sobrepostos: cada um tem a sua ficha, com o mesmo desenho.
+
+## 30/12 · nº 58: Avenida Oswaldo Cruz e ponta da Rui Barbosa
+- leva74: 32 fachadas, com os dois casarões amarelos da ponta. Ficaram de fora os prédios do lado da Praça Nicarágua virados para dentro (1145..1190, 975..1075), sem foto boa.
