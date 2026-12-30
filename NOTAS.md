@@ -652,3 +652,6 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `buildPontaSul`: pavilhão de concreto com arcos e abóbadas (o prédio do mapa saiu em `gerar.py`), Monumento a Estácio de Sá com muretas e bandeiras, parquinho da Praça Cuauhtémoc (`parquinho()`, mesma função do Parque das Crianças).
 - Árvores dentro d'água: filtro por distância do mar em `gerar.py` e por altura (< 1,7) no jogo.
 - Seguindo a seta de uma missão, passar perto de outra não a começa mais na hora: precisa ficar 2,4 s ao lado.
+
+## 30/12 · nº 57: Avenida Rui Barbosa
+- leva73: 47 fachadas na curva do Morro da Viúva (Rui Barbosa e pontas da Oswaldo Cruz). No mapa oficial vários prédios têm corpo e embasamento separados, ou dois contornos sobrepostos: cada um tem a sua ficha, com o mesmo desenho.
