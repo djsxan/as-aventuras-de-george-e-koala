@@ -680,3 +680,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## nº 63 (30/12)
 - Rua Alice (parte baixa e alta), Júlio Otoni, Pereira da Silva alta e Engenheiro Alfredo Modrach: 35 fichas (leva79) e 12 muros, 19 panoramas úteis (fotos de 2014 a 2026).
 - O muro pintado da Júlio Otoni virou um painel liso cor de barro (a pintura real não é copiada).
+
+## nº 64 (30/12)
+- Mapa do bairro (tecla M): o canvas era esticado pela altura da lista (align-items: stretch) e ficava deformado. Agora mantém a proporção, corta no limite do bairro e afasta ícones que se sobrepõem.
+- 32 fichas (leva80) e 9 muros: Júlio Otoni, Campo Belo, João Coqueiro, General Mariante, Moura Brasil, Eugênio Hussek, Moacir Reis, Pinto da Rocha e arredores.
