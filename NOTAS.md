@@ -692,3 +692,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## nº 66 (30/12)
 - Moitas sem tronco (tipo 'm') a menos de 26 u de rua ou caminho viram amendoeira/árvore/figueira na cidade toda (~1.600 trocadas, ~450 tiradas). O fundo da mata continua 'm'.
 - 29 fichas (leva81) e 5 muros: Viaduto Engenheiro Noronha, Rua das Laranjeiras, Umari, Coelho Neto, Marquês de Pinedo, Paulo César de Andrade, General Mariante.
+
+## nº 67 (30/12)
+- 34 fichas (leva82) e 9 muros: Cerro-Corá, Belisário Távora, Marechal Espiridião Rosa, Luiz Cantanhede, Alice (fim), Alcias Athayde, Stefan Zweig, Smith de Vasconcelos, Olinto de Oliveira.
+- Árvores a menos de 2,4 u da parede de um prédio saem (atravessavam varandas).

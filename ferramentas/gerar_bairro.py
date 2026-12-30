@@ -523,6 +523,12 @@ for a_ in J['arv']:
                 _nb+=1; _nv2.append([a_[0],a_[1],_rb.choice([18,20,22,24,26]),_rb.choices(['a','g','f'],[62,28,10])[0]]); continue
     _nv2.append(a_)
 J['arv']=_nv2; print('moitas da cidade trocadas',_nb,'tiradas',_ns)
+# --- árvore colada em prédio atravessava varanda ---
+def _pol(b_):
+    o=_pts(b_[2]); return Polygon(o).buffer(0) if len(o)>2 else None
+_pp=[q for q in (_pol(b_) for b_ in J['predios']) if q is not None and not q.is_empty]; _tp=_STR(_pp); _n0=len(J['arv'])
+J['arv']=[a_ for a_ in J['arv'] if not _lm.contains(Point(a_[0]/2,a_[1]/2)) or a_[3]=='m' or Point(a_[0]/2,a_[1]/2).distance(_pp[_tp.nearest(Point(a_[0]/2,a_[1]/2))])>2.4]
+print('árvores coladas em prédio, tiradas',_n0-len(J['arv']))
 J['arv']+=[[1830,1552,15,'c'],[1831,1566,17,'c']]  # palmeiras da capela gótica
 def _cen(b):
     x=z=0;o=[]
