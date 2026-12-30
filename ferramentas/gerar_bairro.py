@@ -543,6 +543,7 @@ for a_ in J['arv']:
     elif _dp(q_)>1.4: _nv3.append(a_)
 J['arv']=_nv3
 print('árvores coladas em prédio: afastadas',_mv,'tiradas',_n0-len(J['arv']))
+J['arv']=[a_ for a_ in J['arv'] if not(935<a_[0]/2<972 and -181<a_[1]/2<-154)] # igreja de pedra da Conde de Baependi
 # pracinha da Cardoso Júnior (Aparício Borges): terra batida e amendoeiras em volta
 J['arv']=[a_ for a_ in J['arv'] if not(-251<a_[0]/2<-231 and 477<a_[1]/2<495)]+[[round(x*2),round(z*2),s_,'a'] for x,z,s_ in((-250,478.5,24),(-251,489,22),(-241,477.5,26),(-231.5,479,24),(-230.5,489,25),(-240,495.5,23))]
 J['ruas'].append([5,13,-1,'path',0,0,e([(-246,482),(-236,489)])])

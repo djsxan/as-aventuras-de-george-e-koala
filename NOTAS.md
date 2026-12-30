@@ -703,3 +703,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Pracinha da Cardoso Júnior (`pracinha_cj.js`, `patch_99g_pracinha.py`): escorregador, balanço, arco de trepar, bancos, 6 aparelhos de ginástica, amendoeiras. Referência: uma foto de visitante de 2020; posição exata de cada brinquedo é aproximada. Placa com bolinhas coloridas é inventada.
 - Inclinações com giro: usar Euler 'YXZ' reordenado para 'XYZ' (senão a peça tomba para o lado errado).
 - Não reproduzido: mural pintado perto do 438 (arte de terceiros). O paredão real é mais alto e tem casas em cima.
+
+## 30/12 · nº 69 — Catete, Santo Amaro e o que faltava no Flamengo
+- 47 fachadas (leva84): Santo Amaro (8), Tavares Bastos (6), Pedro Américo, Corrêa Dutra, Travessa dos Tamoios (4) etc.; 5 muros (Tavares Bastos 100, 116 e 202, Goitacazes 112, Coelho Neto 31).
+- `igreja_baependi.js` + `patch_99h_igreja.py`: igreja de pedra da Conde de Baependi (o contorno medido sai de J.predios em `ibTira`), torrinha do palacete da Oswaldo Cruz, muro azul de cobogó da Paulo VI.
+- A frente da igreja (lado da praça) só aparece em parte nas fotos: o janelão triplo e o tamanho do nártex são deduzidos. Santo Amaro: foto de 2014, cores das casas aproximadas.
+- `arq_dados.aplicar`: `buffer(0)` antes da interseção (contorno inválido derrubava o gerar.py).
