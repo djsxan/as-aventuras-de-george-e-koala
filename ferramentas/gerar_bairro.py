@@ -435,6 +435,7 @@ J["arv"]=[a for a in J["arv"] if not(1257<a[0]/2<1306 and -1662<a[1]/2<-1602)] #
 m_=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_asf(a[0]/2,a[1]/2,-.1) or any(_pas[i][0].distance(Point(a[0]/2,a[1]/2))<.9 for i in _pt.query(Point(a[0]/2,a[1]/2))))]
 print('carros dentro de prédio',n_-len(J['carros']),'; árvores no asfalto ou no meio da passagem',m_-len(J['arv']))
 # árvores e carros: na cidade de antes ficam exatamente onde estavam (o sorteio não pode mudar quando a área cresce); o sorteio novo vale só no pedaço novo
+_RUS=[(1570,-1475),(1634,-1475),(1634,-1185),(1566,-1185)]; _RUP=[(1596,-1384),(1618,-1380),(1614,-1300),(1594,-1304)]
 _b=json.load(open(AQUI+'dados/base_50.json')); _x=_z=0; _lp=[]
 for _i in range(0,len(_b['limite']),2): _x+=_b['limite'][_i]; _z+=_b['limite'][_i+1]; _lp.append((_x/10,_z/10))
 _L0=Polygon(_lp).buffer(0); _E=prep(POLY.difference(_L0.buffer(3))); _N0=prep(POLY.buffer(170).difference(_L0.buffer(170)))
@@ -442,7 +443,14 @@ for _k,_d in(('arv',2),('carros',10)):
     _q=lambda a:Point(a[0]/_d,a[1]/_d)
     J[_k]=[a for a in _b[_k] if not _E.contains(_q(a))]+[a for a in J[_k] if _E.contains(_q(a)) or _N0.contains(_q(a)) and not _E.contains(_q(a)) and _q(a).y<-600]; print(_k,len(J[_k]))
 J['carros']=[a for a in J['carros'] if math.hypot(a[0]/10-1289,a[1]/10+1590)>8]  # pé da escada dos fundos do Outeiro
+_rr=_rm.Random(72); _rs=Polygon(_RUS); _rp=Polygon(_RUP).buffer(3); _st=[r['ls'].buffer(r['w']/2+3.2) for r in street if r['ls'].distance(_rs)<9]; _bd=[p for p,*_ in out if p.distance(_rs)<9]; _nv=[(a[0]/2,a[1]/2) for a in J['arv'] if _rs.buffer(12).contains(Point(a[0]/2,a[1]/2))]; _n0=len(_nv)
+for _ in range(9000):   # copas fechadas da praça do Russel
+    _x,_z=_rr.uniform(1566,1634),_rr.uniform(-1475,-1185); _q=Point(_x,_z)
+    if not _rs.contains(_q) or _rp.contains(_q) or any(b.contains(_q) for b in _st) or any(b.distance(_q)<5 for b in _bd) or any(math.hypot(_x-u,_z-v)<9.2 for u,v in _nv): continue
+    _nv.append((_x,_z)); J['arv'].append([round(_x*2),round(_z*2),_rr.choice([17,19,20,22]),_rr.choice('ffgg')])
+print('praça do Russel: árvores novas',len(_nv)-_n0,'já havia',_n0)
 J['arv']=[a for a in J['arv'] if not(1300<a[0]/2<1368 and abs((a[0]/2-1314.6)*.4062+(a[1]/2+1593.9)*.9138)<7)]  # faixa do bondinho
+assert max(r[1] for r in J['ruas'])<60,'rua ou caminho largo demais: cobre os parques de pedra'
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
 green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morphologyEx(green,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)); osmg=np.zeros_like(green)
@@ -459,6 +467,8 @@ wd=cv2.dilate(wood,np.ones((3,3),np.uint8)); grandes=cv2.morphologyEx(green,cv2.
 grandes=cv2.dilate(grandes,np.ones((5,5),np.uint8))&green; alto=(ndi.zoom(hm,(rh/hm.shape[0],rw/hm.shape[1]),order=1)[:rh,:rw]>34*VS)
 livre=(osmg>0)|(wd>0)|alto|(gx>1230*K); g0_=green.sum()
 green=np.where(livre,green,grandes&((drd>16)|(dbd>13))&(dbd>3.2)).astype(np.uint8); print('verde de recuo que virou piso %d m2'%((int(g0_)-int(green.sum()))*R*R/K/K))
+_g=np.zeros_like(green); cv2.fillPoly(_g,[pt(_RUS)],1); _p=np.zeros_like(green); cv2.fillPoly(_p,[pt(_RUP)],1)   # praça arborizada em frente à Rua do Russel, pela foto aérea
+_m=(_g>0)&(np.array([[0]],np.uint8)==0)&(drd>3.4)&(dbd>4); green[_m&(_p==0)]=1; green[_m&(_p>0)]=0; plaza[_m&(_p>0)]=1
 g2=cv2.GaussianBlur(cv2.medianBlur(green,3).astype(np.float32),(0,0),.9); p2=cv2.GaussianBlur(plaza.astype(np.float32),(0,0),1.0); s2=cv2.GaussianBlur(np.maximum(sand,water).astype(np.float32),(0,0),1.4)
 cv2.imwrite(OUT+'bairro-chao.png',(np.round(np.dstack([s2,p2,g2])*8)*31.875).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,9])   # BGR -> R=verde G=praça B=areia
 

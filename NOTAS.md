@@ -637,3 +637,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## 29/12 · nº 53: muros de pedra do morro da Glória
 - `muros.js`: 8 muros novos (3 na Rua Goitacazes, 4 na Ladeira da Glória, 1 de hera na Barão de Guaratiba). O da Barão, 142, saiu porque agora há uma casa ali.
 - leva71: 10 fachadas (Goitacazes, Barão de Guaratiba, Orlando Rangel, Constantino Coelho).
+
+## 29/12 · nº 54: Rua do Russel, praça arborizada e o gramado de volta
+- Defeito corrigido (nº 51 a 53): a calçada larga da frente das fichas usa a distância até a rua (`g`), e fichas cuja rua não tem nome no mapa caíam numa rua a 1,6 km. Saíam "caminhos" de 1.600 de largura que cobriam de pedra os parques. Agora: ficha sem `rua` usa a rua mais próxima, `g` é limitado a 42 na calçada e `gerar.py` para se algum caminho passar de 60.
+- Praça em frente à Rua do Russel: gramado (`_RUS`), centro de pedra (`_RUP`) e 31 árvores novas.
+- leva72: 18 fachadas (Rua do Russel, começo da Praia do Flamengo, Silveira Martins, Ladeira da Glória, Ladeira de Nossa Senhora).
