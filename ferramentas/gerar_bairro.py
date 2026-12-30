@@ -510,6 +510,19 @@ _planta(1822,1884,-1294,-1273,8,14,'a',[28,30,32,34]); _planta(1879,1894,-1262,-
 _planta(1812,1862,-1157,-1104,8.5,20,'aaaf',[30,33,36]); _planta(1864,1914,-1165,-1104,9,18,'aaaf',[30,33,36]); _planta(1782,1810,-1165,-1104,9,9,'aaf',[29,32,35])
 print('moitas do Aterro trocadas',_nm,'árvores em volta da pista',len(_ps)); J['arv']=_nova
 for x0_,z0_,x1_,z1_,w_ in((1818,-1264,1818,-1160,7),(1879,-1266,1880,-1160,11),(1820,-1269,1876,-1269,9),(1816,-1158,1884,-1158,11),(1884,-1212,1906,-1206,14)): J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])
+# --- moitas sem tronco perto de rua, caminho ou dentro dos parques viram árvore; o fundo da mata fica como está ---
+from shapely.strtree import STRtree as _STR
+_rl=[LineString(_pts(r[6])) for r in J['ruas'] if len(r[6])>3]; _tr=_STR(_rl); _lm=Polygon(_pts(J['limite'])); _rb=_rm.Random(66); _nb=_ns=0; _nv2=[]
+for a_ in J['arv']:
+    if a_[3]=='m':
+        q_=Point(a_[0]/2,a_[1]/2)
+        if _lm.contains(q_):
+            d_=q_.distance(_rl[_tr.nearest(q_)])
+            if d_<26:
+                if _rb.random()<.22: _ns+=1; continue
+                _nb+=1; _nv2.append([a_[0],a_[1],_rb.choice([18,20,22,24,26]),_rb.choices(['a','g','f'],[62,28,10])[0]]); continue
+    _nv2.append(a_)
+J['arv']=_nv2; print('moitas da cidade trocadas',_nb,'tiradas',_ns)
 J['arv']+=[[1830,1552,15,'c'],[1831,1566,17,'c']]  # palmeiras da capela gótica
 def _cen(b):
     x=z=0;o=[]

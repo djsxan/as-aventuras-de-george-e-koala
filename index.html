@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 65</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 66</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -4307,6 +4307,11 @@ const MUROS = [
   { x: -349, z: -551, h: 107, a: -13, b: 11, alt: 3.6, t: 'pedra', hera: 0, topo: 1, vao: [[5.6, 1.7, '8a98a4']] }, // General Mariante, 462
   { x: 357, z: -39, h: 153, a: -14, b: 14, alt: 2.6, t: 'chapisco', hera: 0, topo: 0, vao: [[-11, 5.6, 'c8783c'], [-4, 6, '5aa0b0'], [4, 6.6, '8a9ab0'], [11.2, 5, 'd8a848']] }, // Moacir Reis, 6, muro pintado
   { x: -598, z: 66, h: 157, a: -15, b: 15, alt: 4.6, t: 'chapisco', hera: 0.2, topo: 0 }, // Alice, 944
+  { x: -143, z: -606, h: 212, a: -13, b: 5, alt: 3.4, t: 'branco', hera: 0, topo: 0, vao: [[-3.4, 6, '8a7458']] }, // General Mariante, 240
+  { x: -143, z: -606, h: 212, a: 5.4, b: 14, alt: 3.4, t: 'chapisco', hera: 1, topo: 0 }, // General Mariante, 240, hera
+  { x: -19, z: -357, h: 336, a: -13, b: -1, alt: 3, t: 'chapisco', hera: 1, topo: 0, vao: [[-4.4, 1.7, '2f9a98']] }, // Umari, 102, porta turquesa
+  { x: -271, z: -368, h: 5, a: -14, b: 4, alt: 2.6, t: 'creme', hera: 0, topo: 1 }, // Alfredo Modrach, 81
+  { x: -271, z: -368, h: 5, a: 4.4, b: 14, alt: 4, t: 'pedra', hera: 0, topo: 1, vao: [[7, 4, '4a3a34']] }, // Alfredo Modrach, 81, pedra
 ];
 const HERAF = []; // paredes de fachada cobertas de hera: [x0, z0, x1, z1, y0, y1, nx, nz]
 function buildMuros(J) {
