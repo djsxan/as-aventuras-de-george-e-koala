@@ -646,3 +646,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## 30/12 · nº 55: Aterro conferido pela foto aérea
 - `aterro2.js` + `patch_99d_aterro2.py`: alambrados com vãos em volta dos 8 campos (5 cercas), traves, refletores, tabelas nas quadras de cimento, Tanque dos barquinhos (`TQ`, `updateBarcos`) e Parque das Crianças (muro do buraco redondo, pórtico, gaiola, balanço, gangorra e escorrega que funcionam). Dois lugares novos na viagem rápida.
 - `gerar.py`: tira as árvores de dentro dos campos (149), troca por coqueiros perto da areia (322), quadras do Aterro viram `cinza_basketball`, sai o campo de grama que estava na areia, e 13 manchas de terra batida (caminhos k=5 largos).
+
+## 30/12 · nº 56: regata e ponta sul do Aterro
+- Missão `regata` (19ª): 6 bandeirinhas no gramado do tanque; no fim `TQ.reg` dispara a corrida dos seis barcos.
+- `buildPontaSul`: pavilhão de concreto com arcos e abóbadas (o prédio do mapa saiu em `gerar.py`), Monumento a Estácio de Sá com muretas e bandeiras, parquinho da Praça Cuauhtémoc (`parquinho()`, mesma função do Parque das Crianças).
+- Árvores dentro d'água: filtro por distância do mar em `gerar.py` e por altura (< 1,7) no jogo.

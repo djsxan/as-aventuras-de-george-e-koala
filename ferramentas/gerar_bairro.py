@@ -450,6 +450,7 @@ for _ in range(9000):   # copas fechadas da praça do Russel
     _nv.append((_x,_z)); J['arv'].append([round(_x*2),round(_z*2),_rr.choice([17,19,20,22]),_rr.choice('ffgg')])
 print('praça do Russel: árvores novas',len(_nv)-_n0,'já havia',_n0)
 J['arv']=[a for a in J['arv'] if not(1300<a[0]/2<1368 and abs((a[0]/2-1314.6)*.4062+(a[1]/2+1593.9)*.9138)<7)]  # faixa do bondinho
+J['predios']=[b for b in J['predios'] if not(b[2][0]==19790 or (abs(b[2][0]/10-1979)<1.5 and abs(b[2][1]/10-300)<1.5))]   # pavilhão da ponta: feito em aterro2.js
 # Aterro pela foto aérea (30/12): campos sem árvore dentro, quadras de cimento, terra batida, coqueiros na beira da praia
 def _und(c):
     p=[];x=z=0
@@ -462,14 +463,15 @@ for sp_,c_ in J['quadras']:
     if mx_>1620 and -900<mz_<-540 and sp_ in('soccer','basketball'): sp_='cinza_basketball'
     _q2.append([sp_,c_])
 J['quadras']=_q2
-_pit=prep(unary_union([Polygon(_und(c_)).buffer(0) for sp_,c_ in _q2 if len(c_)>7]).buffer(2.6)); _tq=Polygon([(1748,-1034),(1802,-1020),(1797,-948),(1740,-962)]); _pc=Point(1536,-641).buffer(17)
+_pit=prep(unary_union([Polygon(_und(c_)).buffer(0) for sp_,c_ in _q2 if len(c_)>7]).buffer(2.6)); _tq=Polygon([(1748,-1034),(1802,-1020),(1797,-948),(1740,-962)]); _pc=unary_union([Point(1536,-641).buffer(17),Point(1617,493).buffer(17),Polygon([(1917,670),(1936,670),(1966,704),(1917,740)]),Polygon([(1938,268),(2030,360),(2002,390),(1912,298)])])
 _n=len(J['arv']); J['arv']=[a for a in J['arv'] if not(_pit.contains(Point(a[0]/2,a[1]/2)) or _tq.contains(Point(a[0]/2,a[1]/2)) or _pc.contains(Point(a[0]/2,a[1]/2)))]
+_dw=ndi.distance_transform_edt(1-water)*R; J['arv']=[a for a in J['arv'] if not(a[0]/2>1500 and _dw[min(rh-1,max(0,int((a[1]/2-Z0)/R))),min(rw-1,max(0,int((a[0]/2-X0)/R)))]<4)]
 _ds=ndi.distance_transform_edt(1-sand)*R; _rc=_rm.Random(30); _nc=0
 for a in J['arv']:
     x_,z_=a[0]/2,a[1]/2
     if x_>1580 and -1300<z_<140 and _ds[min(rh-1,max(0,int((z_-Z0)/R))),min(rw-1,max(0,int((x_-X0)/R)))]<46 and _rc.random()<.72: a[2]=_rc.choice([18,20,21,23]); a[3]='c'; _nc+=1
 print('aterro: árvores tiradas dos campos',_n-len(J['arv']),'coqueiros',_nc)
-for x0_,z0_,x1_,z1_,w_ in((1572,-934,1572,-884,24),(1821,-1096,1829,-1082,40),(1793,-812,1796,-804,22),(1571,-733,1575,-731,32),(1530,-652,1542,-630,36),(1528,-778,1535,-762,26),(1650,-516,1652,-510,14),(1571,-64,1566,-24,22),(1888,-1226,1892,-1216,20),(1912,-1238,1918,-1230,14),(1948,-1406,1952,-1398,14),(1724,198,1748,216,42),(1670,142,1676,146,22)):
+for x0_,z0_,x1_,z1_,w_ in((1572,-934,1572,-884,24),(1821,-1096,1829,-1082,40),(1793,-812,1796,-804,22),(1571,-733,1575,-731,32),(1530,-652,1542,-630,36),(1528,-778,1535,-762,26),(1650,-516,1652,-510,14),(1571,-64,1566,-24,22),(1888,-1226,1892,-1216,20),(1912,-1238,1918,-1230,14),(1948,-1406,1952,-1398,14),(1724,198,1748,216,42),(1670,142,1676,146,22),(1614,490,1620,497,32)):
     J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])   # terra batida
 assert max(r[1] for r in J['ruas'])<60,'rua ou caminho largo demais: cobre os parques de pedra'
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
@@ -490,6 +492,7 @@ livre=(osmg>0)|(wd>0)|alto|(gx>1230*K); g0_=green.sum()
 green=np.where(livre,green,grandes&((drd>16)|(dbd>13))&(dbd>3.2)).astype(np.uint8); print('verde de recuo que virou piso %d m2'%((int(g0_)-int(green.sum()))*R*R/K/K))
 _g=np.zeros_like(green); cv2.fillPoly(_g,[pt(_RUS)],1); _p=np.zeros_like(green); cv2.fillPoly(_p,[pt(_RUP)],1)   # praça arborizada em frente à Rua do Russel, pela foto aérea
 _m=(_g>0)&(np.array([[0]],np.uint8)==0)&(drd>3.4)&(dbd>4); green[_m&(_p==0)]=1; green[_m&(_p>0)]=0; plaza[_m&(_p>0)]=1
+cv2.fillPoly(green,[pt([(1748.8, -963.5), (1766.2, -1028.2), (1795.2, -1020.5), (1777.8, -955.8)])],0)   # tanque dos barquinhos: sem capim
 g2=cv2.GaussianBlur(cv2.medianBlur(green,3).astype(np.float32),(0,0),.9); p2=cv2.GaussianBlur(plaza.astype(np.float32),(0,0),1.0); s2=cv2.GaussianBlur(np.maximum(sand,water).astype(np.float32),(0,0),1.4)
 cv2.imwrite(OUT+'bairro-chao.png',(np.round(np.dstack([s2,p2,g2])*8)*31.875).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,9])   # BGR -> R=verde G=praça B=areia
 
