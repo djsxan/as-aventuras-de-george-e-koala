@@ -668,3 +668,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## nº 60 (30/12)
 - Ruas Farani, Barão de Itambi, Marquês de Abrantes, Senador Vergueiro e Clarice Índio do Brasil: 37 fichas (leva76), 18 panoramas.
 - `escadas.js`: duas esplanadas (laje exata `espH` somada em cityH; o relevo oficial já subia ~1,9 u), degraus, 4 corrimãos deslizáveis, auditório de teto curvo, fachada gótica da capela.
+
+## nº 61 (30/12)
+- Jornalista Orlando Dantas, Marechal Bento Manuel, Paulo VI, Honório de Barros, Sady de Gusmão e Barão de Icaraí: 40 fichas (leva77), 21 panoramas (alguns da Bento Manuel são de 2011–2022).
+- Muros da Bento Manuel (barranco de hera, garagem, muros de chapisco) e da Paulo VI; grade de ferro com portão aberto e duas palmeiras na capela gótica.

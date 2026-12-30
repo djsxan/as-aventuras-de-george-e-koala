@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 60</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 61</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -4270,6 +4270,12 @@ const MUROS = [
   { x: 1311, z: -1533, h: 30, a: -18, b: 18, alt: 1.7, t: 'chapisco', hera: 0, topo: 0 }, // Ladeira da Glória, 279, mureta da vista
   { x: 1343, z: -1518, h: 35, a: -16, b: 20, alt: 1.3, t: 'chapisco', hera: 0, topo: 0 }, // Ladeira da Glória, 300, mureta da vista
   { x: 1373, z: -1339, h: 11, a: -14, b: 14, alt: 4.2, t: 'chapisco', hera: 1, topo: 1, vao: [[-4.5, 1.7, '22262a']] }, // Barão de Guaratiba, 218, muro de hera
+  { x: 493, z: 701, h: 322, a: -2, b: 15, alt: 6, t: 'chapisco', hera: 0.95, topo: 0 }, // Marechal Bento Manuel, 40, barranco de hera
+  { x: 493, z: 701, h: 322, a: -13, b: -2.4, alt: 3.6, t: 'branco', hera: 0, topo: 1, vao: [[-7.6, 7, '6a3428']] }, // a garagem de madeira
+  { x: 455, z: 731, h: 139, a: -10, b: 10, alt: 2.6, t: 'chapisco', hera: 0.15, topo: 1 }, // Bento Manuel, 30
+  { x: 573, z: 647, h: 143, a: -9, b: 13, alt: 2.8, t: 'chapisco', hera: 1, topo: 1 }, // Bento Manuel, 56
+  { x: 693, z: 565, h: 152, a: -9, b: 9, alt: 1.9, t: 'chapisco', hera: 0, topo: 0 }, // Bento Manuel, 200
+  { x: 813, z: 686, h: 124, a: -14, b: 11, alt: 2.6, t: 'creme', hera: 0.15, topo: 0 }, // Paulo VI, 480
 ];
 const HERAF = []; // paredes de fachada cobertas de hera: [x0, z0, x1, z1, y0, y1, nx, nz]
 function buildMuros(J) {
@@ -4789,6 +4795,8 @@ function buildCapelaGotica() { const x0 = 918.08, zc = 779.7, y = terrainH(x0 - 
   P(bx(9.9, 11.6, 0.3), 0xeee9da, 0, 0, 5.8); P(bx(9.8, 0.35, 1.6), S, 0, 0.8, 0.1); for (const [q, w, h] of [[-3.2, 2.1, 5.3], [0, 2.7, 6.4], [3.2, 2.1, 5.3]]) { P(og(w + 0.8, h + 0.5, 0.18), B, q, 0, 0.2); P(og(w + 0.3, h + 0.2, 0.26), S, q, 0, 0.2); P(og(w, h, 0.32), 0x5f7384, q, 0, 0.2); P(bx(0.09, h - 0.7, 0.1), 0x3f4f5e, q, 0.34, h / 2 - 0.1); for (const t of [0.32, 0.6]) P(bx(w - 0.1, 0.1, 0.1), 0x3f4f5e, q, 0.34, h * t + 0.2); }
   for (const q of [-4.75, -1.62, 1.62, 4.75]) { P(bx(0.42, 9.6, 0.5), B, q, 0.15, 4.8); P(new THREE.ConeGeometry(0.36, 1.3, 4), B, q, 0.1, 13); P(bx(0.5, 1.4, 0.5), B, q, 0.1, 11.9); }
   P(bx(10.2, 0.4, 0.8), B, 0, 0.2, 9.4); P(bx(10, 0.25, 0.6), S, 0, 0.2, 7.6); for (let q = -4.6; q <= 4.6; q += 0.62) { P(bx(0.34, 0.5, 0.4), B, q, 0.2, 8.95); P(bx(0.36, 0.5, 0.5), B, q, 0, 11.75); } P(bx(0.16, 1.9, 0.16), S, 0, 0, 13.1); P(bx(1.1, 0.16, 0.16), S, 0, 0, 13.4);
+  { const F = 0x59656f, k = 5, z0 = -4.6, z1 = 4.7; for (let q = z0; q <= z1; q += 0.3) { if (Math.abs(q) < 0.95) continue; P(cy(0.035, 0.035, 2, 5), F, q, k, 1.1); P(new THREE.ConeGeometry(0.07, 0.24, 4), F, q, k, 2.2); } for (const [a, b] of [[z0, -0.95], [0.95, z1]]) { P(bx(b - a, 0.5, 0.3), S, (a + b) / 2, k, 0.2); for (const h of [0.75, 1.85]) P(bx(b - a, 0.07, 0.07), F, (a + b) / 2, k, h); for (let q = a; q <= b; q += 0.5) occCircle(x0 - k, zc + q, 0.4, 1); }
+    for (const q of [z0, -1.05, 1.05, z1]) { P(cy(0.17, 0.2, 2.5, 10), F, q, k, 1.2); P(sph(0.24, 8), F, q, k, 2.55); } for (const e of [-1, 1]) { P(bx(0.06, 1.9, 1), F, e * 1, k - 0.6, 1.1); } }
   nearCull(mesh(fuse(ps), VC(), 0, 0, 0, cityG), 300, x0, zc, 14); }
 
 function buildPereirao(cx, cz, D) { // casas medidas pela prefeitura e caminhos do mapa aberto; escadas, lajes, mirante e Morrinho montados aqui
