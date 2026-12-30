@@ -475,6 +475,15 @@ for x0_,z0_,x1_,z1_,w_ in((1572,-934,1572,-884,24),(1821,-1096,1829,-1082,40),(1
     J['ruas'].append([5,w_,-1,'path',0,0,e([(x0_,z0_),(x1_,z1_)])])   # terra batida
 J['arv']=[t for t in J['arv'] if not(-2<(t[0]/2-1363)*.6875-(t[1]/2-1088.3)*.7262<69 and -1<(t[0]/2-1363)*.7262+(t[1]/2-1088.3)*.6875<6.4)]  # varanda do casarão
 J['arv']+=[[1830,1552,15,'c'],[1831,1566,17,'c']]  # palmeiras da capela gótica
+def _cen(b):
+    x=z=0;o=[]
+    for i in range(0,len(b[2]),2): x+=b[2][i];z+=b[2][i+1];o.append((x/10,z/10))
+    return Polygon(o).centroid if len(o)>2 else Point(0,0)
+_ce=[i for i,a in enumerate(J['arq']) if a['n']=='PB colégio branco ao lado da basílica'][0]; _cb=[b for b in J['predios'] if len(b)>7 and b[7]==_ce][0]
+for _b in J['predios']:
+    if len(_b)<=7 or _b[7] is None:
+        _c=_cen(_b)
+        if abs(_c.x-472)<6 and abs(_c.y-1182)<6 and _b[3]>150 and _b[1]==6: J['arq'].append(dict(J['arq'][_ce],n='PB colégio branco, ala da frente',fx=476.5,fz=1168.5,nx=.3278,nz=-.9448,g=4)); _b[6:]=list(_cb[6:7])+[len(J['arq'])-1]; print('ala da frente do colégio')
 assert max(r[1] for r in J['ruas'])<60,'rua ou caminho largo demais: cobre os parques de pedra'
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
