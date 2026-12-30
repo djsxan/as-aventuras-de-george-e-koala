@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 52</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 29/12 · nº 53</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -4252,7 +4252,6 @@ const MUROS = [
   { x: 1172, z: -1354, h: 357, a: -16, b: 16, alt: 3.4, t: 'chapisco', hera: 0, topo: 1 }, // Barão de Guaratiba, 30
   { x: 1226, z: -1314, h: 55, a: -14, b: 16, alt: 4.8, t: 'pedra', hera: 0.35, topo: 1 }, // Barão de Guaratiba, 43
   { x: 1399, z: -1338, h: 180, a: -14, b: 14, alt: 3.4, t: 'pedra', hera: 0, topo: 1, vao: [[-7, 7, 'a8adb0'], [1.6, 1.7, '6a4a30']] }, // Barão de Guaratiba, 228
-  { x: 1353, z: -1277, h: 81, a: -14, b: 14, alt: 5.8, t: 'pedra', hera: 1, topo: 1 }, // Barão de Guaratiba, 142
   { x: 1353, z: -1203, h: 254, a: 5, b: 13, alt: 2.8, t: 'creme', hera: 0, topo: 1 }, // Barão de Guaratiba, 109
   { x: 694, z: -1094, h: 109, a: -10, b: 16, alt: 3.2, t: 'chapisco', hera: 0.15, topo: 1 }, // Tavares Bastos, 95
   { x: 736, z: -1066, h: 248, a: 5, b: 16, alt: 3.4, t: 'chapisco', hera: 0, topo: 1, vao: [[7, 1.6, '26262a'], [12.6, 4, 'e4e4e0']] }, // Tavares Bastos, 79
@@ -4262,7 +4261,15 @@ const MUROS = [
   { x: 1292, z: -1561, h: 259, a: -14, b: 14, alt: 5, t: 'pedra', hera: 0.1, topo: 0 }, // Ladeira da Glória, 299
   { x: 1390, z: -1472, h: 55, a: -14, b: 14, alt: 1.8, t: 'chapisco', hera: 0, topo: 0 }, // Ladeira da Glória, 214
   { x: -872, z: 348, h: 310, a: -2, b: 14, alt: 2.8, t: 'chapisco', hera: 0.25, topo: 1 }, // Almirante Salgado, 195
-  { x: -332, z: -334, h: 155, a: -2, b: 14, alt: 4.6, t: 'branco', hera: 0, topo: 1 } // Engenheiro Alfredo Modrach, 227
+  { x: -332, z: -334, h: 155, a: -2, b: 14, alt: 4.6, t: 'branco', hera: 0, topo: 1 }, // Engenheiro Alfredo Modrach, 227
+  { x: 1391, z: -1388, h: 180, a: -17, b: 17, alt: 7, t: 'pedra', hera: 0.35, topo: 1, pil: 'a09a8c' }, // Goitacazes, 131, arrimo alto
+  { x: 1413, z: -1395, h: 172, a: -5, b: 6, alt: 7, t: 'pedra', hera: 0.35, topo: 1 }, // Goitacazes, 104
+  { x: 1391, z: -1388, h: 0, a: -19, b: 19, alt: 2.8, t: 'chapisco', hera: 0, topo: 1 }, // Goitacazes, 131, outro lado
+  { x: 1311, z: -1533, h: 210, a: -16, b: 14, alt: 7, t: 'pedra', hera: 0.15, topo: 1 }, // Ladeira da Glória, 279
+  { x: 1343, z: -1518, h: 215, a: -22, b: 22, alt: 7, t: 'pedra', hera: 0.2, topo: 1 }, // Ladeira da Glória, 300
+  { x: 1311, z: -1533, h: 30, a: -18, b: 18, alt: 1.7, t: 'chapisco', hera: 0, topo: 0 }, // Ladeira da Glória, 279, mureta da vista
+  { x: 1343, z: -1518, h: 35, a: -16, b: 20, alt: 1.3, t: 'chapisco', hera: 0, topo: 0 }, // Ladeira da Glória, 300, mureta da vista
+  { x: 1373, z: -1339, h: 11, a: -14, b: 14, alt: 4.2, t: 'chapisco', hera: 1, topo: 1, vao: [[-4.5, 1.7, '22262a']] }, // Barão de Guaratiba, 218, muro de hera
 ];
 const HERAF = []; // paredes de fachada cobertas de hera: [x0, z0, x1, z1, y0, y1, nx, nz]
 function buildMuros(J) {

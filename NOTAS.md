@@ -633,3 +633,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Missão `bondinho` (18ª): em `bonde.js`, `bvUpd` leva a vovó em 4 fases (rua, plataforma, cabine, caminho até a igreja pela escada dos fundos). Ela só anda com um jogador a menos de 7 unidades. Teto da cabine e das estações subiu 1,2 para caber gente.
 - Corrigido um degrau falso de 3,7 no portão dos fundos do Outeiro (`outH`, v >= -0,9).
 - leva70: 23 fachadas (Barão de Guaratiba, Orlando Rangel, Constantino Coelho, Ladeira da Glória). Janelas j=2, 3 e 5 são folhas de "prédio de longe": não usar em casas (trocadas nas levas 68 e 69).
+
+## 29/12 · nº 53: muros de pedra do morro da Glória
+- `muros.js`: 8 muros novos (3 na Rua Goitacazes, 4 na Ladeira da Glória, 1 de hera na Barão de Guaratiba). O da Barão, 142, saiu porque agora há uma casa ali.
+- leva71: 10 fachadas (Goitacazes, Barão de Guaratiba, Orlando Rangel, Constantino Coelho).
