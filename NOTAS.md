@@ -672,3 +672,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## nº 61 (30/12)
 - Jornalista Orlando Dantas, Marechal Bento Manuel, Paulo VI, Honório de Barros, Sady de Gusmão e Barão de Icaraí: 40 fichas (leva77), 21 panoramas (alguns da Bento Manuel são de 2011–2022).
 - Muros da Bento Manuel (barranco de hera, garagem, muros de chapisco) e da Paulo VI; grade de ferro com portão aberto e duas palmeiras na capela gótica.
+
+## nº 62 (30/12)
+- `basilica.js`: basílica neogótica da Praia de Botafogo (o prédio genérico do mapa é retirado em basTira; medidas estimadas pelo ângulo das fotos, alturas ×1,35). Exterior só; agulha a ~69 u.
+- 36 fichas (leva78): colégio, Fernando Ferrari, Muniz Barreto, Chaim Weizmann e varredura em Laranjeiras (General Mariante, Paissandu, Pinheiro Machado, Carlos de Campos, Ipiranga, Alice). 7 muros; o da Muniz Barreto tem quadros coloridos sem desenho nem letreiro.
