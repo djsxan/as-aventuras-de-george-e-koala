@@ -664,3 +664,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `casarao.js`: varanda de colunas, terraço com balaustrada e torreão no casarão amarelo da Rui Barbosa; sacada no vizinho. Colunas colidem; a árvore que caía dentro da varanda saiu (gerar.py).
 - Altura de telhado no mundo: FLOOR + (altura−3)·1,42 (não altura·1,15).
 - Simplificado: auditório branco vira caixa baixa; torres sem escadarias de entrada; número exato de colunas estimado pela foto.
+
+## nº 60 (30/12)
+- Ruas Farani, Barão de Itambi, Marquês de Abrantes, Senador Vergueiro e Clarice Índio do Brasil: 37 fichas (leva76), 18 panoramas.
+- `escadas.js`: duas esplanadas (laje exata `espH` somada em cityH; o relevo oficial já subia ~1,9 u), degraus, 4 corrimãos deslizáveis, auditório de teto curvo, fachada gótica da capela.
