@@ -676,3 +676,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## nº 62 (30/12)
 - `basilica.js`: basílica neogótica da Praia de Botafogo (o prédio genérico do mapa é retirado em basTira; medidas estimadas pelo ângulo das fotos, alturas ×1,35). Exterior só; agulha a ~69 u.
 - 36 fichas (leva78): colégio, Fernando Ferrari, Muniz Barreto, Chaim Weizmann e varredura em Laranjeiras (General Mariante, Paissandu, Pinheiro Machado, Carlos de Campos, Ipiranga, Alice). 7 muros; o da Muniz Barreto tem quadros coloridos sem desenho nem letreiro.
+
+## nº 63 (30/12)
+- Rua Alice (parte baixa e alta), Júlio Otoni, Pereira da Silva alta e Engenheiro Alfredo Modrach: 35 fichas (leva79) e 12 muros, 19 panoramas úteis (fotos de 2014 a 2026).
+- O muro pintado da Júlio Otoni virou um painel liso cor de barro (a pintura real não é copiada).

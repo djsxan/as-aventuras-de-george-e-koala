@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 62</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 30/12 · nº 63</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -4283,6 +4283,18 @@ const MUROS = [
   { x: 71, z: -542, h: 356, a: -13, b: 6, alt: 5, t: 'chapisco', hera: 0.6, topo: 0 }, // General Mariante, 95
   { x: -982, z: 130, h: 330, a: -5, b: 13, alt: 5, t: 'chapisco', hera: 1, topo: 1 }, // Alice, 1356
   { x: -886, z: 149, h: 332, a: -5, b: 13, alt: 3.4, t: 'pedra', hera: 0.05, topo: 1 }, // Alice, 650
+  { x: -862, z: 48, h: 141, a: -14, b: 14, alt: 3.2, t: 'chapisco', hera: 0.95, topo: 1, vao: [[-9, 5, '3a2c28'], [-4.6, 1.7, '2c2a2c'], [1.6, 1.6, '6a5a48'], [9.5, 1.8, '2c2420']] }, // Alice, 1185
+  { x: -925, z: 100, h: 329, a: -7, b: 14, alt: 4.6, t: 'chapisco', hera: 1, topo: 0, vao: [[-4.8, 3.2, 'dcdcd8']] }, // Alice, 1275
+  { x: -629, z: 49, h: 171, a: -16, b: 18, alt: 1.3, t: 'chapisco', hera: 0, topo: 0 }, // Alice, 1046, mureta da vista
+  { x: -822, z: 23, h: 338, a: -12, b: 13, alt: 4, t: 'chapisco', hera: 0, topo: 0, vao: [[-8, 4, '5a5c5e'], [4, 1.6, '6a6c6e']] }, // Alice, 1214
+  { x: -1118, z: 68, h: 140, a: -5, b: 14, alt: 3.4, t: 'chapisco', hera: 1, topo: 0, vao: [[-1, 1.7, '3a6a5c']] }, // Júlio Otoni, 221
+  { x: -1111, z: -1, h: 171, a: -11, b: 12, alt: 2.2, t: 'branco', hera: 0.2, topo: 1, vao: [[-7.4, 4.8, '3f8a58'], [8, 3, '3f8a58']] }, // Júlio Otoni, 361
+  { x: -1458, z: 63, h: 337, a: -16, b: -3.6, alt: 5.4, t: 'seixo', hera: 0, topo: 1 }, // Júlio Otoni, 556, muro de pedra roxa
+  { x: -1458, z: 63, h: 337, a: -3.4, b: 14, alt: 6, t: 'chapisco', hera: 1, topo: 0, vao: [[0.4, 4.4, 'b8b8a8'], [5.6, 2, 'b8b8a8']] }, // Júlio Otoni, 556, muro de hera
+  { x: -1140, z: 223, h: 90, a: -14, b: 14, alt: 3.8, t: 'chapisco', hera: 1, topo: 0, vao: [[3.4, 4.6, '3f8a58'], [11.4, 4.2, '3f8a58']] }, // Júlio Otoni, 166
+  { x: -1205, z: 55, h: 131, a: -12, b: 14, alt: 2.6, t: 'branco', hera: 0.1, topo: 1, vao: [[8, 8, '5a6478'], [-7.4, 1.7, '3a3a3a']] }, // Júlio Otoni, 421
+  { x: -1151, z: 146, h: 90, a: -14, b: 15, alt: 3.4, t: 'chapisco', hera: 0.05, topo: 0, vao: [[-4, 7, 'c8684a'], [3.2, 2, 'dcdcd6'], [10.4, 5.4, '2c2c40']] }, // Júlio Otoni, 200
+  { x: -584, z: -407, h: 351, a: -6, b: 10, alt: 3, t: 'chapisco', hera: 0.1, topo: 1, vao: [[-2, 5, '8a7458'], [6.4, 1.8, '7a6a50']] }, // Pereira da Silva, 784
 ];
 const HERAF = []; // paredes de fachada cobertas de hera: [x0, z0, x1, z1, y0, y1, nx, nz]
 function buildMuros(J) {
