@@ -726,3 +726,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `palacete_catete.js` + `patch_99i_palacete.py`: palacete na esquina do Catete com Pedro Américo (sai de J.predios em `pcTira`). Fundos e lado leste são deduzidos (árvores tapam). Sem placa nem viatura.
 - 26 fichas (leva87): Laranjeiras (15), Catete (11).
 - 14 sobrados da Ipiranga passaram a ter 2 andares (`l=2` + `altx`).
+
+## 31/12 · nº 73 — Pedro Américo, Bento Lisboa, Silveira Martins e Barão de Guaratiba
+- 52 fichas (leva88): Pedro Américo (28), Bento Lisboa (9), Silveira Martins (8), Barão de Guaratiba (7); 3 muros (Barão de Guaratiba 241, Pedro Américo 507, Bento Lisboa 133).
+- `arq.js`: a frente de casa com até 2 andares sempre desenha as janelas (`op = fr || …`); antes um poste ou jardineira perto da parede apagava o andar de cima.
+- Fotos da Pedro Américo são de 2021 e 2022; pinturas de parede (paisagem da Bento Lisboa) e grafites não copiados.
