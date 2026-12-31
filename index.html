@@ -42,7 +42,7 @@ body.swap #b1{left:auto;right:12px}body.swap #b2{right:auto;left:12px}body.swap 
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 </head>
-<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 31/12 · nº 75</div>
+<body class="menu"><div id="ver" style="position:fixed;left:8px;bottom:6px;z-index:9;font:600 11px sans-serif;color:rgba(0,0,0,.5);pointer-events:none">versão 31/12 · nº 76</div>
 <style>
 /* Telas do jogo com cara de brinquedo: madeira quente, cores primárias, contorno marrom grosso */
 :root{--wood:#5b2e12;--toyR:#ff5a3c;--toyB:#2f9be8;--toyG:#3fbf5a;--toyY:#ffd23f}
@@ -3558,7 +3558,7 @@ function buildLandmarks(D, SP, lakes) {
   { const tx = (k) => canvasTex((g, w, h) => { const c = { futebol: ['#3f8a45', '#4a964c'], cinza: ['#8ea2ad', '#a3b4bb'], basquete: ['#b5583c', '#3f6f9a'], tenis: ['#c4604a', '#4d9a6a'] }[k]; g.fillStyle = c[1]; g.fillRect(0, 0, w, h); if (k === 'futebol') for (let i = 0; i < 10; i += 2) { g.fillStyle = c[0]; g.fillRect(i * w / 10, 0, w / 10, h); } else if (k === 'tenis') { g.fillStyle = c[0]; g.fillRect(w * 0.2, h * 0.2, w * 0.6, h * 0.6); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 4; g.strokeRect(w * 0.2, h * 0.2, w * 0.6, h * 0.6); g.strokeRect(w * 0.2, h * 0.275, w * 0.6, h * 0.45); g.strokeRect(w * 0.34, h * 0.275, w * 0.32, h * 0.45); g.beginPath(); g.moveTo(w * 0.34, h / 2); g.lineTo(w * 0.66, h / 2); g.stroke(); } else { g.fillStyle = c[0]; g.fillRect(w * 0.07, h * 0.08, w * 0.86, h * 0.84); } g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 5; if (k !== 'tenis') { g.strokeRect(w * 0.07, h * 0.08, w * 0.86, h * 0.84); g.beginPath(); g.moveTo(w / 2, h * 0.08); g.lineTo(w / 2, h * 0.92); g.stroke(); } if (k !== 'tenis') { g.beginPath(); g.arc(w / 2, h / 2, h * 0.14, 0, 7); g.stroke(); g.strokeRect(w * 0.07, h * 0.28, w * 0.13, h * 0.44); g.strokeRect(w * 0.8, h * 0.28, w * 0.13, h * 0.44); } grain(g, w, h, 8, 3); }, 512, 256); const mats = {}; const mt = (k) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ map: tx(k), roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
     for (const [sp, P] of J.quadras) { if (P.length < 4 || sp === 'skateboard' || /beach/.test(sp)) continue; let bl = 0, an = 0, cx = 0, cz = 0; P.forEach((a, i) => { const b = P[(i + 1) % P.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > bl) { bl = l; an = Math.atan2(b[0] - a[0], b[1] - a[1]); } cx += a[0] / P.length; cz += a[1] / P.length; }); let u0 = 0, v0 = 0; const s = Math.sin(an), c = Math.cos(an); for (const p of P) { v0 = Math.max(v0, Math.abs((p[0] - cx) * s + (p[1] - cz) * c)); u0 = Math.max(u0, Math.abs((p[0] - cx) * c - (p[1] - cz) * s)); } if (cityBlocked(cx, cz) || (Math.abs(cx - SK.x) < 30 && Math.abs(cz - SK.z) < 60)) continue; const kind = /cinza/.test(sp) ? 'cinza' : /tennis|padel/.test(sp) ? 'tenis' : /basket|volley|multi/.test(sp) ? 'basquete' : 'futebol', nx = Math.max(2, Math.ceil(v0 / 3)), nz = Math.max(2, Math.ceil(u0 / 3)), g = new THREE.PlaneGeometry(v0 * 2, u0 * 2, nx, nz); g.rotateX(-Math.PI / 2); g.rotateY(an - Math.PI / 2); g.translate(cx, 0, cz); const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, terrainH(q.getX(i), q.getZ(i)) + 0.06); g.computeVertexNormals(); const o = new THREE.Mesh(g, mt(kind)); o.receiveShadow = true; cityG.add(o); nearCull(o, 560, cx, cz);
       if (kind !== 'tenis') for (const e of [-1, 1]) { const px = cx + s * v0 * 0.88 * e, pz = cz + c * v0 * 0.88 * e; if (cityBlocked(px, pz)) continue; const gg = obj(px, pz, an + (e > 0 ? Math.PI : 0), 260); if (kind === 'futebol') put('gol', () => [[cy(0.12, 0.12, 4, 8), 0xffffff, -3.4, 2, 0], [cy(0.12, 0.12, 4, 8), 0xffffff, 3.4, 2, 0], [cy(0.12, 0.12, 7, 8), 0xffffff, 0, 4, 0, 0, 0, Math.PI / 2], ...Array.from({ length: 9 }, (_, i) => [cy(0.02, 0.02, 4.4, 4), 0xe8ebec, -3.2 + i * 0.8, 1.95, -0.9, 0.42])], 0, 0, 0, gg); else put('cesta', () => [[cy(0.16, 0.2, 6.4, 8), 0x3a4650, 0, 3.2, -1.2], [rbox(3, 2, 0.14, 0.05), 0xffffff, 0, 6.4, -0.3], [bx(0.16, 0.16, 1), 0x3a4650, 0, 6, -0.8], [new THREE.TorusGeometry(0.62, 0.06, 6, 20), 0xe0662c, 0, 5.7, 0.45, Math.PI / 2]], 0, 0, 0, gg); } } }
-  buildAterro(spot, J); buildAterro2(J); buildPontaSul(); buildCasarao(); buildEsplanadas(); buildCapelaGotica(); buildBasilica(); buildPracinhaCJ(); buildIgrejaBaependi(); buildPalaceteCatete(); buildMuroFlores();
+  buildAterro(spot, J); buildAterro2(J); buildPontaSul(); buildCasarao(); buildEsplanadas(); buildCapelaGotica(); buildBasilica(); buildPracinhaCJ(); buildIgrejaBaependi(); buildPalaceteCatete(); buildMuroFlores(); buildMuroBichos();
   buildSkatepark(); { const x = SK.x - 15 * SK.k, z = SK.z + 17 * SK.k; portalCity(x, z, 'Desafio da pista', 'Fiquem juntos no círculo: 2 minutos de manobras!', 'skate', 0xffc24a); CITY_tmp.skp = [x, z]; }
   // bocas dos túneis (Santa Bárbara e Rebouças)
   for (const t of J.tunel) for (const [a, b] of [[t[0], t[1]], [t[1], t[0]]]) { if (!CITY_tmp.inPoly(a[0], a[1]) || Math.hypot(a[0], a[1] + 483) < 30) continue; const an = Math.atan2(a[0] - b[0], a[1] - b[1]), g = obj(a[0], a[1], an, 700); const sh = new THREE.Shape(); sh.absarc(0, 0, 11, 0, Math.PI); sh.lineTo(-11, 0); const ho = new THREE.Path(); ho.absarc(0, 0, 8.4, 0, Math.PI); sh.holes.push(ho); mesh(fuse([[new THREE.ExtrudeGeometry(sh, { depth: 5, bevelEnabled: false }), 0xc9c2b4, 0, 0, -3], [new THREE.CircleGeometry(8.5, 28, 0, Math.PI), 0x17191c, 0, 0, -1]]), VC(), 0, 0, 0, g); occRect(a[0], a[1], 17, 3, an, 1); }
@@ -4275,7 +4275,6 @@ const MUROS = [
   { x: 1373, z: -1339, h: 11, a: -14, b: 14, alt: 4.2, t: 'chapisco', hera: 1, topo: 1, vao: [[-4.5, 1.7, '22262a']] }, // Barão de Guaratiba, 218, muro de hera
   { x: 493, z: 701, h: 322, a: -2, b: 15, alt: 6, t: 'chapisco', hera: 0.95, topo: 0 }, // Marechal Bento Manuel, 40, barranco de hera
   { x: 493, z: 701, h: 322, a: -13, b: -2.4, alt: 3.6, t: 'branco', hera: 0, topo: 1, vao: [[-7.6, 7, '6a3428']] }, // a garagem de madeira
-  { x: 455, z: 731, h: 139, a: -10, b: 10, alt: 2.6, t: 'chapisco', hera: 0.15, topo: 1 }, // Bento Manuel, 30
   { x: 573, z: 647, h: 143, a: -9, b: 13, alt: 2.8, t: 'chapisco', hera: 1, topo: 1 }, // Bento Manuel, 56
   { x: 693, z: 565, h: 152, a: -9, b: 9, alt: 1.9, t: 'chapisco', hera: 0, topo: 0 }, // Bento Manuel, 200
   { x: 813, z: 686, h: 124, a: -14, b: 11, alt: 2.6, t: 'creme', hera: 0.15, topo: 0 }, // Paulo VI, 480
@@ -4307,6 +4306,14 @@ const MUROS = [
   { x: -349, z: -551, h: 107, a: -13, b: 11, alt: 3.6, t: 'pedra', hera: 0, topo: 1, vao: [[5.6, 1.7, '8a98a4']] }, // General Mariante, 462
   { x: 357, z: -39, h: 153, a: -14, b: 14, alt: 2.6, t: 'chapisco', hera: 0, topo: 0, vao: [[-11, 5.6, 'c8783c'], [-4, 6, '5aa0b0'], [4, 6.6, '8a9ab0'], [11.2, 5, 'd8a848']] }, // Moacir Reis, 6, muro pintado
   { x: -598, z: 66, h: 157, a: -15, b: 15, alt: 4.6, t: 'chapisco', hera: 0.2, topo: 0 }, // Alice, 944
+  { x: -897, z: 79, h: 321, a: -13, b: 8, alt: 3.6, t: 'branco', hera: 0, topo: 1, vao: [[-8, 4.4, 'e0e2e2'], [3, 1.6, 'd0d2d4']] }, // Alice, 1290
+  { x: -847, z: 118, h: 132, a: -14, b: 14, alt: 3, t: 'chapisco', hera: 0.15, topo: 0 }, // Alice, 741
+  { x: -847, z: 118, h: 312, a: -12, b: 14, alt: 4, t: 'pedra', hera: 0.5, topo: 0 }, // Alice, 742
+  { x: -843, z: 34, h: 330, a: -12, b: 8, alt: 3.6, t: 'branco', hera: 0, topo: 0, vao: [[-5, 4.6, '8a4c34']] }, // Alice, 1225
+  { x: -676, z: 44, h: 16, a: -14, b: 12, alt: 3.4, t: 'chapisco', hera: 0, topo: 0 }, // Alice, 1072
+  { x: -889, z: 185, h: 174, a: -14, b: 12, alt: 1.2, t: 'chapisco', hera: 0.1, topo: 0 }, // Mário Portela, 521
+  { x: 705, z: -420, h: 160, a: -15, b: 15, alt: 4.2, t: 'chapisco', hera: 0, topo: 0 }, // Gago Coutinho, 19
+  { x: 489, z: -345, h: 160, a: -12, b: 2, alt: 3.2, t: 'branco', hera: 0, topo: 0 }, // Gago Coutinho, 81
   { x: -182, z: 1104, h: 165, a: -14, b: 14, alt: 3.8, t: 'chapisco', hera: 0.1, topo: 1 }, // Mundo Novo, 785
   { x: -222, z: 889, h: 149, a: -1, b: 14, alt: 2.8, t: 'chapisco', hera: 0, topo: 0 }, // Mundo Novo, 1261
   { x: -241, z: 1117, h: 15, a: -10, b: 13, alt: 4.6, t: 'creme', hera: 0.12, topo: 1 }, // Mundo Novo, 714
@@ -4998,6 +5005,34 @@ function buildMuroFlores() {
     occCircle(X, Z, 0.85, 1); }
   if (ms.length) nearCull(mesh(fuse(ms), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), 0, 0, 0, cityG), 260, x0 + dx * t, z0 + dz * t, 12);
   CSPOTS.push({ x: x0, z: z0, r: 11, name: 'Muro florido', sub: 'as flores pintadas da Tavares Bastos' });
+}
+
+// ---------- Muro pintado da Rua Alice (desenho nosso: bichos da mata) e vitrais do templo da Gago Coutinho (mosaico nosso) ----------
+function buildMuroBichos() {
+  const h = 0, dx = Math.sin(h), dz = -Math.cos(h), ms = []; let t = 1.5; const x0 = -797, z0 = 110; while (t < 16 && roadD(x0 + dx * t, z0 + dz * t) < 2.4) t += 0.25;
+  const ry = Math.atan2(-dx, -dz), LX = Math.cos(ry), LZ = -Math.sin(ry), ALT = 5.6; let feitos = 0;
+  for (let k = -8; k < 8; k++) { const u = (k + 0.5) * 1.8, X = x0 + dx * t + LX * u, Z = z0 + dz * t + LZ * u; if (cityBlockedR(X, Z, 0.2) || roadD(X, Z) < 1.2) continue; feitos++; const Y = terrainH(X, Z), P = (g, c, a, b, d, rz = 0) => ms.push([g, c, X + LX * a - dx * d, Y + b, Z + LZ * a - dz * d, 0, ry, rz]);
+    const D = (c, a, b, sx, sy, d = 0.2, rz = 0) => P(sph(1, 12).scale(sx, sy, 0.05), c, a, b, d, rz);
+    P(bx(1.86, ALT + 1, 0.4), 0xd8d0bc, 0, ALT / 2 - 0.5, 0); P(bx(1.86, 1.9, 0.05), 0x5a5c58, 0, 0.35, 0.2); P(bx(1.92, 0.2, 0.54), 0xb8b2a4, 0, ALT + 0.05, 0);
+    const m = ((k % 4) + 4) % 4, o = (a, b, r = 0.055) => { D(0x24242a, a, b, r, r * 1.2, 0.27); };
+    if (m === 0) { D(0x9aa3ac, -0.42, 3.75, 0.27, 0.27, 0.2); D(0x9aa3ac, 0.42, 3.75, 0.27, 0.27, 0.2); D(0xe8b8bc, -0.42, 3.75, 0.15, 0.15, 0.23); D(0xe8b8bc, 0.42, 3.75, 0.15, 0.15, 0.23); D(0x9aa3ac, 0, 2.5, 0.52, 0.85, 0.2); D(0xe6e6e2, 0, 2.3, 0.32, 0.52, 0.23); D(0xaab2ba, 0, 3.4, 0.52, 0.46, 0.23); o(-0.2, 3.48); o(0.2, 3.48); D(0x3a3a42, 0, 3.32, 0.09, 0.15, 0.27); }
+    else if (m === 1) { D(0xf0c840, 0, 2.3, 0.56, 0.46, 0.2); D(0xe4b430, 0.16, 2.35, 0.3, 0.22, 0.23, 0.3); D(0xf0c840, -0.28, 3.15, 0.36, 0.36, 0.22); D(0xe88a34, -0.68, 3.08, 0.2, 0.09, 0.24); o(-0.36, 3.24); P(bx(0.06, 0.4, 0.04), 0xe88a34, -0.1, 1.68, 0.2); P(bx(0.06, 0.4, 0.04), 0xe88a34, 0.16, 1.68, 0.2); D(0x4aa0c8, 0, 1.45, 0.8, 0.07, 0.24); }
+    else if (m === 2) { D(0x6a4a34, 0, 1.4, 0.7, 0.08, 0.2); P(bx(0.1, 1.5, 0.05), 0x6a4a34, 0, 2.1, 0.2); for (const [a, b, r] of [[-0.42, 3, 0.4], [0.42, 3, 0.4], [0, 3.5, 0.48], [0, 2.9, 0.4]]) D(a ? 0x4f9a54 : 0x62ad5e, a, b, r, r, 0.22); for (const [a, b] of [[-0.4, 3.1], [0.35, 2.9], [0.05, 3.6], [-0.1, 2.85]]) D(0xd8543f, a, b, 0.09, 0.09, 0.26); }
+    else { D(0xe88a9c, -0.36, 3.75, 0.19, 0.19, 0.2); D(0xe88a9c, 0.36, 3.75, 0.19, 0.19, 0.2); D(0xe88a9c, 0, 2.5, 0.5, 0.85, 0.2); D(0xf4c4cc, 0, 2.3, 0.3, 0.5, 0.23); D(0xf0a0b0, 0, 3.4, 0.46, 0.42, 0.23); D(0xf8dce0, 0, 3.27, 0.2, 0.15, 0.25); o(-0.18, 3.48); o(0.18, 3.48); D(0x5a3038, 0, 3.32, 0.06, 0.045, 0.28); }
+    D(m % 2 ? 0x4aa0c8 : 0xe8c04a, 0.72, 4.75 - (k & 1) * 0.35, 0.12, 0.12, 0.2); D(m % 2 ? 0xe8c04a : 0xd8705a, -0.66, 4.5 + (k & 1) * 0.3, 0.1, 0.1, 0.2);
+    occCircle(X, Z, 0.95, 1); }
+  if (ms.length) nearCull(mesh(fuse(ms), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), 0, 0, 0, cityG), 260, x0 + dx * t, z0 + dz * t, 16);
+  if (feitos) CSPOTS.push({ x: x0, z: z0, r: 12, name: 'Muro dos bichos', sub: 'o muro pintado da Rua Alice' });
+  window.__bichos = feitos;
+  // vitrais
+  const fx = 548.1, fz = -355.5, nx = -0.3423, nz = -0.9396, W = 2.2, H = 9.6, Y0 = terrainH(fx + nx, fz + nz) + 5.6;
+  const cv = document.createElement('canvas'); cv.width = 160; cv.height = 560;
+  for (const q of [-1, 1]) { const c = q < 0 ? cv : cv.cloneNode(), g = c.getContext('2d'); let s = 7 + q; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; g.fillStyle = '#1c2438'; g.fillRect(0, 0, 160, 560);
+    const pal = ['#234a8c', '#3a78b8', '#7ab4d8', '#1c5c6c', '#e0a83c', '#b03a34', '#dce4e0', '#4c8c5c', '#5a3c7c'];
+    for (let y = 0; y < 560; y += 28) { let x = 0; while (x < 160) { const w = 16 + rnd() * 34, k1 = rnd() * 8, sol = Math.hypot(x + w / 2 - 80, (y - (q < 0 ? 150 : 400))) < 62; g.fillStyle = sol ? (rnd() < .6 ? '#e8b848' : '#d8783c') : pal[Math.floor(rnd() * pal.length * (rnd() < .55 ? .45 : 1))]; g.beginPath(); g.moveTo(x + 1.5, y + 1.5 + k1 * .3); g.lineTo(x + w - 1.5, y + 1.5); g.lineTo(x + w - 1.5 - k1 * .5, y + 26.5); g.lineTo(x + 1.5, y + 26.5); g.fill(); x += w; } }
+    g.fillStyle = '#20242c'; for (let y = 0; y < 560; y += 112) g.fillRect(0, y - 2, 160, 5); g.fillRect(78, 0, 4, 560);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.25, metalness: 0.1, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 0.16 })); m.position.set(fx + nx * 0.34 - nz * q * 2.35, Y0 + H / 2, fz + nz * 0.34 + nx * q * 2.35); m.rotation.y = Math.atan2(nx, nz); cityG.add(m); nearCull(m, 300, fx, fz, 8); }
 }
 
 function buildPereirao(cx, cz, D) { // casas medidas pela prefeitura e caminhos do mapa aberto; escadas, lajes, mirante e Morrinho montados aqui

@@ -744,3 +744,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `frente=(x,z)` escolhida a dedo em 5 casas de curva que tinham virado a fachada para o lado errado.
 - Muitas casas da Mundo Novo só aparecem por cima do muro: térreo e portas atrás do muro são inventados.
 - Beco do Pereirão que sobe para o morrinho: o vão tinha pouco mais de 1 m e o boneco enganchava em parte das subidas; duas casinhas aparadas (gerar.py), agora ~4 m.
+
+## 31/12 · nº 76 — Rua Alice, Mário Portela, Marechal Bento Manuel e Gago Coutinho
+- 58 fichas (leva91): Alice (24), Mário Portela (9), Bento Manuel (14), Gago Coutinho (11); 8 muros (Alice 1290, 741, 742, 1225, 1072; Mário Portela 521; Gago Coutinho 19 e 81). Saiu o muro antigo de Bento Manuel, 30 (sem lugar).
+- `muro_bichos.js` + `patch_99k_bichos.py`: muro pintado da Alice, 316 (o real tem desenhos de outra pessoa; o nosso tem coala, pato, ursa rosa e árvore) e dois vitrais do templo da Gago Coutinho (mosaico abstrato nosso, sem copiar o real).
+- Casas escondidas atrás de mata ou muro (parte da Alice, Mário Portela 521, Bento Manuel 63) são inventadas.
