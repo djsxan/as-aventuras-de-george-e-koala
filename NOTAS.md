@@ -768,3 +768,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 53 fichas (leva93) e 7 muros. Casa sem face que dê para a rua agora é pulada com aviso, em vez de derrubar o gerador.
 - `arq.js`: `topo2=['pedra',h]` (último andar revestido) e `quad='cor'` (rejunte do azulejo na base2).
 - Miolo inventado: fundos da vila da Ipiranga 96, casas atrás de muro/mata da Couto Fernandes, Conde de Baependi 143.
+
+## 31/12 · nº 80 — travessas e ruas pequenas (Euricles Mattos, Pinto da Rocha, Assunção, Senador Corrêa, Esteves Júnior…)
+- 55 fichas (leva94), 7 muros. `buildMuroFlores(x, z, rumo, k0, k1)` agora serve para outro lugar: segundo muro florido na Esteves Júnior, 33 (o real tem folhagem pintada por outra pessoa; o nosso é o desenho do jogo).
+- Pinto da Rocha: fotos de 2014. Vila da Assunção, 200, e sótão da Mundo Novo, 1440: quase tudo inventado.
+- Sem foto de rua útil: Jaguá, travessa Almirante Protógenes, quintais da Assunção, 100.
