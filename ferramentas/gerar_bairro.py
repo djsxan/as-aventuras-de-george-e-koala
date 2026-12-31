@@ -558,6 +558,17 @@ for _b in J['predios']:
         _c=_cen(_b)
         if abs(_c.x-472)<6 and abs(_c.y-1182)<6 and _b[3]>150 and _b[1]==6: J['arq'].append(dict(J['arq'][_ce],n='PB colégio branco, ala da frente',fx=476.5,fz=1168.5,nx=.3278,nz=-.9448,g=4)); _b[6:]=list(_cb[6:7])+[len(J['arq'])-1]; print('ala da frente do colégio')
 assert max(r[1] for r in J['ruas'])<60,'rua ou caminho largo demais: cobre os parques de pedra'
+# beco do Pereirão que sobe para o morrinho: vão de pouco mais de 1 m entre duas casinhas, o boneco enganchava; aparadas para ~4 m
+from shapely.geometry import Polygon as _Pg, LineString as _Ls
+_bc=_Ls([(-712,-431),(-717,-440.5),(-722,-450)]).buffer(2.1)
+for p_ in J['predios']:
+    if not(-7300<p_[2][0]<-6900 and -4600<p_[2][1]<-4300): continue
+    x_=z_=0; q_=[]
+    for k_ in range(0,len(p_[2]),2): x_+=p_[2][k_]; z_+=p_[2][k_+1]; q_.append((x_/10,z_/10))
+    g_=_Pg(q_).buffer(0)
+    if g_.intersection(_bc).area>.05:
+        g_=g_.difference(_bc); g_=max(g_.geoms,key=lambda k:k.area) if hasattr(g_,'geoms') else g_
+        print('beco aparado',round(_Pg(q_).area),'->',round(g_.area)); p_[2]=e(list(g_.simplify(.3).exterior.coords)[:-1])
 json.dump(J,open(OUT+'bairro.json','w'),separators=(',',':'),ensure_ascii=False); print('json KB',os.path.getsize(OUT+'bairro.json')//1024)
 # máscara: R verde, G praça de pedra portuguesa, B areia; e o mar em separado (no alfa invertido não dá: usa imagem própria)
 green=((veg|(green&(gx>1230*K)))&(1-plaza)).astype(np.uint8); green=cv2.morphologyEx(green,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)); osmg=np.zeros_like(green)

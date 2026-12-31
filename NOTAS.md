@@ -743,3 +743,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 10 muros da Mundo Novo (785, 1261, 714, 1070, 1090, 1440, 934, 1016, 1130, 1200), vários de hera. Os do 1376 e do 1195 saíram: sem lugar ou por cima de fachada.
 - `frente=(x,z)` escolhida a dedo em 5 casas de curva que tinham virado a fachada para o lado errado.
 - Muitas casas da Mundo Novo só aparecem por cima do muro: térreo e portas atrás do muro são inventados.
+- Beco do Pereirão que sobe para o morrinho: o vão tinha pouco mais de 1 m e o boneco enganchava em parte das subidas; duas casinhas aparadas (gerar.py), agora ~4 m.
