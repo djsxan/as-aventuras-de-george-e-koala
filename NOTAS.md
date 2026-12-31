@@ -731,3 +731,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 52 fichas (leva88): Pedro Américo (28), Bento Lisboa (9), Silveira Martins (8), Barão de Guaratiba (7); 3 muros (Barão de Guaratiba 241, Pedro Américo 507, Bento Lisboa 133).
 - `arq.js`: a frente de casa com até 2 andares sempre desenha as janelas (`op = fr || …`); antes um poste ou jardineira perto da parede apagava o andar de cima.
 - Fotos da Pedro Américo são de 2021 e 2022; pinturas de parede (paisagem da Bento Lisboa) e grafites não copiados.
+
+## 31/12 · nº 74 — Tavares Bastos, alto da Pedro Américo e Bento Lisboa
+- 61 fichas (leva89): Tavares Bastos (43), Pedro Américo (11), Bento Lisboa (7).
+- 4 muros comuns (Tavares Bastos 115, 301, 303 e Pedro Américo 550). O da Pedro Américo 507 (nº 73) saiu: sem lugar no mapa.
+- `muro_flores.js` + `patch_99j_flores.py`: muro florido da Tavares Bastos com desenho nosso (o real tem flores pintadas por outra pessoa).
+- Murais e grafites não copiados; a casa do mural virou parede verde-água lisa.
