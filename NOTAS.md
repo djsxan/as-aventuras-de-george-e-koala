@@ -762,3 +762,4 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Pelinho: 5 camadas, desligado a mais de 30 unidades da câmera.
 - `abertura.js` + `patch_99m_abertura.py`: balão com a turma sobre o bairro de verdade em versão leve (relevo, ruas e prédios do bairro.json, árvores instanciadas). Fora do mapa é preenchimento inventado; Pão de Açúcar e Corcovado são silhuetas (sem o Cristo). Desmontado em `IN.fim()` quando o jogo começa. Aberto como arquivo local (sem servidor), fica só o balão nas nuvens.
 - Em espera (panoramas já vistos): leva93 de fachadas (Conde de Baependi, Ipiranga, Couto Fernandes, Sebastião de Lacerda).
+- `mapa.html` voltou a abrir (era gerado antes de alguns patches e faltava `HERAF`): agora sai no fim, em `patch_zz_mapa.py`.
