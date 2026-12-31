@@ -737,3 +737,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 4 muros comuns (Tavares Bastos 115, 301, 303 e Pedro Américo 550). O da Pedro Américo 507 (nº 73) saiu: sem lugar no mapa.
 - `muro_flores.js` + `patch_99j_flores.py`: muro florido da Tavares Bastos com desenho nosso (o real tem flores pintadas por outra pessoa).
 - Murais e grafites não copiados; a casa do mural virou parede verde-água lisa.
+
+## 31/12 · nº 75 — Rua Mundo Novo, alto da Tavares Bastos e Cruzeiro do Sul
+- 44 fichas (leva90): Mundo Novo (31), Tavares Bastos (10), Cruzeiro do Sul (3).
+- 10 muros da Mundo Novo (785, 1261, 714, 1070, 1090, 1440, 934, 1016, 1130, 1200), vários de hera. Os do 1376 e do 1195 saíram: sem lugar ou por cima de fachada.
+- `frente=(x,z)` escolhida a dedo em 5 casas de curva que tinham virado a fachada para o lado errado.
+- Muitas casas da Mundo Novo só aparecem por cima do muro: térreo e portas atrás do muro são inventados.
