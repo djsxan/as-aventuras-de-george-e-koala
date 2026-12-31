@@ -2304,7 +2304,7 @@ def aplicar(J,e):
     for f in FICHAS:
         ids=[i for i,g in enumerate(C) if g is not None and i not in fora and P[i][3]>0 and any(math.hypot(g.centroid.x-m[0],g.centroid.y-m[1])<1.6 for m in f['m'])]
         if not ids:   # o contorno mudou um pouco: serve o mais próximo ainda livre
-            q_=sorted((math.hypot(g.centroid.x-f['m'][0][0],g.centroid.y-f['m'][0][1]),i) for i,g in enumerate(C) if g is not None and i not in fora and P[i][3]>0 and g.area>60 and not any(h_ is not f and math.hypot(g.centroid.x-m[0],g.centroid.y-m[1])<1.6 for h_ in FICHAS for m in h_['m']))[:1]
+            q_=sorted((math.hypot(g.centroid.x-f['m'][0][0],g.centroid.y-f['m'][0][1]),i) for i,g in enumerate(C) if g is not None and i not in fora and P[i][3]>0 and g.area>60 and abs(g.centroid.x-f['m'][0][0])<2.5 and abs(g.centroid.y-f['m'][0][1])<2.5 and not any(h_ is not f and math.hypot(g.centroid.x-m[0],g.centroid.y-m[1])<1.6 for h_ in FICHAS for m in h_['m']))[:1]
             if q_ and q_[0][0]<2.5: ids=[q_[0][1]]; print('recuperada:',f['n'])
         if not ids: print('ficha sem prédio:',f['n']); print('   perto:',f['n'][:30],sorted((round(math.hypot(g.centroid.x-f['m'][0][0],g.centroid.y-f['m'][0][1]),1),round(g.centroid.x,1),round(g.centroid.y,1),round(g.area),i in fora) for i,g in enumerate(C) if g is not None and P[i][3]>0 and abs(g.centroid.x-f['m'][0][0])<14 and abs(g.centroid.y-f['m'][0][1])<14)[:4]); continue
         g=unary_union([C[i].buffer(.3) for i in ids]).buffer(-.3)
