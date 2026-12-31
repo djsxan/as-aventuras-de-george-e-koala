@@ -721,3 +721,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 48 fichas (leva86): Ipiranga (24), Paissandu (14), Catete (9), Laranjeiras (1).
 - `plano2.py` (em /tmp/real): igual ao plano.py, mas filtra por rua (RUAS) e distância (DMAX) e mostra a contagem de verdade.
 - `aplicar`: se o contorno muda até 2,5 u na montagem, a ficha pega o prédio livre mais próximo que não seja de outra ficha (recuperou fichas antigas perdidas).
+
+## 31/12 · nº 72 — palacete da esquina redonda, Laranjeiras e Catete
+- `palacete_catete.js` + `patch_99i_palacete.py`: palacete na esquina do Catete com Pedro Américo (sai de J.predios em `pcTira`). Fundos e lado leste são deduzidos (árvores tapam). Sem placa nem viatura.
+- 26 fichas (leva87): Laranjeiras (15), Catete (11).
+- 14 sobrados da Ipiranga passaram a ter 2 andares (`l=2` + `altx`).
