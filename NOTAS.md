@@ -709,3 +709,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - `igreja_baependi.js` + `patch_99h_igreja.py`: igreja de pedra da Conde de Baependi (o contorno medido sai de J.predios em `ibTira`), torrinha do palacete da Oswaldo Cruz, muro azul de cobogó da Paulo VI.
 - A frente da igreja (lado da praça) só aparece em parte nas fotos: o janelão triplo e o tamanho do nártex são deduzidos. Santo Amaro: foto de 2014, cores das casas aproximadas.
 - `arq_dados.aplicar`: `buffer(0)` antes da interseção (contorno inválido derrubava o gerar.py).
+
+## 30/12 · nº 70 — fachadas antigas refeitas e últimos genéricos
+- `pobres.py`: dá nota de riqueza a cada ficha (2.060) e lista as mais simples, com ponto de vista para o Street View. Eram 128 com nota até 2; agora 100.
+- `leva85.py`: função `muda()` refaz uma ficha antiga no lugar (mantém nome, rua, posição e muro). 28 refeitas.
+- 14 fichas novas: Cruzeiro do Sul (5), Muniz Barreto (3), Oswaldo Cruz (3), Viaduto Engenheiro Noronha (3).
+- Cruzeiro do Sul: parte das fotos é de 2011. O muro com desenho do Cristo não foi copiado.
