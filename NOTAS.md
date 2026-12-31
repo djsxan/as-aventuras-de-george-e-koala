@@ -710,8 +710,14 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - A frente da igreja (lado da praça) só aparece em parte nas fotos: o janelão triplo e o tamanho do nártex são deduzidos. Santo Amaro: foto de 2014, cores das casas aproximadas.
 - `arq_dados.aplicar`: `buffer(0)` antes da interseção (contorno inválido derrubava o gerar.py).
 
-## 30/12 · nº 70 — fachadas antigas refeitas e últimos genéricos
+## 30/12 · nº 70 — fachadas antigas refeitas e 14 novas
 - `pobres.py`: dá nota de riqueza a cada ficha (2.060) e lista as mais simples, com ponto de vista para o Street View. Eram 128 com nota até 2; agora 100.
 - `leva85.py`: função `muda()` refaz uma ficha antiga no lugar (mantém nome, rua, posição e muro). 28 refeitas.
 - 14 fichas novas: Cruzeiro do Sul (5), Muniz Barreto (3), Oswaldo Cruz (3), Viaduto Engenheiro Noronha (3).
 - Cruzeiro do Sul: parte das fotos é de 2011. O muro com desenho do Cristo não foi copiado.
+- Correção: não eram os últimos genéricos. O número do `plano.py` é o limite pedido, não a contagem; o total sai na linha "sem ficha visíveis".
+
+## 31/12 · nº 71 — sobrados da Rua Ipiranga, Paissandu e Catete
+- 48 fichas (leva86): Ipiranga (24), Paissandu (14), Catete (9), Laranjeiras (1).
+- `plano2.py` (em /tmp/real): igual ao plano.py, mas filtra por rua (RUAS) e distância (DMAX) e mostra a contagem de verdade.
+- `aplicar`: se o contorno muda até 2,5 u na montagem, a ficha pega o prédio livre mais próximo que não seja de outra ficha (recuperou fichas antigas perdidas).
