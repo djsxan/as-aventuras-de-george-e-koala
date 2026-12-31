@@ -749,3 +749,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 58 fichas (leva91): Alice (24), Mário Portela (9), Bento Manuel (14), Gago Coutinho (11); 8 muros (Alice 1290, 741, 742, 1225, 1072; Mário Portela 521; Gago Coutinho 19 e 81). Saiu o muro antigo de Bento Manuel, 30 (sem lugar).
 - `muro_bichos.js` + `patch_99k_bichos.py`: muro pintado da Alice, 316 (o real tem desenhos de outra pessoa; o nosso tem coala, pato, ursa rosa e árvore) e dois vitrais do templo da Gago Coutinho (mosaico abstrato nosso, sem copiar o real).
 - Casas escondidas atrás de mata ou muro (parte da Alice, Mário Portela 521, Bento Manuel 63) são inventadas.
+
+## 31/12 · nº 77 — Coelho Neto, São Salvador, Presidente Carlos de Campos, Campo Belo e resto da Tavares Bastos
+- 65 fichas (leva92): Tavares Bastos (18), Presidente Carlos de Campos (17), Coelho Neto (12), São Salvador (9), Campo Belo (6), Doutor João Coqueiro (3); 9 muros.
+- Portão em arco do galpão da Gago Coutinho agora é azul (`["arco",w,cor]`).
+- `frente` à mão + `altx` em 3 casas da Campo Belo e na amarela da Tavares Bastos, 180.
+- Escondidas ou só em parte visíveis: Tavares Bastos 96, 197 e 320, Campo Belo 112; miolo inventado.
