@@ -755,3 +755,10 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Portão em arco do galpão da Gago Coutinho agora é azul (`["arco",w,cor]`).
 - `frente` à mão + `altx` em 3 casas da Campo Belo e na amarela da Tavares Bastos, 180.
 - Escondidas ou só em parte visíveis: Tavares Bastos 96, 197 e 320, Campo Belo 112; miolo inventado.
+
+## 31/12 · nº 78 — abertura do balão e pelúcias remodeladas
+- `pelucias.js` + `patch_99l_pelucias.py`: as cinco refeitas a partir das fotos (função `giro`: perfil girado + deformação + cor pintada por vértice; `costura`, `olhoP`). Juntas, alturas e sola dos pés iguais às de antes. Lily continua desenho original (não copia a pelúcia de marca); a estrela com o nome do país do Penguim ficou de fora.
+- Consertos antigos: (1) `fuse(hard)` recebia o tamanho do pelo como deslocamento X, e olhos/costuras saíam até 0,1 para o lado; (2) os olhos usavam o HARDM, que no bairro ganha o recorte da câmera, e sumiam: agora têm material próprio (OLHOM).
+- Pelinho: 5 camadas, desligado a mais de 30 unidades da câmera.
+- `abertura.js` + `patch_99m_abertura.py`: balão com a turma sobre o bairro de verdade em versão leve (relevo, ruas e prédios do bairro.json, árvores instanciadas). Fora do mapa é preenchimento inventado; Pão de Açúcar e Corcovado são silhuetas (sem o Cristo). Desmontado em `IN.fim()` quando o jogo começa. Aberto como arquivo local (sem servidor), fica só o balão nas nuvens.
+- Em espera (panoramas já vistos): leva93 de fachadas (Conde de Baependi, Ipiranga, Couto Fernandes, Sebastião de Lacerda).
