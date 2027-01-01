@@ -773,3 +773,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 55 fichas (leva94), 7 muros. `buildMuroFlores(x, z, rumo, k0, k1)` agora serve para outro lugar: segundo muro florido na Esteves Júnior, 33 (o real tem folhagem pintada por outra pessoa; o nosso é o desenho do jogo).
 - Pinto da Rocha: fotos de 2014. Vila da Assunção, 200, e sótão da Mundo Novo, 1440: quase tudo inventado.
 - Sem foto de rua útil: Jaguá, travessa Almirante Protógenes, quintais da Assunção, 100.
+
+## 01/01 · nº 81 — luz e nuvens da abertura
+- Sol fixo no mesmo ponto do céu do jogo (`ISOL`), luz mais quente e de lado; névoa azulada da cor do horizonte (céu próprio `ISKY`).
+- Sombras dos prédios e das árvores pintadas no chão (canvas), base das paredes escurecida, sombra de nuvens correndo sobre a cidade (`comSombra`, via onBeforeCompile).
+- Nuvens 3D de algodão que andam com o balão (perto só abaixo da cesta; no meio, abaixo ou acima) e banco de nuvens no horizonte. Câmera olha menos para baixo: o terço de cima é céu.
+- Fachadas das comunidades (Bibiano, Cruzeiro do Sul, alto da Cardoso Júnior) ficam para a próxima.
