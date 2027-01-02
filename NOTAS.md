@@ -819,3 +819,9 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 ## 02/01 · nº 89 — sacadas de ferro, leva 101
 - arq.js: varanda aceita ferro=1 (ou cor) → laje + grade de ferro com varetas; usar com rasa=1. (grade=1 em varanda nunca existiu: era ignorado.)
 - Leva 101: 31 fichas (Mundo Novo 9, Corrêa Dutra 8, Marquês de Pinedo 7, Ladeira da Glória 5, Jaguá 2) e 2 muros. Mundo Novo e Jaguá: só muro e mato nas fotos, casas inventadas.
+
+## nº 90 — 02/01
+- Marquês de Abrantes 210–214: as fichas estavam um polígono fora do lugar (conferido com o raio). Sobrado amarelo de sacada de ferro reposicionado, sobrado de tijolo vermelho novo (210); a ficha "pastilha bege 214" duplicava o "sobrado de azulejo" antigo e foi removida.
+- leva103: 23 fachadas — Catete 1, Bento Lisboa 4, Laranjeiras 2, Almirante Salgado 7, Paulo VI 5, Clarice Índio do Brasil 4 (+1 da leva102 = 24).
+- 3 muros (Paulo VI 450/452, Almirante Salgado 246).
+- Não visto: Catete 190 (árvores), Catete 280 (feira na frente), Laranjeiras 223 (ônibus), dois pontos só com fotos de usuários.
