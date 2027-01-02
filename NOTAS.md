@@ -779,3 +779,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Sombras dos prédios e das árvores pintadas no chão (canvas), base das paredes escurecida, sombra de nuvens correndo sobre a cidade (`comSombra`, via onBeforeCompile).
 - Nuvens 3D de algodão que andam com o balão (perto só abaixo da cesta; no meio, abaixo ou acima) e banco de nuvens no horizonte. Câmera olha menos para baixo: o terço de cima é céu.
 - Fachadas das comunidades (Bibiano, Cruzeiro do Sul, alto da Cardoso Júnior) ficam para a próxima.
+
+## 01/01 · nº 82 — comunidades (leva 95)
+- 60 fichas: Bibiano Pereira da Rocha 24, Cruzeiro do Sul 29, Cardoso Júnior 7. Tijolo aparente com térreo pintado = cor tijolo + tij=1 + base2 na cor do térreo.
+- Fotos da Bibiano e de parte da Cruzeiro do Sul são de 2011 e 2014. Grafites e murais reais não foram copiados.
+- 2 muros na Cardoso Júnior (412 e 420); os muros de pedra da Cardoso Júnior 120 e da Cruzeiro do Sul 363 não acharam lugar.
