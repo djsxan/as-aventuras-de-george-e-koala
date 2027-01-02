@@ -799,3 +799,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 36 fichas (Pedro Américo 15, Barão de Guaratiba 15, Pereira da Silva 6) e 3 muros.
 - Contagem de verdade (plano2, stderr "sem ficha visíveis"): 1117 antes desta leva. Por rua: script inline com exec de plano2 até "RS=". 304 genéricos estão em vielas sem nome.
 - vistos.json esconde pontos já visitados (raio 14): por isso algumas ruas voltam vazias.
+
+## 02/01 · nº 86 — luz da abertura, câmera que segue, leva 99
+- Abertura: sol da manhã baixo e de lado (ISOL novo, só da abertura), luz de preenchimento vinda da câmera, névoa baixa e espalhamento quente no sentido do sol (gancho em fog_fragment dentro de comSombra), dois sprites de raios no sol e 9 fachos de luz atrás do balão (IN.fachos). Sem pós-processamento (bloom) ainda.
+- Câmera: andando a pé, a câmera vai para trás do rumo do personagem (0.011/quadro, não vira se ele anda de frente para a câmera); mouse, Z/X e analógico direito seguram 0,9 s. patch_99o_camera.py. A linha fica em camWant (não tem dt).
+- Leva 99: 27 fichas (Alfredo Modrach 8, General Mariante 10, Belisário Távora 8, Stefan Zweig 1) e 4 muros. tij=1 força cor de tijolo vermelho: não usar em tijolinho amarelo. Stefan Zweig quase sem Street View.
