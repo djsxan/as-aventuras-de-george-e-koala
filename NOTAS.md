@@ -789,3 +789,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Sair do apartamento agora põe a turma na rua, em frente à portaria (CITY_tmp.rua, patch_99n_saida.py). O círculo de voltar para casa continua dentro do condomínio.
 - Abertura: cesta redonda (ret() virou círculo, BW=BD=4.1), turma reposicionada; nuvens 3D nunca ficam abaixo de relevo+128.
 - Leva 96: 25 fichas (Cardoso Júnior 9, Tavares Bastos 5, Petúnia 4, Cruzeiro do Sul 4, Bibiano 3) e 2 muros. A Travessa Petúnia quase não tem foto de rua.
+
+## 02/01 · nº 84 — Alice e Marechal Bento Manuel (leva 97)
+- 19 fichas (Alice 11, Marechal Bento Manuel 8) e 4 muros. Rua Juçanã não tem Street View (só foto de usuário): ficou como estava.
+- Terraço do Palácio Guanabara: o aviso do teste ao acaso era passageiro; o personagem sai andando em qualquer direção e, parado, sobe para o piso.
+- plano2 não lista nada para Mário Portela, Via Martins da Mota, Villa Aymoré e Travessa do Russel com DMAX=20: conferir a contagem antiga.
