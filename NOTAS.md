@@ -784,3 +784,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 60 fichas: Bibiano Pereira da Rocha 24, Cruzeiro do Sul 29, Cardoso Júnior 7. Tijolo aparente com térreo pintado = cor tijolo + tij=1 + base2 na cor do térreo.
 - Fotos da Bibiano e de parte da Cruzeiro do Sul são de 2011 e 2014. Grafites e murais reais não foram copiados.
 - 2 muros na Cardoso Júnior (412 e 420); os muros de pedra da Cardoso Júnior 120 e da Cruzeiro do Sul 363 não acharam lugar.
+
+## 02/01 · nº 83 — saída na portaria, cesta redonda, nuvens acima dos prédios, leva 96
+- Sair do apartamento agora põe a turma na rua, em frente à portaria (CITY_tmp.rua, patch_99n_saida.py). O círculo de voltar para casa continua dentro do condomínio.
+- Abertura: cesta redonda (ret() virou círculo, BW=BD=4.1), turma reposicionada; nuvens 3D nunca ficam abaixo de relevo+128.
+- Leva 96: 25 fichas (Cardoso Júnior 9, Tavares Bastos 5, Petúnia 4, Cruzeiro do Sul 4, Bibiano 3) e 2 muros. A Travessa Petúnia quase não tem foto de rua.
