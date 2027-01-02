@@ -815,3 +815,7 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Abertura: brilho do sol na baía (onBeforeCompile no material do mar: reflexo + cintilação). Sombra do balão não feita: com o sol da manhã ela cai atrás da câmera.
 - Leva 100: 27 fichas (Marquês de Abrantes 10, Pinheiro Machado 9, Paissandu 8). Centros tirados direto da lista do plano2.
 - CUIDADO: quad= exige base2= (senão arqBuild quebra e a cidade não monta; nan_run não acusa, ct.py/vv acusam). par= escuro em varanda vira caixa preta: usar a cor da parede + grade=1.
+
+## 02/01 · nº 89 — sacadas de ferro, leva 101
+- arq.js: varanda aceita ferro=1 (ou cor) → laje + grade de ferro com varetas; usar com rasa=1. (grade=1 em varanda nunca existiu: era ignorado.)
+- Leva 101: 31 fichas (Mundo Novo 9, Corrêa Dutra 8, Marquês de Pinedo 7, Ladeira da Glória 5, Jaguá 2) e 2 muros. Mundo Novo e Jaguá: só muro e mato nas fotos, casas inventadas.
