@@ -810,3 +810,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - Brilho (bloom) próprio só na abertura e fora do toque: IN.render (cena em HalfFloat MSAA → parte clara → 2 níveis de borrão → soma + vinheta + tone mapping). IN.fimBrilho solta tudo ao começar o jogo. Com brilho a exposição é 0.93.
 - Telhados da abertura: telhado de quatro águas nas casas (q.red ou baixas e pequenas), caixas-d'água e casas de máquinas nas lajes (instanciado, até 2600).
 - Não feito: reflexo do sol na baía e sombra do balão.
+
+## 02/01 · nº 88 — brilho do sol na água, leva 100
+- Abertura: brilho do sol na baía (onBeforeCompile no material do mar: reflexo + cintilação). Sombra do balão não feita: com o sol da manhã ela cai atrás da câmera.
+- Leva 100: 27 fichas (Marquês de Abrantes 10, Pinheiro Machado 9, Paissandu 8). Centros tirados direto da lista do plano2.
+- CUIDADO: quad= exige base2= (senão arqBuild quebra e a cidade não monta; nan_run não acusa, ct.py/vv acusam). par= escuro em varanda vira caixa preta: usar a cor da parede + grade=1.
