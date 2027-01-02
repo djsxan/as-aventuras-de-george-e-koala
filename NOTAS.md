@@ -794,3 +794,8 @@ O pai mandou um quadro do vídeo (canto curvo alto, tipo bowl, com deck e gente 
 - 19 fichas (Alice 11, Marechal Bento Manuel 8) e 4 muros. Rua Juçanã não tem Street View (só foto de usuário): ficou como estava.
 - Terraço do Palácio Guanabara: o aviso do teste ao acaso era passageiro; o personagem sai andando em qualquer direção e, parado, sobe para o piso.
 - plano2 não lista nada para Mário Portela, Via Martins da Mota, Villa Aymoré e Travessa do Russel com DMAX=20: conferir a contagem antiga.
+
+## 02/01 · nº 85 — Pedro Américo, Barão de Guaratiba e alto da Pereira da Silva (leva 98)
+- 36 fichas (Pedro Américo 15, Barão de Guaratiba 15, Pereira da Silva 6) e 3 muros.
+- Contagem de verdade (plano2, stderr "sem ficha visíveis"): 1117 antes desta leva. Por rua: script inline com exec de plano2 até "RS=". 304 genéricos estão em vielas sem nome.
+- vistos.json esconde pontos já visitados (raio 14): por isso algumas ruas voltam vazias.
